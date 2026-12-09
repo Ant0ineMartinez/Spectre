@@ -244,11 +244,16 @@ export type CandidatEnRetrait = {
   photo?: string;
   /** Slug de la fiche : sa photo sert de médaillon, et un clic ouvre la fiche. */
   fiche?: string;
+  /** Place fixe sur la scène (centre de l'étoile, en px), utilisée quand la disposition est fixe. */
+  x?: number;
+  y?: number;
 };
 
 export type SpectreAccueil = {
   /** Vrai tant que les positions ne viennent pas des données réelles (affiche le bandeau). */
   fictif: boolean;
+  /** "fixe" : ordre de premierPlan et places x, y des candidats en retrait ; "hasard" : tirage à chaque visite. */
+  disposition: "fixe" | "hasard";
   /** Slugs des fiches des candidats du premier plan. */
   premierPlan: string[];
   enRetrait: CandidatEnRetrait[];
@@ -262,8 +267,6 @@ export type SpectreAccueil = {
     bandeau: string;
     source: string;
     memePosition: string;
-    pause: string;
-    reprise: string;
     piedDePage: string;
   };
 };

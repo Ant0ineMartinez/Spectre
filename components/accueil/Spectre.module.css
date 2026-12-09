@@ -1,6 +1,6 @@
 .spectre {
   position: relative;
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
 /* ── Scène (grand écran) ─────────────────────────────────── */
@@ -17,7 +17,7 @@
   left: 0;
   top: 0;
   width: 1360px;
-  height: 480px;
+  height: 400px;
   transform-origin: 0 0;
   text-align: left;
   opacity: 0;
@@ -93,7 +93,7 @@
   }
 }
 
-/* Pause : survol, focus clavier, bouton pause ou bulle figée */
+/* Pause : survol, focus clavier ou bulle figée */
 .scene:hover .satellite,
 .scene:focus-within .satellite,
 .scene[data-pause] .satellite {
@@ -389,29 +389,6 @@
 }
 
 /* ── Pause ───────────────────────────────────────────────── */
-
-.pied {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 16px;
-  margin-top: 12px;
-}
-
-.pause {
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: var(--rayon-pilule);
-  border: 1px solid var(--trait-fort);
-  background: transparent;
-  color: var(--texte-2);
-  font-size: 12px;
-}
-
-.pause:hover {
-  color: var(--texte);
-}
 
 @media (max-width: 899px) {
   .cadre {

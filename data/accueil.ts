@@ -16,14 +16,22 @@ const t = typographier;
 export const spectre: SpectreAccueil = {
   fictif: false,
 
-  // Premier plan (décision d'Antoine) : slugs des fiches. Leur place est tirée au sort à chaque visite.
-  premierPlan: ["le-pen", "melenchon", "glucksmann", "lisnard"],
+  /*
+    Disposition fixe, demandée par Antoine en commentaires sur le site (9 décembre, 15 h) :
+    Glucksmann et Le Pen intervertis, Retailleau en haut à droite, Attal près de Philippe.
+    Le doc vue macro prévoit un tirage au sort : passer à "hasard" pour y revenir.
+  */
+  disposition: "fixe",
+
+  // Premier plan (décision d'Antoine) : slugs des fiches, dans l'ordre des emplacements (gauche à droite).
+  premierPlan: ["melenchon", "glucksmann", "lisnard", "le-pen"],
 
   // Candidats en retrait (entrée 11) : petites étoiles sur les côtés, positions à venir.
+  // x et y : place fixe sur la scène (sinon tirée au sort parmi les emplacements prévus).
   enRetrait: [
-    { nom: "Gabriel Attal", photo: "accueil/gabriel-attal.jpg" },
-    { nom: "Édouard Philippe", fiche: "philippe" },
-    { nom: "Bruno Retailleau", photo: "accueil/bruno-retailleau.jpg" },
+    { nom: "Gabriel Attal", photo: "accueil/gabriel-attal.jpg", x: 150, y: 320 },
+    { nom: "Édouard Philippe", fiche: "philippe", x: 80, y: 250 },
+    { nom: "Bruno Retailleau", photo: "accueil/bruno-retailleau.jpg", x: 1280, y: 40 },
   ],
 
   // Les 4 thèmes, dans l'ordre de l'orbite.
@@ -136,8 +144,6 @@ export const spectre: SpectreAccueil = {
     bandeau: "Données fictives dans le spectre : les positions affichées ne sont pas celles des candidats.",
     source: "Source :",
     memePosition: "Même position",
-    pause: "Mettre les animations en pause",
-    reprise: "Relancer les animations",
     // Pied de page de l'accueil : date des fiches d'où les positions sont recopiées.
     piedDePage: "Positions tirées des fiches candidats, au 9 décembre 2026",
   },

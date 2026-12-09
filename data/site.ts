@@ -34,7 +34,6 @@ export const pages = {
     baseline: [
       "Ce que chaque candidat propose, ce qu’il a voté, ce que disent les faits.",
       "Tout est sourcé, tout est comparable.",
-      "Votre avis, sans intermédiaire.",
     ],
   },
   candidats: {

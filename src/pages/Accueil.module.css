@@ -2,11 +2,14 @@
   position: relative;
 }
 
+/* Accroche au-dessus du bloc « On m'a dit que » qui la chevauche : les bulles des satellites du bas
+   restent lisibles (vue macro, entrée 14). */
 .accroche {
   position: relative;
+  z-index: 2;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px var(--marge-page) 32px;
+  padding: 12px var(--marge-page) 8px;
   text-align: center;
 }
 
@@ -19,14 +22,17 @@
 }
 
 .titre {
-  margin-top: 14px;
-  font-size: clamp(64px, 11vw, 120px);
+  margin-top: 10px;
+  font-size: clamp(56px, 9vw, 96px);
   line-height: 1;
   letter-spacing: -0.025em;
 }
 
+/* La 3e ligne (« Votre avis, sans intermédiaire. ») est supprimée ; sa hauteur reste en espace vide
+   pour aérer sans remonter la galaxie (commentaire d'Antoine). */
 .baseline {
-  margin: 18px auto 0;
+  margin: 12px auto 0;
+  padding-bottom: 27px;
   max-width: 720px;
   font-size: 18px;
   line-height: 1.5;
@@ -37,15 +43,22 @@
   display: block;
 }
 
-.baseline .fort {
-  color: var(--texte);
-}
-
 .section {
   position: relative;
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--marge-page) 48px;
+}
+
+/* Bloc « On m'a dit que » : il remonte sur le bas de la scène pour être aperçu dès l'arrivée. */
+.remonte {
+  z-index: 1;
+}
+
+@media (min-width: 900px) {
+  .remonte {
+    margin-top: -30px;
+  }
 }
 
 .large {

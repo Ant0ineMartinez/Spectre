@@ -16,16 +16,14 @@ export function Accueil() {
         <p className={styles.surtitre}>{p.surtitre}</p>
         <h1 className={styles.titre}>{p.titre}</h1>
         <p className={styles.baseline}>
-          {p.baseline.map((ligne, i) => (
-            <span key={ligne} className={i === p.baseline.length - 1 ? styles.fort : undefined}>
-              {ligne}
-            </span>
+          {p.baseline.map((ligne) => (
+            <span key={ligne}>{ligne}</span>
           ))}
         </p>
         <Spectre />
       </section>
 
-      <div className={styles.section}>
+      <div className={`${styles.section} ${styles.remonte}`}>
         <BlocVerifier />
       </div>
 

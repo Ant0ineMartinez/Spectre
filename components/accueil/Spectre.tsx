@@ -9,31 +9,32 @@ import { liens as routes } from "@/lib/routes";
 import type { CandidatEnRetrait } from "@/lib/types";
 import styles from "./Spectre.module.css";
 
-/* Géométrie de la scène (prototype vue macro : 1 360 × 480 px). */
+/* Géométrie de la scène (vue macro, entrée 14 : 1 360 × 400 px). */
 const LARGEUR = 1360;
-const HAUTEUR = 480;
+const HAUTEUR = 400;
 const EMPLACEMENTS = [
-  { x: 240, y: 100 },
-  { x: 533, y: 300 },
-  { x: 827, y: 100 },
-  { x: 1120, y: 300 },
+  { x: 240, y: 90 },
+  { x: 533, y: 280 },
+  { x: 827, y: 90 },
+  { x: 1120, y: 280 },
 ];
 const DEMI_ORBITE = { x: 178, y: 55.5 };
 const DUREE_ORBITE = 120; // secondes pour un tour
 
-/* Candidats en retrait (entrées 8 et 11) : 6 emplacements fixes, 3 de chaque côté. */
+/* Candidats en retrait (entrées 8, 11 et 14) : 6 emplacements, 3 de chaque côté, pour le tirage au sort. */
 const EMPLACEMENTS_RETRAIT = {
   gauche: [
-    { x: 70, y: 260 },
-    { x: 190, y: 420 },
-    { x: 320, y: 200 },
+    { x: 70, y: 250 },
+    { x: 190, y: 350 },
+    { x: 320, y: 195 },
   ],
   droite: [
-    { x: 1290, y: 200 },
-    { x: 1170, y: 430 },
-    { x: 1040, y: 40 },
+    { x: 1290, y: 190 },
+    { x: 1250, y: 355 },
+    { x: 1040, y: 35 },
   ],
 };
+const FIXE = spectre.disposition === "fixe";
 
 type Repere = { c: string; theme: string };
 type Retrait = CandidatEnRetrait & { x: number; y: number; photoAffichee: string | null };
@@ -57,6 +58,9 @@ function memePosition(c: string, theme: string): string[] {
  * sort à chaque visite, pour que gauche et droite ne suggèrent aucune orientation politique.
  */
 function placerEnRetrait(liste: CandidatEnRetrait[]): Retrait[] {
+  if (FIXE && liste.every((c) => c.x !== undefined && c.y !== undefined)) {
+    return liste.map((c) => ({ ...c, x: c.x!, y: c.y!, photoAffichee: c.photo ?? (c.fiche ? photoDe(c.fiche) : null) }));
+  }
   const [principal, secondaire] = melanger([EMPLACEMENTS_RETRAIT.gauche, EMPLACEMENTS_RETRAIT.droite]);
   const nbPrincipal = Math.ceil(liste.length / 2);
   const places = [...melanger(principal).slice(0, nbPrincipal), ...melanger(secondaire).slice(0, liste.length - nbPrincipal)];
@@ -89,23 +93,14 @@ export function Spectre() {
   const [retraits, setRetraits] = useState<Retrait[]>([]);
   const [survol, setSurvol] = useState<Repere | null>(null);
   const [epingle, setEpingle] = useState<Repere | null>(null);
-  const [pause, setPause] = useState(false);
   const { ref, echelle } = useEchelle();
   const t = spectre.textes;
   const premierPlan = spectre.premierPlan;
 
   useEffect(() => {
-    setOrdre(melanger(premierPlan));
+    setOrdre(FIXE ? premierPlan : melanger(premierPlan));
     setRetraits(placerEnRetrait(spectre.enRetrait));
   }, [premierPlan]);
-
-  // Le bouton de pause arrête aussi les halos de fond.
-  useEffect(() => {
-    document.documentElement.dataset.animations = pause ? "pause" : "";
-    return () => {
-      delete document.documentElement.dataset.animations;
-    };
-  }, [pause]);
 
   // Un clic fige la bulle, un second clic sur le même point la ferme (entrée 12) ; Échap aussi.
   useEffect(() => {
@@ -140,7 +135,7 @@ export function Spectre() {
         <div
           className={styles.scene}
           style={{ transform: `scale(${echelle})` }}
-          data-pause={pause || epingle ? "" : undefined}
+          data-pause={epingle ? "" : undefined}
           data-pret={ordre ? "" : undefined}
           role="group"
           aria-label={`Le spectre des positions${spectre.fictif ? ` · ${t.fictif}` : ""}`}
@@ -325,12 +320,9 @@ export function Spectre() {
         </ul>
       )}
 
-      {/* Pas de légende sous la scène (entrée 10) ; le bouton de pause reste, pour l'accessibilité. */}
-      <div className={styles.pied}>
-        <button type="button" className={styles.pause} aria-pressed={pause} onClick={() => setPause((v) => !v)}>
-          {pause ? t.reprise : t.pause}
-        </button>
-      </div>
+      {/* Pas de légende ni de bouton pause sous la scène (entrée 10, puis commentaire d'Antoine du
+          9 décembre) : les orbites s'arrêtent au survol, au focus clavier, quand une bulle est figée, et
+          ne tournent pas si le système demande moins d'animations. */}
     </div>
   );
 }
