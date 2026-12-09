@@ -1,0 +1,1455 @@
+/* Fiche candidat : mise en page de l'artefact Fiches, couleurs et polices du site. */
+
+/* ── Grille : candidats | fiche | tableau de bord ───────── */
+
+.fiche {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 var(--marge-page) 64px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 220px;
+  gap: 40px;
+}
+
+.colonneGauche,
+.colonneDroite {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 28px 0;
+  scrollbar-width: thin;
+}
+
+.colonneCentre {
+  min-width: 0;
+}
+
+.tableauPrincipal {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .fiche {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .colonneDroite {
+    display: none;
+  }
+  .tableauPrincipal {
+    display: block;
+  }
+}
+
+@media (max-width: 899px) {
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .colonneGauche {
+    position: static;
+    max-height: none;
+    padding: 12px 0 0;
+    overflow: visible;
+  }
+}
+
+/* ── Navigation des candidats ───────────────────────────── */
+
+.navTitre {
+  margin: 0 0 8px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+}
+
+.navListe {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.navCandidat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--rayon-s);
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.navCandidat small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texte-3);
+}
+
+a.navCandidat:hover {
+  background: var(--surface);
+}
+
+.navCandidat[aria-current="page"] {
+  background: var(--texte);
+  color: var(--fond);
+  font-weight: 600;
+}
+
+.navCandidat[aria-current="page"] small {
+  color: var(--fond);
+  opacity: 0.8;
+}
+
+.navPhoto {
+  background: var(--clair-trait);
+  color: var(--texte-2);
+}
+
+.navAVenir {
+  color: var(--texte-3);
+  border: 1px dashed var(--trait);
+}
+
+.legende {
+  margin-top: 24px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+@media (max-width: 899px) {
+  .navTitre,
+  .legende {
+    display: none;
+  }
+  .navListe {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .navListe li {
+    flex: none;
+  }
+  .navCandidat {
+    border: 1px solid var(--trait);
+    background: var(--surface);
+  }
+  .navAVenir {
+    display: none;
+  }
+}
+
+/* ── Badges : niveau de preuve, gravité, verdicts ───────── */
+
+.badge,
+.gravite {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--rayon-pilule);
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge[data-niveau="etabli"],
+.gravite[data-gravite="condamnation"] {
+  color: var(--preuve-etabli);
+  background: color-mix(in srgb, var(--preuve-etabli) 11%, transparent);
+}
+
+.badge[data-niveau="discute"],
+.gravite[data-gravite="procedure"] {
+  color: var(--preuve-discute);
+  background: color-mix(in srgb, var(--preuve-discute) 12%, transparent);
+}
+
+.badge[data-niveau="accusation"],
+.gravite[data-gravite="plainte"] {
+  color: var(--preuve-accusation);
+  background: color-mix(in srgb, var(--preuve-accusation) 10%, transparent);
+}
+
+.gravite[data-gravite="sans-suite"] {
+  color: var(--texte-2);
+  background: color-mix(in srgb, var(--texte) 7%, transparent);
+}
+
+.verdict {
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.verdict[data-ton="vrai"],
+.verdict[data-ton="etabli"] {
+  color: var(--preuve-etabli);
+}
+
+.verdict[data-ton="mitige"],
+.verdict[data-ton="discute"] {
+  color: var(--preuve-discute);
+}
+
+.verdict[data-ton="faux"],
+.verdict[data-ton="accusation"] {
+  color: var(--preuve-accusation);
+}
+
+.verdict small {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+/* ── Tête de fiche ──────────────────────────────────────── */
+
+.tete {
+  padding: 28px 0 8px;
+}
+
+.maj {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.photos {
+  display: flex;
+  flex: none;
+}
+
+.photos > img,
+.photos > span {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--fond);
+  box-shadow: 0 0 0 1px var(--trait);
+  position: relative;
+  z-index: 1;
+}
+
+.photos > span {
+  display: grid;
+  place-items: center;
+  background: var(--clair-trait);
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.photos > * + * {
+  margin-left: -14px;
+  z-index: 0;
+}
+
+.qui {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.qui small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--texte-3);
+}
+
+.titre {
+  margin: 14px 0 12px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  text-wrap: balance;
+}
+
+.chapeau {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 17px;
+  color: var(--texte-2);
+}
+
+/* ── Tableau de bord ────────────────────────────────────── */
+
+.titreTableau {
+  margin: 32px 0 4px;
+  font-size: 20px;
+}
+
+.sousTitreTableau {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--texte-3);
+}
+
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+}
+
+.tuilesCompactes {
+  display: grid;
+  gap: 8px;
+}
+
+/* Petit écran : tuiles sur deux colonnes, sans le détail, pour ne pas repousser la fiche. */
+@media (max-width: 600px) {
+  .tuiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tuiles .tuile {
+    padding: 10px 12px;
+  }
+  .tuiles .tuile b {
+    font-size: 26px;
+  }
+  .tuiles .tuile small {
+    display: none;
+  }
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+  color: var(--texte);
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.tuile:hover {
+  border-color: var(--texte);
+  transform: translateY(-1px);
+}
+
+.tuile[aria-current="true"] {
+  border-color: var(--clair-lien);
+  box-shadow: inset 0 0 0 1px var(--clair-lien);
+}
+
+.tuileTitre {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+}
+
+.tuileTitre::after {
+  content: "→";
+  color: var(--clair-lien);
+}
+
+.tuile b {
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.tuileUnite {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tuile small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texte-3);
+}
+
+.tuilesCompactes .tuile {
+  padding: 10px 12px;
+  gap: 1px;
+}
+
+.tuilesCompactes .tuile b {
+  font-size: 26px;
+}
+
+.tuilesCompactes .tuileUnite {
+  font-size: 14px;
+}
+
+.miniRepartition,
+.repartition {
+  display: flex;
+  height: 6px;
+  margin: 4px 0 2px;
+  border-radius: var(--rayon-pilule);
+  overflow: hidden;
+  background: var(--clair-trait);
+}
+
+.repartition {
+  height: 12px;
+}
+
+.miniRepartition [data-ton="vrai"],
+.repartition [data-ton="vrai"] {
+  background: var(--preuve-etabli);
+}
+
+.miniRepartition [data-ton="mitige"],
+.repartition [data-ton="mitige"] {
+  background: var(--preuve-discute);
+}
+
+.miniRepartition [data-ton="faux"],
+.repartition [data-ton="faux"] {
+  background: var(--preuve-accusation);
+}
+
+/* ── Recherche dans la fiche ────────────────────────────── */
+
+.recherche {
+  margin: 32px 0 8px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: var(--rayon-l);
+  background: var(--surface);
+  border: 1px solid var(--trait);
+}
+
+.recherche h2 {
+  font-size: clamp(26px, 3vw, 32px);
+  margin-bottom: 4px;
+}
+
+.recherche form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.champ {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 14px;
+  border: 1.5px solid var(--texte);
+  border-radius: 10px;
+  background: var(--fond);
+  cursor: text;
+}
+
+.champ:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--clair-lien) 30%, transparent);
+}
+
+.champ svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--texte-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.champ input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 17px;
+}
+
+.boutonVerifier {
+  min-height: 54px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--texte);
+  color: var(--fond);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.erreur {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--preuve-accusation);
+}
+
+.exemples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.exemples button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--trait);
+  background: var(--fond);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.resultats {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.resultats li {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: var(--fond);
+}
+
+.resultats li.resultatSeul {
+  display: block;
+  font-size: 15px;
+}
+
+.genre {
+  display: block;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+.resultats b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.resultats p {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.lienBouton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--clair-lien);
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .resultats li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* ── Onglets ────────────────────────────────────────────── */
+
+.ancreOnglets {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin-top: 16px;
+  background: var(--fond);
+  scroll-margin-top: 0;
+}
+
+.onglets {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 8px;
+  box-shadow: inset 0 -1px 0 var(--trait);
+}
+
+.onglets button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--texte-3);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.onglets button:hover {
+  color: var(--texte);
+  border-bottom-color: var(--trait);
+}
+
+.onglets button span {
+  font-size: 13px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.onglets button[aria-selected="true"] {
+  color: var(--texte);
+  font-weight: 600;
+  border-bottom-color: var(--texte);
+}
+
+.panneau {
+  padding: 32px 0;
+}
+
+.panneau > h2 {
+  margin-bottom: 6px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.chapeauSection {
+  margin: 0 0 22px;
+  max-width: 68ch;
+  color: var(--texte-2);
+}
+
+.recherche .chapeauSection {
+  margin-bottom: 0;
+}
+
+.pied {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+/* ── Cartes ─────────────────────────────────────────────── */
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+}
+
+.carte p {
+  margin: 0;
+}
+
+.carteTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.carteTete h3 {
+  font-size: 21px;
+}
+
+.chiffre {
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.resume {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.sousTitre {
+  margin: 0;
+  font-size: 15px;
+  color: var(--texte-3);
+}
+
+.verdictJuridique {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 2px 0 2px 10px;
+  border-left: 3px solid var(--texte);
+  font-size: 15px;
+}
+
+.verdictJuridique small {
+  color: var(--texte-3);
+}
+
+.detail,
+.deplier {
+  border-top: 1px solid var(--trait);
+  padding-top: 6px;
+}
+
+.detail > summary,
+.deplier > summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--clair-lien);
+  cursor: pointer;
+}
+
+.detailCorps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.proposition,
+.encart,
+.impact {
+  padding: 12px 14px;
+  border-radius: var(--rayon-s);
+  background: color-mix(in srgb, var(--texte) 5%, transparent);
+  font-size: 15px;
+}
+
+.proposition b,
+.etiquette {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.impact dl {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.impact dt {
+  font-weight: 600;
+}
+
+.impact dd {
+  margin: 0;
+}
+
+.impact dd b {
+  display: block;
+}
+
+.pointDeVue {
+  margin-top: 8px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--clair-lien);
+  font-size: 15px;
+}
+
+.pointDeVue b {
+  display: block;
+  font-size: 14px;
+  color: var(--clair-lien);
+}
+
+.pointDeVue p {
+  margin: 0;
+}
+
+.nuance {
+  margin-top: 6px !important;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.comparer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.comparer > div {
+  padding: 10px 12px;
+  border-radius: var(--rayon-s);
+  background: color-mix(in srgb, var(--texte) 5%, transparent);
+}
+
+.comparer b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.comparer ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+@media (max-width: 600px) {
+  .comparer,
+  .impact dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sources a {
+  padding: 3px 8px;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  color: var(--texte);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.sources a:hover {
+  border-color: var(--texte);
+}
+
+.sources small {
+  color: var(--texte-3);
+}
+
+.avertissement,
+.note {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--texte-3);
+}
+
+.vide {
+  padding: 16px 18px;
+  border: 1px dashed var(--trait-fort);
+  border-radius: var(--rayon-m);
+  color: var(--texte-3);
+}
+
+/* ── Justice : frises ───────────────────────────────────── */
+
+.personne {
+  margin: 10px 0 14px;
+  padding-top: 10px;
+  border-top: 2px solid var(--texte);
+  font-size: 24px;
+}
+
+.affaire {
+  margin-bottom: 28px;
+}
+
+.affaireTitre {
+  margin: 0 0 8px;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.statut {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+.frise {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.frise::before {
+  content: "";
+  position: absolute;
+  left: 7.2em;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--trait);
+}
+
+.frise li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.4em minmax(0, 1fr);
+  gap: 28px;
+  padding: 10px 0;
+}
+
+.frise li::after {
+  content: "";
+  position: absolute;
+  left: calc(7.2em - 5px);
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fond);
+  border: 2px solid var(--texte);
+}
+
+.frise time {
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte-3);
+}
+
+.frise p {
+  margin: 2px 0 0;
+}
+
+/* ── Équipe ─────────────────────────────────────────────── */
+
+.cercle + .cercle {
+  margin-top: 28px;
+}
+
+.cercleTitre {
+  margin: 0 0 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--texte);
+  font-size: 20px;
+}
+
+.relations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.relation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--trait);
+  border-left-width: 4px;
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+}
+
+.relation[data-gravite="condamnation"] {
+  border-left-color: var(--preuve-etabli);
+}
+
+.relation[data-gravite="procedure"] {
+  border-left-color: var(--preuve-discute);
+}
+
+.relation[data-gravite="plainte"] {
+  border-left-color: var(--preuve-accusation);
+}
+
+.relation header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.relation h4 {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 21px;
+}
+
+.relation p {
+  margin: 0;
+}
+
+.etiquetteApport {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--rayon-pilule);
+  background: color-mix(in srgb, var(--texte) 6%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vigilance {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.vigilance .gravite {
+  margin-right: 8px;
+}
+
+.vigilance time {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+}
+
+.vigilance p {
+  margin: 4px 0 0 !important;
+}
+
+.relation .encart {
+  margin-top: 12px !important;
+}
+
+/* ── Nébuleuse d'influences ─────────────────────────────── */
+
+.nebuleuse {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.noyau {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-radius: var(--rayon-l);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--clair-lien) 14%, transparent), transparent 70%);
+  text-align: center;
+}
+
+.noyau b {
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 22px;
+}
+
+.noyau small {
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.nuage {
+  padding: 18px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--clair-lien) 6%, transparent);
+}
+
+.nuage h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 4px 13px;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pastille[data-type="alliance"] {
+  border-color: var(--texte);
+}
+
+.pastille[data-type="argent"] {
+  border-style: dashed;
+}
+
+.pastille[data-type="distance"] {
+  border-style: dotted;
+  color: var(--texte-3);
+}
+
+.pastille[data-poids="3"] {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pastille[aria-pressed="true"] {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
+}
+
+.pastille i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.pastille i[data-niveau="etabli"] {
+  background: var(--preuve-etabli);
+}
+
+.pastille i[data-niveau="discute"] {
+  background: var(--preuve-discute);
+}
+
+.pastille i[data-niveau="accusation"] {
+  background: var(--preuve-accusation);
+}
+
+.legendeNebuleuse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.legendeNebuleuse span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendeNebuleuse u {
+  display: inline-block;
+  width: 26px;
+  border-top: 2px solid var(--texte);
+}
+
+.legendeNebuleuse u[data-type="argent"] {
+  border-top-style: dashed;
+}
+
+.legendeNebuleuse u[data-type="idees"] {
+  border-top: 4px solid var(--trait-fort);
+}
+
+.legendeNebuleuse u[data-type="distance"] {
+  border-top-style: dotted;
+}
+
+.bascule {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.bascule button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon-s);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detailInfluence {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+}
+
+.detailInfluence h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 21px;
+}
+
+.detailInfluence p {
+  margin: 0 0 6px;
+}
+
+/* ── Tableaux (votes, riposte) ──────────────────────────── */
+
+.tableau {
+  width: 100%;
+  margin-bottom: 22px;
+  border-collapse: collapse;
+}
+
+.tableau th {
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--texte);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+  text-align: left;
+}
+
+.tableau td {
+  padding: 12px;
+  border-bottom: 1px solid var(--trait);
+  vertical-align: top;
+}
+
+.tableau td small {
+  display: block;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.celluleTitre {
+  width: 38%;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.celluleTitre small {
+  font-family: var(--police-texte);
+  font-weight: 400;
+}
+
+.sens {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sens[data-sens="pour"] {
+  color: var(--preuve-etabli);
+}
+
+.sens[data-sens="contre"] {
+  color: var(--preuve-accusation);
+}
+
+.sens[data-sens="divise"] {
+  color: var(--preuve-discute);
+}
+
+@media (max-width: 600px) {
+  .tableau thead {
+    display: none;
+  }
+  .tableau tr {
+    display: grid;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--trait);
+  }
+  .tableau td {
+    width: auto;
+    padding: 3px 0;
+    border: 0;
+  }
+  .tableau td::before {
+    content: attr(data-l);
+    display: block;
+    font-family: var(--police-texte);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texte-3);
+  }
+}
+
+/* ── Déclarations et fact-checks ────────────────────────── */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.filtres button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-s);
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.filtres button[aria-pressed="true"] {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: var(--fond);
+}
+
+.declarations {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.declarations li {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.declarations q,
+.factchecks q {
+  display: block;
+  quotes: none;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.factchecks {
+  display: grid;
+  gap: 12px;
+}
+
+.factchecks article {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-m);
+  background: var(--surface);
+}
+
+.factchecks .verdict {
+  font-family: var(--police-titres);
+  font-size: 20px;
+}
+
+.factchecks .verdict small {
+  font-family: var(--police-texte);
+}
+
+.factchecks p {
+  margin: 4px 0 8px;
+}
+
+@media (max-width: 600px) {
+  .declarations li,
+  .factchecks article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* ── Sources ────────────────────────────────────────────── */
+
+.listeSources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+
+.listeSources a {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-s);
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.listeSources a:hover {
+  border-color: var(--texte);
+}
+
+.listeSources small {
+  display: block;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.aVerifier {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-radius: var(--rayon-m);
+  background: color-mix(in srgb, var(--texte) 5%, transparent);
+}
+
+.aVerifier ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuile {
+    transition: none;
+  }
+  .tuile:hover {
+    transform: none;
+  }
+}

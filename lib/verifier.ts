@@ -202,14 +202,27 @@ export function candidatsCites(phrase: string): Candidat[] {
 export const NOMBRE_RESULTATS = 5;
 
 export function verifier(phrase: string): ResultatVerification[] {
+  const cites = candidatsCites(phrase).map((c) => c.slug);
+  return chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug));
+}
+
+/**
+ * Recherche dans une seule fiche, comme dans l'artefact Fiches : si la phrase parle d'autres
+ * candidats et pas de celui-ci, on propose leurs fiches au lieu de chercher.
+ */
+export function verifierDansFiche(phrase: string, slug: string): { resultats: ResultatVerification[]; autres: Candidat[] } {
+  const cites = candidatsCites(phrase);
+  if (cites.length && !cites.some((c) => c.slug === slug)) return { resultats: [], autres: cites };
+  return { resultats: chercher(phrase, [slug]), autres: [] };
+}
+
+function chercher(phrase: string, candidatsRetenus: string[]): ResultatVerification[] {
   const mots = motsDeLaPhrase(phrase);
   if (!mots.length) return [];
-  const cites = candidatsCites(phrase).map((c) => c.slug);
   const coeur = mots.filter((m) => !NOMS.has(m));
   const noms = mots.filter((m) => NOMS.has(m));
   const groupes = coeur.map(elargir);
 
-  const candidatsRetenus = cites.length ? cites : fiches.map((c) => c.slug);
   const notes: ResultatVerification[] = [];
   for (const slug of candidatsRetenus) {
     for (const el of indexer().get(slug) ?? []) {

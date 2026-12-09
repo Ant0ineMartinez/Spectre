@@ -1,0 +1,129 @@
+.maj {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--texte-3);
+}
+
+.grille {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.grille > li {
+  display: flex;
+}
+
+.carte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-l);
+  background: var(--surface);
+  color: var(--texte);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s var(--courbe);
+}
+
+a.carte:hover {
+  border-color: var(--texte);
+  transform: translateY(-3px);
+}
+
+.photos {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.photos > img,
+.photos > span {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--trait);
+  position: relative;
+  z-index: 1;
+}
+
+.photos > span {
+  display: grid;
+  place-items: center;
+  background: var(--clair-trait);
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--texte-2);
+}
+
+.photos > * + * {
+  margin-left: -16px;
+  z-index: 0;
+}
+
+.nom {
+  font-size: 26px;
+}
+
+.parti {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+.titre {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--texte-2);
+}
+
+.decomptes {
+  margin: auto 0 0;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+.appel {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--clair-lien);
+}
+
+.aVenir {
+  border-style: dashed;
+  background: transparent;
+  color: var(--texte-3);
+}
+
+.aVenir .nom {
+  color: var(--texte-2);
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 3px 10px;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--trait-fort);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte {
+    transition: none;
+  }
+  a.carte:hover {
+    transform: none;
+  }
+}

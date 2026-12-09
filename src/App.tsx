@@ -36,7 +36,7 @@ function Page({ route }: { route: Route }) {
     case "candidats":
       return <Candidats />;
     case "fiche":
-      return <Fiche slug={route.slug!} />;
+      return <Fiche slug={route.slug!} section={route.section} />;
     case "face-a-face":
       return <FaceAFace />;
     case "verifier":
@@ -64,11 +64,6 @@ export function App() {
     window.scrollTo(0, 0);
     contenu.current?.focus({ preventScroll: true });
   }, [route.vue, route.slug]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Section d'une fiche (#le-pen--programme) : défilement jusqu'à elle.
-  useEffect(() => {
-    if (route.section) document.getElementById(route.section)?.scrollIntoView({ block: "start" });
-  }, [route.slug, route.section]);
 
   return (
     <div className="ambiance" data-ambiance={ambiance}>

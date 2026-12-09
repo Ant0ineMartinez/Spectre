@@ -207,6 +207,19 @@ export type Candidat = {
   equipe: Relation[];
 };
 
+/** Sections (onglets) d'une fiche, dans l'ordre de la grille commune. */
+export type CleSection =
+  | "programme"
+  | "affaires"
+  | "alliances"
+  | "equipe"
+  | "nebuleuse"
+  | "votes"
+  | "declarations"
+  | "factchecks"
+  | "riposte"
+  | "sources";
+
 /* ── Accueil : le spectre en orbites ─────────────────────── */
 
 /** Mise en forme d'une valeur sur l'axe d'une mesure. */
