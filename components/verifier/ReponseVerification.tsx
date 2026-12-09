@@ -151,7 +151,7 @@ export function ReponseVerification({ reponse, complete = false, choisir }: Prop
 
       {autres.length ? (
         <div className={styles.autres}>
-          <span>{t.verifiee.vousCherchez}</span>
+          <span>{reponse.statut === "verifiee" ? t.verifiee.vousCherchez : t.verifiee.plusieurs}</span>
           {autres.map((a) => (
             <button key={a.id} type="button" className={styles.autre} onClick={() => choisir?.(a.formulations[0])}>
               {a.reformulation}

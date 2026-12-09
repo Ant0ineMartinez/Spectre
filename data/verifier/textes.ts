@@ -21,6 +21,8 @@ export const textesVerifier = {
     sources: "Sources",
     verdictsOrigine: "Verdicts des cellules de vérification",
     vousCherchez: "Vous cherchez peut-être :",
+    // Phrase sans nom de candidat qui correspond à plusieurs questions : aucune n'est mise en avant.
+    plusieurs: "Plusieurs questions vérifiées correspondent à votre phrase :",
     dansLesFiches: "Dans les fiches",
   },
   nombreSources: (n: number) => (n === 0 ? "Aucune source" : n === 1 ? "1 source" : `${n} sources`),

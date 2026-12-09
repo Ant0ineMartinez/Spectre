@@ -53,6 +53,8 @@
 /* Bloc « On m'a dit que » : il remonte sur le bas de la scène pour être aperçu dès l'arrivée. */
 .remonte {
   z-index: 1;
+  /* Espace entre le bloc « On m'a dit que » et le triptyque (commentaire d'Antoine, 9 décembre, 21 h 36). */
+  padding-bottom: 96px;
 }
 
 /* Bloc décollé de la scène : 48 px d'air en plus entre la galaxie et la recherche par rapport à

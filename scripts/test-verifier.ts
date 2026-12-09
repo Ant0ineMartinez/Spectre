@@ -26,6 +26,8 @@ type Cas = {
   enTete?: boolean;
   /** Seuls résultats admis (le cas dit « … seul »). */
   seul?: boolean;
+  /** Questions proposées à égalité, sans verdict, dans cet ordre (passe « questions validées »). */
+  egalite?: string[];
   /** Interdits : genres (« Justice »…), extraits de titre, ids de question fréquente, ou fiche (« fiche:le-pen »). */
   interdits?: string[];
 };
@@ -52,6 +54,8 @@ const CAS: Cas[] = [
   { id: "DL-T1", phrase: "Lisnard veut privatiser la Sécurité sociale", statut: "verifiee", statutEnLetat: "elements", question: "DL-2", attendus: ["Sécurité sociale mise en concurrence"], seul: true },
   { id: "DL-T2", phrase: "Lisnard veut supprimer la carte scolaire", statut: "elements", attendus: ["fin de la carte scolaire"], interdits: ["Justice"] },
   { id: "DL-T3", phrase: "Lisnard a voté contre la réforme des retraites", statut: "rien", interdits: ["DL-1"] },
+  // Décision d'Antoine (9 décembre) : sans nom de candidat, plusieurs questions → aucun verdict, toutes à égalité.
+  { id: "SANS-NOM", phrase: "Retraite à 60 ans", statut: "elements", egalite: ["LP-1", "JLM-1"] },
   { id: "DL-T4", phrase: "Lisnard et le RN", statut: "elements", attendus: ["Éric Ciotti et la frontière avec le RN"], interdits: ["fiche:le-pen", RIPOSTE] },
 ];
 
@@ -63,6 +67,10 @@ function controler(c: Cas, r: Reponse, validees: boolean): string[] {
   const erreurs: string[] = [];
   const attendu = validees ? c.statut : (c.statutEnLetat ?? c.statut);
   if (r.statut !== attendu) erreurs.push(`statut ${r.statut} au lieu de ${attendu}`);
+  if (validees && c.egalite) {
+    if (r.verdict) erreurs.push(`verdict affiché (${r.verdict}) alors que plusieurs questions correspondent`);
+    if ((r.autresQuestions ?? []).join(",") !== c.egalite.join(",")) erreurs.push(`questions à égalité : ${r.autresQuestions?.join(",") ?? "aucune"} au lieu de ${c.egalite.join(",")}`);
+  }
   if (validees && c.question && r.question !== c.question) erreurs.push(`question ${r.question ?? "aucune"} au lieu de ${c.question}`);
   const titres = r.resultats.map((x) => x.titre);
   for (const a of c.attendus ?? []) if (!titres.some((t) => contient(t, a))) erreurs.push(`attendu absent : « ${a} »`);

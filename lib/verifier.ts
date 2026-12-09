@@ -333,6 +333,12 @@ export type OptionsVerifier = {
   toutesValidees?: boolean;
 };
 
+/** Nom de famille d'un candidat (« Marine Le Pen » → « Le Pen »), pour l'ordre alphabétique. */
+function nomDeFamille(slug: string): string {
+  const nom = fiches.find((f) => f.slug === slug)?.candidat ?? slug;
+  return nom.split(" ").slice(1).join(" ") || nom;
+}
+
 export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse {
   const citesC = candidatsCites(phrase);
   const cites = citesC.map((c) => c.slug);
@@ -343,6 +349,14 @@ export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse
 
   const resultats = chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug), cites);
   const validees = questionsCorrespondantes(phrase).filter((q) => q.validee || options.toutesValidees);
+
+  // Phrase sans nom de candidat qui correspond à plusieurs questions : aucun verdict, toutes les
+  // questions proposées à égalité, par ordre alphabétique du nom (décision d'Antoine, 9 décembre).
+  if (!cites.length && validees.length > 1) {
+    const egalite = [...validees].sort((a, b) => nomDeFamille(a.candidat).localeCompare(nomDeFamille(b.candidat), "fr"));
+    return { ...base, statut: resultats.length ? "elements" : "rien", autresQuestions: egalite.map((x) => x.id), resultats };
+  }
+
   const [q, ...autres] = validees;
   if (q) {
     return {
