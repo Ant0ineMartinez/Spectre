@@ -203,6 +203,65 @@ export type Candidat = {
   equipe: Relation[];
 };
 
+/* ── Accueil : le spectre en orbites ─────────────────────── */
+
+/** Mise en forme d'une valeur sur l'axe d'une mesure. */
+export type FormatValeur = {
+  /** Unité au pluriel (« ans », « % », « réacteurs »). */
+  unite?: string;
+  /** Unité quand la valeur vaut 0 ou 1 (« réacteur »). */
+  uniteSingulier?: string;
+  /** Libellés à la place des nombres (ex. 0 : « Contre », 100 : « Pour »). */
+  libelles?: Record<number, string>;
+};
+
+/** Un point de rupture chiffré : chaque candidat y a une valeur, ou pas de position connue. */
+export type MesurePhare = {
+  id: string;
+  theme: string;
+  titre: string;
+  min: number;
+  max: number;
+  graduations: number[];
+  format: FormatValeur;
+  /** Valeur par candidat (identifiant du spectre) ; null = pas de position connue. */
+  valeurs: Record<string, number | null>;
+  /** Proposition complète, par candidat. */
+  propositions: Record<string, string>;
+  /** Libellé court affiché sur l'orbite (à défaut : le titre de la mesure). */
+  libellesCourts: Record<string, string>;
+  sources: Record<string, string>;
+};
+
+export type CandidatSpectre = {
+  id: string;
+  libelle: string;
+  /** Slug de la fiche dont la photo sert de médaillon. */
+  photoDe?: string;
+};
+
+export type SpectreAccueil = {
+  /** Vrai tant que les mesures ne viennent pas des données réelles. */
+  fictif: boolean;
+  candidats: CandidatSpectre[];
+  mesures: MesurePhare[];
+  /** Mesures phares de chaque candidat, dans l'ordre de l'orbite. */
+  orbites: Record<string, string[]>;
+  critere: { texte: string; source: string | null };
+  textes: {
+    disposition: string;
+    fictif: string;
+    bandeau: string;
+    sansPosition: string;
+    retour: string;
+    aideClic: string;
+    memePosition: string;
+    pause: string;
+    reprise: string;
+    alignes: string;
+  };
+};
+
 /** Données propres à l'outil de recherche « On m'a dit que ». */
 export type DonneesRecherche = {
   synonymes: string[][];

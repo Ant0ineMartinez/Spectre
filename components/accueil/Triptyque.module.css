@@ -1,0 +1,199 @@
+.triptyque {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.carte {
+  position: relative;
+  display: block;
+  height: 380px;
+  border-radius: var(--rayon-l);
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  background: var(--sombre-surface);
+  color: var(--texte);
+  text-decoration: none;
+  transition: transform 0.35s var(--courbe), border-color 0.35s;
+}
+
+a.carte:hover {
+  transform: translateY(-6px);
+  border-color: var(--trait-fort);
+}
+
+a.carte:focus-visible {
+  outline-offset: 4px;
+}
+
+.visuel {
+  position: absolute;
+  inset: 0;
+}
+
+.bande {
+  position: absolute;
+  inset: 0;
+  background: var(--sombre-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bande:nth-child(even) {
+  background: var(--sombre-surface-3);
+}
+
+.cadrePhoto {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cadrePhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: saturate(0.85);
+}
+
+.initiales {
+  font-family: var(--police-titres);
+  font-size: 28px;
+  color: var(--texte-3);
+}
+
+.vs {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  padding: 6px 16px;
+  border-radius: var(--rayon-pilule);
+  background: rgba(10, 11, 15, 0.7);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 15, 0.05) 25%, rgba(10, 11, 15, 0.92) 100%);
+  pointer-events: none;
+}
+
+.numero {
+  position: absolute;
+  left: 28px;
+  top: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--texte-2);
+}
+
+.contenu {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.titre {
+  font-size: 30px;
+}
+
+.texte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--sombre-texte-clair);
+}
+
+.appel {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Thèmes : pas encore disponible */
+
+.inactive .titre {
+  color: var(--texte-2);
+}
+
+.inactive .texte {
+  color: var(--sombre-texte-source);
+}
+
+.visuelThemes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 70px;
+}
+
+.visuelThemes span {
+  width: 28%;
+  height: 120px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(243, 241, 234, 0.08), rgba(243, 241, 234, 0));
+  border: 1px solid rgba(243, 241, 234, 0.08);
+}
+
+.visuelThemes span:nth-child(2) {
+  margin-top: 26px;
+}
+
+.visuelThemes span:nth-child(3) {
+  margin-top: 10px;
+}
+
+.badge {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--rayon-pilule);
+  background: rgba(10, 11, 15, 0.7);
+  border: 1px solid rgba(243, 241, 234, 0.22);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 960px) {
+  .triptyque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carte {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte {
+    transition: none;
+  }
+  a.carte:hover {
+    transform: none;
+  }
+}

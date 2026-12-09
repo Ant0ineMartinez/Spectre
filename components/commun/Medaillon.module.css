@@ -1,0 +1,18 @@
+.medaillon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sombre-surface-2);
+  color: var(--sombre-texte);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.medaillon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

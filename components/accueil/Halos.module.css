@@ -59,3 +59,8 @@
     animation: none;
   }
 }
+
+/* Bouton « Mettre les animations en pause » de l'accueil */
+:global(html[data-animations="pause"]) .halo {
+  animation-play-state: paused;
+}

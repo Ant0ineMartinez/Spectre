@@ -41,9 +41,14 @@
   color: var(--texte);
 }
 
-.provisoire {
+.section {
   position: relative;
-  max-width: var(--largeur-site);
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 var(--marge-page) 64px;
+  padding: 0 var(--marge-page) 48px;
+}
+
+.large {
+  max-width: 1440px;
+  padding-bottom: 64px;
 }

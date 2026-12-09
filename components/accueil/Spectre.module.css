@@ -1,0 +1,438 @@
+.spectre {
+  position: relative;
+  margin-top: 20px;
+}
+
+/* ── Scène (grand écran) ─────────────────────────────────── */
+
+.cadre {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1360px;
+  height: 480px;
+  transform-origin: 0 0;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.scene[data-pret] {
+  opacity: 1;
+}
+
+.surtitre {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--texte-3);
+}
+
+/* Axe chiffré */
+
+.axe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.axe[data-visible] {
+  opacity: 1;
+}
+
+.axeTitre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 140px;
+  text-align: center;
+}
+
+.axeTitre .surtitre {
+  font-size: 11px;
+  margin: 0;
+}
+
+.axeNom {
+  margin: 6px 0 0;
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+
+.axeLigne {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 270px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 246, 224, 0), rgba(255, 246, 224, 0.8) 10%, rgba(255, 246, 224, 0.8) 90%, rgba(255, 246, 224, 0));
+  box-shadow: 0 0 22px rgba(255, 231, 168, 0.35);
+}
+
+.graduation {
+  position: absolute;
+  top: 264px;
+  width: 1px;
+  height: 13px;
+  background: rgba(243, 241, 234, 0.5);
+}
+
+.graduationTexte {
+  position: absolute;
+  top: 284px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--texte-3);
+}
+
+.inconnusLigne {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 410px;
+  border-top: 1px dashed rgba(243, 241, 234, 0.18);
+}
+
+.inconnusTexte {
+  position: absolute;
+  left: 80px;
+  top: 424px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.retour {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 10;
+  min-height: var(--cible-tactile);
+  padding: 0 18px;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--accent);
+  background: rgba(10, 11, 15, 0.6);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Trait pointillé entre candidats de même position */
+
+.lien {
+  position: absolute;
+  height: 0;
+  border-top: 1.5px dashed var(--liens-candidats);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* Systèmes : une étoile et son orbite */
+
+.systeme {
+  position: absolute;
+  width: 356px;
+  height: 111px;
+  transition: left 1.1s var(--courbe), top 1.1s var(--courbe);
+}
+
+.orbite {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 231, 168, 0.4);
+  transition: opacity 0.6s ease;
+}
+
+.satellites {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s ease;
+}
+
+.orbite[data-cache],
+.satellites[data-cache] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.satellite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  offset-path: path("M 0 55.5 A 178 55.5 0 1 1 356 55.5 A 178 55.5 0 1 1 0 55.5 Z");
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  offset-distance: var(--depart);
+  animation: orbite 120s linear infinite;
+}
+
+.satellite[data-actif] {
+  z-index: 20;
+}
+
+@keyframes orbite {
+  from {
+    offset-distance: var(--depart);
+  }
+  to {
+    offset-distance: calc(var(--depart) + 100%);
+  }
+}
+
+/* Pause : survol, focus clavier, bouton pause ou alignement sur l'axe */
+.scene:hover .satellite,
+.scene:focus-within .satellite,
+.scene[data-pause] .satellite {
+  animation-play-state: paused;
+}
+
+.point {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pastille {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 241, 234, 0.6);
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.satellite[data-actif] .pastille {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.etiquette {
+  position: absolute;
+  bottom: 18px;
+  left: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.etiquetteTexte {
+  font-size: 13px;
+  color: var(--texte);
+}
+
+.satellite[data-actif] .etiquetteTexte {
+  color: var(--accent);
+}
+
+.bulle {
+  position: absolute;
+  top: 24px;
+  left: 6px;
+  transform: translateX(-50%);
+  width: 280px;
+  padding: 12px 14px;
+  border-radius: var(--rayon-m);
+  background: rgba(18, 19, 25, 0.96);
+  border: 1px solid rgba(243, 241, 234, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: normal;
+}
+
+.bulleTexte {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--texte);
+}
+
+.bulleSource {
+  font-size: 12px;
+  color: var(--sombre-texte-source);
+}
+
+.bulleMeme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--liens-candidats);
+}
+
+.bulleTrait {
+  display: inline-block;
+  width: 20px;
+  border-top: 1.5px dashed var(--liens-candidats);
+}
+
+.bulleAide {
+  font-size: 11px;
+  color: var(--texte-3);
+}
+
+/* Étoile : médaillon photo avec halo lumineux */
+
+.etoile {
+  box-shadow: 0 0 0 7px rgba(255, 246, 224, 0.08), 0 0 34px rgba(255, 231, 168, 0.6);
+}
+
+.systeme > .etoile {
+  position: absolute;
+  left: 152px;
+  top: 29.5px;
+  transition: opacity 0.6s ease;
+}
+
+.etoileEstompee {
+  opacity: 0.4;
+}
+
+.valeur {
+  position: absolute;
+  left: 178px;
+  top: 88px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texte);
+}
+
+/* ── Liste (petit écran) ─────────────────────────────────── */
+
+.liste {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  text-align: left;
+}
+
+.carte {
+  padding: 16px 18px;
+  border-radius: var(--rayon-m);
+  border: 1px solid var(--trait);
+  background: rgba(22, 23, 28, 0.7);
+}
+
+.carteTete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.carteNom {
+  font-size: 20px;
+}
+
+.carteMesures {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.carteMesures li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.carteMesure {
+  font-size: 15px;
+  color: var(--texte);
+}
+
+/* ── Légende et pause ────────────────────────────────────── */
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.legende {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.aPreciser {
+  color: var(--accent);
+}
+
+.pause {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--rayon-pilule);
+  border: 1px solid var(--trait-fort);
+  background: transparent;
+  color: var(--texte-2);
+  font-size: 12px;
+}
+
+.pause:hover {
+  color: var(--texte);
+}
+
+@media (max-width: 899px) {
+  .cadre {
+    display: none;
+  }
+  .liste {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satellite {
+    animation: none;
+  }
+  .systeme,
+  .scene,
+  .axe,
+  .orbite,
+  .satellites {
+    transition: none;
+  }
+}

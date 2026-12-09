@@ -21,6 +21,7 @@
   --sombre-lumiere: #ffe7a8;
   --sombre-surface: #16171c;
   --sombre-surface-2: #1e1f25;
+  --sombre-surface-3: #23242b;
   --sombre-trait: rgba(243, 241, 234, 0.12);
   --sombre-trait-fort: rgba(243, 241, 234, 0.3);
   --liens-candidats: #e5484d;
@@ -56,6 +57,14 @@
   --verdict-faux-texte: #8a1f17;
   --verdict-nc-fond: #e9e8e2;
   --verdict-nc-texte: #3f3e38;
+
+  /* ── Tons des résultats sur fond sombre (vrai / mitigé / faux) ── */
+  --ton-vrai-sombre: #7fd69a;
+  --ton-mitige-sombre: #f2b84b;
+  --ton-faux-sombre: #ff7b72;
+  --sombre-texte-clair: #e8e6df;
+  --sombre-texte-source: #a8a69d;
+  --sombre-sur-lumiere: #1a1508;
 
   /* ── Bandeau « Données fictives » ─────────────────────── */
   --fictif-fond-clair: #fff1cc;
