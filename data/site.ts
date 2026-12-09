@@ -22,6 +22,15 @@ export const site = {
     statut: "Version de travail, non publiée",
   },
 
+  /**
+   * « Signaler une erreur » (décision A3) : adresse du formulaire Tally (https://tally.so/r/…).
+   * Vide tant que le formulaire n'est pas créé : le lien ne s'affiche pas.
+   */
+  signalement: {
+    formulaire: "",
+    libelle: "Signaler une erreur",
+  },
+
   /** Bandeau affiché sur toute page qui montre des données fictives. */
   bandeauFictif: "Données fictives : cette page sert à valider la présentation, pas à informer.",
 } as const;

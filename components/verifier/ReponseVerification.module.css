@@ -283,3 +283,10 @@
 .sources a {
   color: inherit;
 }
+
+/* « Signaler une erreur » sous chaque réponse (garde-fou toujours visible). */
+.signaler {
+  justify-self: start;
+  font-size: 13px;
+  color: var(--texte-3);
+}

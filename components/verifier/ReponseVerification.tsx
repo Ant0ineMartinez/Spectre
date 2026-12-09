@@ -3,6 +3,8 @@ import { toutesSources } from "@/data/verifier/sources";
 import { fiches } from "@/data/fiches";
 import { NIVEAUX_REPONSE, ORIGINES_REPONSE, VERDICTS_SITE } from "@/lib/libelles";
 import { liens } from "@/lib/routes";
+import { lienSignalement } from "@/lib/signalement";
+import { site } from "@/data/site";
 import { dateLongue } from "@/lib/fiche";
 import { etiquetteResultat, questionParId, verdictAttribue } from "@/lib/verifier";
 import type { Reponse, Resultat } from "@/lib/types-verifier";
@@ -170,6 +172,12 @@ export function ReponseVerification({ reponse, complete = false, choisir }: Prop
             ))}
           </ul>
         </>
+      ) : null}
+
+      {lienSignalement(reponse.phrase) ? (
+        <a href={lienSignalement(reponse.phrase)!} target="_blank" rel="noopener noreferrer" className={styles.signaler}>
+          {site.signalement.libelle}
+        </a>
       ) : null}
     </div>
   );

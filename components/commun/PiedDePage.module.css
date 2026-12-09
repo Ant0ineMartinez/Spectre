@@ -16,3 +16,8 @@
   gap: 12px;
   font-size: 13px;
 }
+
+.signaler {
+  color: inherit;
+  font-weight: 500;
+}
