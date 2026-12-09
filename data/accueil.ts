@@ -161,6 +161,7 @@ export const blocVerifier = {
   exempleSaisie: fiches[0]?.recherche.exempleSaisie ?? "",
 };
 
+/** Triptyque de l'accueil (entrée 13 : cartes de 680 px, effet « verre liquide »). */
 export const triptyque = {
   candidats: {
     numero: "01",
@@ -181,5 +182,7 @@ export const triptyque = {
     titre: "Les thèmes",
     texte: "Un thème, tous les candidats : ce qui fait consensus, les points de rupture, et qui se place où.",
     badge: "Bientôt disponible",
+    // Décor de la carte (entrée 13) : noms de thèmes en serif sur plusieurs plans de flou.
+    decor: ["Retraites", "Énergie", "Pouvoir d’achat", "Santé", "Institutions", "Budget", "Sécurité"],
   },
 };

@@ -1,3 +1,5 @@
+/* Triptyque de l'accueil : variante B3 « verre liquide » (vue macro, entrée 13). */
+
 .triptyque {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7,108 +9,251 @@
 .carte {
   position: relative;
   display: block;
-  height: 440px;
+  height: 680px;
   border-radius: var(--rayon-l);
   overflow: hidden;
-  border: 1px solid var(--trait);
-  background: var(--sombre-surface);
+  border: 1px solid rgba(243, 241, 234, 0.1);
+  background: #121318;
   color: var(--texte);
   text-decoration: none;
-  transition: transform 0.35s var(--courbe), border-color 0.35s;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  transition: transform 0.35s var(--courbe), box-shadow 0.35s ease;
 }
 
 a.carte:hover {
   transform: translateY(-6px);
-  border-color: var(--trait-fort);
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9);
 }
 
 a.carte:focus-visible {
   outline-offset: 4px;
 }
 
-.visuel {
+/* Image plein cadre : elle grossit légèrement au survol. */
+.image {
   position: absolute;
   inset: 0;
+  transition: transform 0.9s var(--courbe);
 }
 
-.bande {
-  position: absolute;
-  inset: 0;
-  background: var(--sombre-surface-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.bande:nth-child(even) {
-  background: var(--sombre-surface-3);
-}
-
-.cadrePhoto {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cadrePhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: saturate(0.85);
+a.carte:hover .image {
+  transform: scale(1.04);
 }
 
 .initiales {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--police-titres);
   font-size: 28px;
   color: var(--texte-3);
 }
 
+/* 01 · 7 bandes verticales, une par candidat */
+
+.bande {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: var(--sombre-surface-2);
+  border-right: 1px solid rgba(10, 11, 15, 0.85);
+}
+
+.bande:last-child {
+  border-right: 0;
+}
+
+.bande img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+/* 02 · Face-à-face coupé en diagonale */
+
+.duelMoitie {
+  position: absolute;
+  inset: 0;
+  background: var(--sombre-surface-2);
+}
+
+.duelMoitie[data-cote="gauche"] {
+  clip-path: polygon(0 0, 64% 0, 36% 100%, 0 100%);
+}
+
+.duelMoitie[data-cote="droite"] {
+  clip-path: polygon(64% 0, 100% 0, 100% 100%, 36% 100%);
+  background: var(--sombre-surface-3);
+}
+
+.duelPhoto {
+  position: absolute;
+  top: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+[data-cote="gauche"] > .duelPhoto,
+[data-cote="gauche"] > .initiales {
+  left: 0;
+  right: 36%;
+}
+
+[data-cote="droite"] > .duelPhoto,
+[data-cote="droite"] > .initiales {
+  right: 0;
+  left: 36%;
+}
+
+.duelVoile {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: soft-light;
+}
+
+[data-cote="gauche"] > .duelVoile {
+  background: linear-gradient(90deg, rgba(180, 35, 24, 0.45) 0%, rgba(180, 35, 24, 0) 55%);
+}
+
+[data-cote="droite"] > .duelVoile {
+  background: linear-gradient(270deg, rgba(29, 78, 216, 0.5) 0%, rgba(29, 78, 216, 0) 55%);
+}
+
+.duelCoupe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.duelCoupe line {
+  stroke: rgba(243, 241, 234, 0.55);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.duelLisere {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 4px;
+}
+
+.duelLisere[data-cote="gauche"] {
+  left: 0;
+  background: #b42318;
+}
+
+.duelLisere[data-cote="droite"] {
+  right: 0;
+  background: #1d4ed8;
+}
+
 .vs {
   position: absolute;
   left: 50%;
-  top: 38%;
+  top: 42%;
   transform: translate(-50%, -50%);
-  padding: 6px 16px;
-  border-radius: var(--rayon-pilule);
-  background: rgba(10, 11, 15, 0.7);
-  font-weight: 600;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 11, 15, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 241, 234, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
   font-size: 22px;
-  letter-spacing: 0.02em;
 }
 
-.voile {
+/* 03 · Thèmes : noms en serif sur plusieurs plans de flou */
+
+.motTheme {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 11, 15, 0.05) 25%, rgba(10, 11, 15, 0.92) 100%);
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Verre liquide sous le texte */
+
+.verre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
   pointer-events: none;
 }
+
+.verre i {
+  position: absolute;
+  display: block;
+}
+
+.verre i:nth-child(1) {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 15, 0) 0%, rgba(10, 11, 15, 0.35) 100%);
+}
+
+.verre i:nth-child(2) {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 224px;
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(22px) saturate(1.7) brightness(1.05);
+  backdrop-filter: blur(22px) saturate(1.7) brightness(1.05);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.08) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Texte */
 
 .numero {
   position: absolute;
   left: 28px;
   top: 24px;
+  padding: 5px 10px;
+  border-radius: var(--rayon-pilule);
+  background: rgba(10, 11, 15, 0.55);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: var(--texte-2);
+  color: var(--sombre-texte-clair);
 }
 
 .contenu {
   position: absolute;
-  left: 28px;
-  right: 28px;
-  bottom: 28px;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
 }
 
 .titre {
-  font-size: 30px;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .texte {
@@ -121,6 +266,7 @@ a.carte:focus-visible {
 .appel {
   font-size: 15px;
   font-weight: 500;
+  color: var(--accent);
 }
 
 /* Thèmes : pas encore disponible */
@@ -133,42 +279,16 @@ a.carte:focus-visible {
   color: var(--sombre-texte-source);
 }
 
-.visuelThemes {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 18px;
-  padding-top: 70px;
-}
-
-.visuelThemes span {
-  width: 28%;
-  height: 120px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(243, 241, 234, 0.08), rgba(243, 241, 234, 0));
-  border: 1px solid rgba(243, 241, 234, 0.08);
-}
-
-.visuelThemes span:nth-child(2) {
-  margin-top: 26px;
-}
-
-.visuelThemes span:nth-child(3) {
-  margin-top: 10px;
-}
-
 .badge {
   position: absolute;
-  right: 22px;
-  top: 18px;
+  right: 24px;
+  top: 22px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 7px 14px;
   border-radius: var(--rayon-pilule);
-  background: rgba(10, 11, 15, 0.7);
+  background: rgba(10, 11, 15, 0.6);
   border: 1px solid rgba(243, 241, 234, 0.22);
   font-size: 12px;
   font-weight: 500;
@@ -180,20 +300,23 @@ a.carte:focus-visible {
   stroke-width: 2;
 }
 
-@media (max-width: 960px) {
+/* Petit écran : une colonne, cartes moins hautes (choix du dev, le prototype ne fixe que la colonne). */
+@media (max-width: 900px) {
   .triptyque {
     grid-template-columns: minmax(0, 1fr);
   }
   .carte {
-    height: 300px;
+    height: 560px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carte {
+  .carte,
+  .image {
     transition: none;
   }
-  a.carte:hover {
+  a.carte:hover,
+  a.carte:hover .image {
     transform: none;
   }
 }

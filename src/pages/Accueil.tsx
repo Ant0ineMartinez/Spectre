@@ -3,23 +3,11 @@ import { Spectre } from "@/components/accueil/Spectre";
 import { Triptyque } from "@/components/accueil/Triptyque";
 import { BandeauFictif } from "@/components/commun/BandeauFictif";
 import { spectre } from "@/data/accueil";
-import { fiches } from "@/data/fiches";
 import { pages } from "@/data/site";
-import { initiales } from "@/lib/format";
 import styles from "./Accueil.module.css";
 
 export function Accueil() {
   const p = pages.accueil;
-  const candidatsFiches = [...fiches]
-    .sort((a, b) => a.nomTri.localeCompare(b.nomTri, "fr"))
-    .map((f) => ({
-      slug: f.slug,
-      nom: f.nomAffiche,
-      nomTri: f.nomTri,
-      initiales: initiales(f.nomAffiche),
-      photo: f.photos[0]?.fichier ?? null,
-    }));
-
   return (
     <div className={styles.accueil}>
       {spectre.fictif && <BandeauFictif texte={spectre.textes.bandeau} />}
@@ -42,7 +30,7 @@ export function Accueil() {
       </div>
 
       <div className={`${styles.section} ${styles.large}`}>
-        <Triptyque candidats={candidatsFiches} />
+        <Triptyque />
       </div>
     </div>
   );
