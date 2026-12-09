@@ -55,11 +55,11 @@
   z-index: 1;
 }
 
-/* Chevauchement réduit de 30 à 6 px : 24 px d'air en plus entre la galaxie et la recherche
-   (commentaire d'Antoine, 9 décembre, 18 h 40). */
+/* Bloc décollé de la scène : 48 px d'air en plus entre la galaxie et la recherche par rapport à
+   l'entrée 14 (demandes d'Antoine, 9 décembre, 18 h 40 puis « encore 24 px »). */
 @media (min-width: 900px) {
   .remonte {
-    margin-top: -6px;
+    margin-top: 18px;
   }
 }
 
