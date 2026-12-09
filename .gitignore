@@ -1,0 +1,14 @@
+# Dépendances et fichiers générés
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Copies locales des artefacts, téléchargées pour l'import des fiches
+sources/
+
+# Divers
+.DS_Store
+npm-debug.log*
+.env*

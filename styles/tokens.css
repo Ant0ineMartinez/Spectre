@@ -1,0 +1,114 @@
+/*
+  Jetons de design : toutes les valeurs visuelles du site, à un seul endroit.
+  Les valeurs qui font foi sont dans le doc du projet `claude/decisions-vue-macro.md`.
+  Les composants n'utilisent que les jetons « sémantiques » en bas de fichier (--fond, --texte…),
+  qui changent selon l'ambiance (sombre pour l'accueil, claire pour les pages intérieures).
+*/
+
+:root {
+  /* ── Polices ─────────────────────────────────────────────
+     Pour changer la police des titres : remplacer le fichier dans app/fonts.ts.
+     Ce jeton reste le seul utilisé par les composants. */
+  --police-titres: var(--font-titres), Georgia, serif;
+  --police-texte: var(--font-texte), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --graisse-titres: 600;
+
+  /* ── Accueil sombre ───────────────────────────────────── */
+  --sombre-fond: #0a0b0f;
+  --sombre-texte: #f3f1ea;
+  --sombre-texte-2: #c9c6bb;
+  --sombre-texte-3: #8d8b83;
+  --sombre-lumiere: #ffe7a8;
+  --sombre-surface: #16171c;
+  --sombre-surface-2: #1e1f25;
+  --sombre-trait: rgba(243, 241, 234, 0.12);
+  --sombre-trait-fort: rgba(243, 241, 234, 0.3);
+  --liens-candidats: #e5484d;
+  --halo-bleu: rgba(46, 84, 255, 0.28);
+  --halo-blanc: rgba(243, 241, 234, 0.12);
+  --halo-rouge: rgba(229, 56, 66, 0.22);
+
+  /* ── Pages intérieures claires ────────────────────────── */
+  --clair-fond: #f6f5f1;
+  --clair-texte: #17181c;
+  --clair-texte-2: #4a4943;
+  --clair-texte-3: #5e5d57;
+  --clair-surface: #ffffff;
+  --clair-trait: #e2e0d8;
+  --clair-trait-fort: #c9c7be;
+  --clair-lien: #2b2a6b;
+
+  /* ── Face-à-face ──────────────────────────────────────── */
+  --face-gauche: #b42318;
+  --face-droite: #1d4ed8;
+
+  /* ── Niveaux de preuve (libellés dans lib/libelles.ts) ── */
+  --preuve-etabli: #1d7a46;
+  --preuve-discute: #a86400;
+  --preuve-accusation: #b3261e;
+
+  /* ── Verdicts « On m'a dit que » (fond, texte) ────────── */
+  --verdict-vrai-fond: #dcefdf;
+  --verdict-vrai-texte: #1e5a2a;
+  --verdict-trompeur-fond: #fbe6c2;
+  --verdict-trompeur-texte: #6e4200;
+  --verdict-faux-fond: #f7dcd9;
+  --verdict-faux-texte: #8a1f17;
+  --verdict-nc-fond: #e9e8e2;
+  --verdict-nc-texte: #3f3e38;
+
+  /* ── Bandeau « Données fictives » ─────────────────────── */
+  --fictif-fond-clair: #fff1cc;
+  --fictif-texte-clair: #5c4300;
+  --fictif-fond-sombre: rgba(255, 231, 168, 0.1);
+  --fictif-texte-sombre: #ffe7a8;
+
+  /* ── Formes et mesures ────────────────────────────────── */
+  --rayon-s: 8px;
+  --rayon-m: 12px;
+  --rayon-l: 24px;
+  --rayon-pilule: 999px;
+  --largeur-site: 1200px;
+  --largeur-lecture: 760px;
+  --marge-page: clamp(16px, 4vw, 40px);
+  --cible-tactile: 44px;
+  --courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── Jetons sémantiques par ambiance ──────────────────────── */
+
+[data-ambiance="sombre"] {
+  --fond: var(--sombre-fond);
+  --texte: var(--sombre-texte);
+  --texte-2: var(--sombre-texte-2);
+  --texte-3: var(--sombre-texte-3);
+  --surface: var(--sombre-surface);
+  --trait: var(--sombre-trait);
+  --trait-fort: var(--sombre-trait-fort);
+  --lien: var(--sombre-lumiere);
+  --accent: var(--sombre-lumiere);
+  --focus: var(--sombre-lumiere);
+  --entete-fond: transparent;
+  --entete-trait: transparent;
+  --fictif-fond: var(--fictif-fond-sombre);
+  --fictif-texte: var(--fictif-texte-sombre);
+  color-scheme: dark;
+}
+
+[data-ambiance="claire"] {
+  --fond: var(--clair-fond);
+  --texte: var(--clair-texte);
+  --texte-2: var(--clair-texte-2);
+  --texte-3: var(--clair-texte-3);
+  --surface: var(--clair-surface);
+  --trait: var(--clair-trait);
+  --trait-fort: var(--clair-trait-fort);
+  --lien: var(--clair-lien);
+  --accent: var(--clair-texte);
+  --focus: var(--clair-lien);
+  --entete-fond: var(--clair-surface);
+  --entete-trait: var(--clair-trait);
+  --fictif-fond: var(--fictif-fond-clair);
+  --fictif-texte: var(--fictif-texte-clair);
+  color-scheme: light;
+}

@@ -1,0 +1,18 @@
+/* Le pied de page reste clair, y compris sous l'accueil sombre (prototype vue macro). */
+.pied {
+  position: relative;
+  background: var(--clair-fond);
+  color: var(--clair-texte-2);
+  border-top: 1px solid var(--clair-trait);
+  padding: 28px var(--marge-page);
+}
+
+.interieur {
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}

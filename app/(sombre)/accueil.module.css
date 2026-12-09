@@ -1,0 +1,49 @@
+.accueil {
+  position: relative;
+}
+
+.accroche {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px var(--marge-page) 32px;
+  text-align: center;
+}
+
+.surtitre {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--texte-3);
+}
+
+.titre {
+  margin-top: 14px;
+  font-size: clamp(64px, 11vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.baseline {
+  margin: 18px auto 0;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--texte-2);
+}
+
+.baseline span {
+  display: block;
+}
+
+.baseline .fort {
+  color: var(--texte);
+}
+
+.provisoire {
+  position: relative;
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: 0 var(--marge-page) 64px;
+}

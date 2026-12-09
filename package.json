@@ -1,0 +1,32 @@
+{
+  "name": "spectre-politique",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spectre Politique : outil d'utilité publique pour comparer les candidats à la présidentielle 2027.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "tsc --noEmit",
+    "import:fiches": "tsx scripts/import-fiches.ts",
+    "controle:donnees": "tsx scripts/controle-donnees.ts"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "27.4.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}

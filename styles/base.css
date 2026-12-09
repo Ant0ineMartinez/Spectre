@@ -1,0 +1,119 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  background: var(--clair-fond);
+  color: var(--clair-texte);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titres);
+  font-weight: var(--graisse-titres);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+a {
+  color: var(--lien);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ambiance {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.ambiance > main {
+  position: relative;
+  flex: 1;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: 48px var(--marge-page) 72px;
+}
+
+.conteneur-lecture {
+  width: 100%;
+  max-width: var(--largeur-lecture);
+  margin: 0 auto;
+  padding: 48px var(--marge-page) 72px;
+}
+
+.en-construction {
+  margin-top: 32px;
+  padding: 20px 24px;
+  border: 1px dashed var(--trait-fort);
+  border-radius: var(--rayon-m);
+  color: var(--texte-3);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

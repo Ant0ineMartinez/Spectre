@@ -1,0 +1,61 @@
+.halos {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1400px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.halo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.bleu {
+  left: 4%;
+  top: 140px;
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle, var(--halo-bleu) 0%, transparent 65%);
+  animation: derive-1 42s ease-in-out infinite;
+}
+
+.blanc {
+  left: 36%;
+  top: -120px;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, var(--halo-blanc) 0%, transparent 65%);
+  animation: derive-2 36s ease-in-out infinite;
+}
+
+.rouge {
+  right: 2%;
+  top: 520px;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--halo-rouge) 0%, transparent 65%);
+  animation: derive-3 48s ease-in-out infinite;
+}
+
+@keyframes derive-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(520px, 180px); }
+}
+
+@keyframes derive-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-220px, 260px); }
+}
+
+@keyframes derive-3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-560px, -200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo {
+    animation: none;
+  }
+}
