@@ -635,6 +635,7 @@ a.navCandidat:hover {
 
 .panneau {
   padding: 32px 0;
+  container: panneau / inline-size;
 }
 
 .panneau > h2 {
@@ -959,24 +960,6 @@ a.navCandidat:hover {
 
 /* ── Équipe ─────────────────────────────────────────────── */
 
-.cercle + .cercle {
-  margin-top: 28px;
-}
-
-.cercleTitre {
-  margin: 0 0 12px;
-  padding-top: 10px;
-  border-top: 2px solid var(--texte);
-  font-size: 20px;
-}
-
-.relations {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 16px;
-  align-items: start;
-}
-
 .relation {
   display: flex;
   flex-direction: column;
@@ -1055,27 +1038,275 @@ a.navCandidat:hover {
   margin-top: 12px !important;
 }
 
+/* Schéma en trois cercles (journal Fiches n° 2) */
+
+.orbite {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@container panneau (max-width: 760px) {
+  .orbite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Marge latérale : les noms des pastilles du bord débordent du cercle. */
+.cercles {
+  position: relative;
+  width: calc(100% - 112px);
+  max-width: 520px;
+  aspect-ratio: 1;
+  margin: 24px auto;
+}
+
+.anneau {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid var(--trait);
+  background: color-mix(in srgb, var(--clair-lien) 5%, transparent);
+}
+
+.anneau span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  padding: 1px 8px;
+  border-radius: var(--rayon-pilule);
+  background: var(--fond);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texte-3);
+  white-space: nowrap;
+}
+
+.centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.centre b {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.centrePhotos {
+  display: flex;
+}
+
+.centrePhotos > img,
+.centrePhotos > span {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--fond);
+  box-shadow: 0 0 0 1px var(--trait);
+  position: relative;
+  z-index: 1;
+}
+
+.centrePhotos > span {
+  display: grid;
+  place-items: center;
+  background: var(--clair-trait);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.centrePhotos > * + * {
+  margin-left: -12px;
+  z-index: 0;
+}
+
+.noeud {
+  position: absolute;
+  width: 8.5em;
+  transform: translate(-50%, -26px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+}
+
+.noeud[data-haut] {
+  flex-direction: column-reverse;
+  transform: translate(-50%, calc(-100% + 26px));
+}
+
+.noeud i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--texte-3);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--fond);
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+
+.noeud i[data-gravite="condamnation"] {
+  border-color: var(--preuve-etabli);
+}
+
+.noeud i[data-gravite="procedure"] {
+  border-color: var(--preuve-discute);
+}
+
+.noeud i[data-gravite="plainte"] {
+  border-color: var(--preuve-accusation);
+}
+
+.noeud > span {
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fond) 85%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.noeud small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--texte-3);
+}
+
+.noeud:hover i {
+  transform: scale(1.06);
+}
+
+.noeud[aria-pressed="true"] i {
+  background: var(--texte);
+  color: var(--fond);
+}
+
+.noeud:focus-visible {
+  outline: none;
+}
+
+.noeud:focus-visible i {
+  outline: 3px solid color-mix(in srgb, var(--clair-lien) 60%, transparent);
+  outline-offset: 3px;
+}
+
+.cleCercles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+.cleCercles .gravite {
+  font-size: 12px;
+  padding: 0 7px;
+}
+
+.cercleActif {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-3);
+}
+
+/* Petit écran : noms seuls, pastilles réduites. */
+@container panneau (max-width: 480px) {
+  .cercles {
+    width: calc(100% - 76px);
+  }
+  .noeud {
+    width: 6em;
+    transform: translate(-50%, -19px);
+  }
+  .noeud[data-haut] {
+    transform: translate(-50%, calc(-100% + 19px));
+  }
+  .noeud i {
+    width: 38px;
+    height: 38px;
+    border-width: 2.5px;
+    font-size: 13px;
+  }
+  .noeud > span {
+    font-size: 12px;
+  }
+  .noeud small {
+    display: none;
+  }
+  .centrePhotos > img,
+  .centrePhotos > span {
+    width: 36px;
+    height: 36px;
+  }
+  .centre b {
+    font-size: 12px;
+  }
+  .anneau span {
+    font-size: 10px;
+    padding: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noeud i {
+    transition: none;
+  }
+}
+
 /* ── Nébuleuse d'influences ─────────────────────────────── */
 
 .nebuleuse {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-areas: "a c b" "d c e";
+  gap: 18px;
+  align-items: center;
 }
 
 .noyau {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  border-radius: var(--rayon-l);
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--clair-lien) 14%, transparent), transparent 70%);
+  grid-area: c;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--clair-lien) 20%, transparent), transparent 70%);
   text-align: center;
 }
 
 .noyau b {
+  display: block;
   font-family: var(--police-titres);
   font-weight: var(--graisse-titres);
   font-size: 22px;
@@ -1086,10 +1317,37 @@ a.navCandidat:hover {
   color: var(--texte-3);
 }
 
+/* Nuage : forme organique, comme dans l'artefact Fiches. */
 .nuage {
-  padding: 18px;
-  border-radius: 28px;
-  background: color-mix(in srgb, var(--clair-lien) 6%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 170px;
+  padding: 22px 20px 20px;
+  border-radius: 46% 54% 50% 50% / 42% 44% 56% 58%;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--clair-lien) 15%, transparent),
+    color-mix(in srgb, var(--clair-lien) 4%, transparent) 72%,
+    transparent
+  );
+}
+
+@container panneau (max-width: 720px) {
+  .nebuleuse {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "c" "a" "b" "d" "e";
+  }
+  .noyau {
+    max-width: none;
+    aspect-ratio: auto;
+    min-height: 110px;
+    border-radius: 28px;
+  }
+  .nuage {
+    min-height: 0;
+    border-radius: 28px;
+  }
 }
 
 .nuage h3 {

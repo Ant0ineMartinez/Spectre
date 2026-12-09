@@ -2,6 +2,7 @@
   Calculs d'une fiche : décomptes des onglets, tuiles du tableau de bord, liste des sources.
   Règles reprises à l'identique de l'artefact Fiches (des décomptes, jamais de notes).
 */
+import { ORDRE_SECTIONS } from "@/data/fiche";
 import { sources } from "@/data/fiches/sources";
 import { tonVerdict } from "./libelles";
 import type { Candidat, CleSection, CleSource } from "./types";
@@ -59,7 +60,13 @@ export type Tuile = {
   repartition?: { vrai: number; mitige: number; faux: number };
 };
 
+/** Tuiles du tableau de bord, dans l'ordre des onglets. */
 export function tuiles(c: Candidat): Tuile[] {
+  const rang = (t: Tuile) => ORDRE_SECTIONS.indexOf(t.section);
+  return tuilesBrutes(c).sort((a, b) => rang(a) - rang(b));
+}
+
+function tuilesBrutes(c: Candidat): Tuile[] {
   const inconstitutionnelles = c.programme.filter((m) => /nconstitutionnelle/.test(m.verdictJuridique ?? "")).length;
   const condamnations = c.justice.filter((a) => /^Condamnation/.test(a.statut));
   const definitives = condamnations.filter((a) => /^Condamnation définitive/.test(a.statut)).length;

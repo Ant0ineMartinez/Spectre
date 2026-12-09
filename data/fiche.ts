@@ -69,6 +69,9 @@ export const texteFiche = {
     masquerDetail: "Masquer le détail",
   },
   equipe: {
+    schema: "Cercles de l’entourage : choisir une personne",
+    contour: "Contour : point de vigilance le plus fort ·",
+    gravites: { condamnation: "Condamnation", procedure: "Procédure en cours", plainte: "Plainte", "sans-suite": "Aucun" },
     cercle: "Cercle",
     lien: "Le lien",
     expert: "Lecture d’expert",

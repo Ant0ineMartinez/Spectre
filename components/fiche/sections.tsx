@@ -4,6 +4,8 @@ import { sources } from "@/data/fiches/sources";
 import { repartitionVerdicts, sourcesDeLaFiche } from "@/lib/fiche";
 import { APPORTS_RELATION, CERCLES, ORDRE_GRAVITE, SENS_VOTE, TYPES_INFLUENCE, tonVerdict } from "@/lib/libelles";
 import type { Candidat, GraviteVigilance, Relation } from "@/lib/types";
+import { Photo } from "@/components/commun/Photo";
+import { initiales } from "@/lib/format";
 import { Avertissement, BadgePreuve, CarteMesure, CarteSimple, ListeSources, SectionVide } from "./elements";
 import styles from "./fiche.module.css";
 
@@ -121,26 +123,94 @@ function CarteRelation({ r }: { r: Relation }) {
   );
 }
 
+/* Géométrie des cercles (journal Fiches n° 2) : rayons en part du diamètre, décalage angulaire par cercle. */
+const RAYONS: Record<1 | 2 | 3, number> = { 1: 0.36, 2: 0.62, 3: 0.86 };
+const DECALAGES: Record<1 | 2 | 3, number> = { 1: 0, 2: 60, 3: 120 };
+
+const resumeVigilance = (r: Relation) => {
+  const cond = r.vigilance.filter((v) => v.gravite === "condamnation").length;
+  const proc = r.vigilance.filter((v) => v.gravite === "procedure").length;
+  return (
+    [cond ? `${cond} condamnation${cond > 1 ? "s" : ""}` : "", proc ? `${proc} procédure${proc > 1 ? "s" : ""} en cours` : ""]
+      .filter(Boolean)
+      .join(" · ") || "Aucune procédure"
+  );
+};
+
 export function SectionEquipe({ c }: Props) {
+  const [choix, setChoix] = useState(0);
+  const actif = c.equipe[choix] ?? c.equipe[0];
+  const t = texteFiche.equipe;
+  if (!c.equipe.length) return <SectionVide />;
+
   return (
     <>
-      {([1, 2, 3] as const).map((cercle) => {
-        const relations = c.equipe.filter((r) => r.cercle === cercle);
-        if (!relations.length) return null;
-        return (
-          <div key={cercle} className={styles.cercle}>
-            <h3 className={styles.cercleTitre}>
-              {texteFiche.equipe.cercle} {cercle} · {CERCLES[cercle].titre}
-            </h3>
-            <div className={styles.relations}>
-              {relations.map((r) => (
-                <CarteRelation key={r.nom} r={r} />
-              ))}
+      <div className={styles.orbite}>
+        <div>
+          <div className={styles.cercles} role="group" aria-label={t.schema}>
+            {([3, 2, 1] as const).map((cercle) => (
+              <div key={cercle} className={styles.anneau} style={{ width: `${RAYONS[cercle] * 100}%` }} aria-hidden="true">
+                <span>{CERCLES[cercle].court}</span>
+              </div>
+            ))}
+            <div className={styles.centre} aria-hidden="true">
+              <div className={styles.centrePhotos}>
+                {c.photos.map((p) => (
+                  <Photo key={p.fichier} src={p.fichier} alt="" repli={<span>{initiales(p.alt)}</span>} />
+                ))}
+              </div>
+              <b>{c.nomCourt}</b>
             </div>
+            {([1, 2, 3] as const).flatMap((cercle) => {
+              const groupe = c.equipe.filter((r) => r.cercle === cercle);
+              return groupe.map((r, i) => {
+                const angle = ((-90 + DECALAGES[cercle] + (i * 360) / groupe.length) * Math.PI) / 180;
+                const index = c.equipe.indexOf(r);
+                return (
+                  <button
+                    key={r.nom}
+                    type="button"
+                    className={styles.noeud}
+                    data-haut={Math.sin(angle) < -0.2 ? "" : undefined}
+                    aria-pressed={actif === r}
+                    aria-label={`${r.nom}, ${CERCLES[cercle].court.toLowerCase()} : ${resumeVigilance(r)}`}
+                    onClick={() => setChoix(index)}
+                    style={{
+                      left: `${(50 + RAYONS[cercle] * 50 * Math.cos(angle)).toFixed(2)}%`,
+                      top: `${(50 + RAYONS[cercle] * 50 * Math.sin(angle)).toFixed(2)}%`,
+                    }}
+                  >
+                    <i data-gravite={pireGravite(r) ?? "sans-suite"}>{initiales(r.nom)}</i>
+                    <span>
+                      {r.nom}
+                      <small>{resumeVigilance(r)}</small>
+                    </span>
+                  </button>
+                );
+              });
+            })}
           </div>
-        );
-      })}
-      <Avertissement>{texteFiche.equipe.avertissement}</Avertissement>
+          <p className={styles.cleCercles}>
+            {t.contour}{" "}
+            {ORDRE_GRAVITE.map((g) => (
+              <span key={g} className={styles.gravite} data-gravite={g}>
+                {t.gravites[g]}
+              </span>
+            ))}
+          </p>
+        </div>
+        <div aria-live="polite">
+          {actif ? (
+            <>
+              <p className={styles.cercleActif}>
+                {t.cercle} {actif.cercle} · {CERCLES[actif.cercle].titre}
+              </p>
+              <CarteRelation r={actif} />
+            </>
+          ) : null}
+        </div>
+      </div>
+      <Avertissement>{t.avertissement}</Avertissement>
     </>
   );
 }
@@ -151,25 +221,28 @@ export function SectionEquipe({ c }: Props) {
 export function SectionNebuleuse({ c }: Props) {
   const t = texteFiche.influences;
   const [accusations, setAccusations] = useState(false);
-  const nbAccusations = c.influences.flatMap((g) => g.liens).filter((l) => l.niveau === "accusation").length;
-  const tous = c.influences.flatMap((g) => g.liens.map((l) => ({ ...l, groupe: g.titre })));
-  const visibles = tous.filter((l) => accusations || l.niveau !== "accusation");
   const [choix, setChoix] = useState<string | null>(null);
+  const visible = (niveau: string) => accusations || niveau !== "accusation";
+  const tous = c.influences.flatMap((g) => g.liens.map((l) => ({ ...l, groupe: g.titre })));
+  const nbAccusations = tous.filter((l) => l.niveau === "accusation").length;
+  const visibles = tous.filter((l) => visible(l.niveau));
   const actif = visibles.find((l) => l.nom === choix) ?? visibles[0];
 
   return (
     <>
       <div className={styles.nebuleuse}>
         <div className={styles.noyau}>
-          <b>{c.nomAffiche}</b>
-          <small>{c.partiCourt}</small>
+          <div>
+            <b>{c.nomAffiche}</b>
+            <small>{c.partiCourt}</small>
+          </div>
         </div>
         {c.influences.map((g) => (
-          <div key={g.zone} className={styles.nuage}>
+          <div key={g.zone} className={styles.nuage} style={{ gridArea: g.zone }}>
             <h3>{g.titre}</h3>
             <div className={styles.pastilles}>
               {g.liens
-                .filter((l) => accusations || l.niveau !== "accusation")
+                .filter((l) => visible(l.niveau))
                 .map((l) => (
                   <button
                     key={l.nom}
