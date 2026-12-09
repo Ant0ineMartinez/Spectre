@@ -8,11 +8,8 @@ import { pages } from "@/data/site";
 import { initiales } from "@/lib/format";
 import styles from "./Accueil.module.css";
 
-const photoDe = (slug?: string) => fiches.find((f) => f.slug === slug)?.photos[0]?.fichier ?? null;
-
 export function Accueil() {
   const p = pages.accueil;
-  const photosSpectre = Object.fromEntries(spectre.candidats.map((c) => [c.id, photoDe(c.photoDe)]));
   const candidatsFiches = [...fiches]
     .sort((a, b) => a.nomTri.localeCompare(b.nomTri, "fr"))
     .map((f) => ({
@@ -37,7 +34,7 @@ export function Accueil() {
             </span>
           ))}
         </p>
-        <Spectre photos={photosSpectre} />
+        <Spectre />
       </section>
 
       <div className={styles.section}>

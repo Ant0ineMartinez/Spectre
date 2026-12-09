@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Halos } from "@/components/accueil/Halos";
 import { EnTete } from "@/components/commun/EnTete";
 import { PiedDePage } from "@/components/commun/PiedDePage";
+import { spectre } from "@/data/accueil";
 import { fiches } from "@/data/fiches";
 import { site } from "@/data/site";
 import { ambianceDe, type Route } from "@/lib/routes";
@@ -72,7 +73,7 @@ export function App() {
       <main id="contenu" ref={contenu} tabIndex={-1}>
         <Page route={route} />
       </main>
-      <PiedDePage />
+      <PiedDePage statut={route.vue === "accueil" ? spectre.textes.piedDePage : undefined} />
     </div>
   );
 }

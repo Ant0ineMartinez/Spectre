@@ -222,39 +222,19 @@ export type CleSection =
 
 /* ── Accueil : le spectre en orbites ─────────────────────── */
 
-/** Mise en forme d'une valeur sur l'axe d'une mesure. */
-export type FormatValeur = {
-  /** Unité au pluriel (« ans », « % », « réacteurs »). */
-  unite?: string;
-  /** Unité quand la valeur vaut 0 ou 1 (« réacteur »). */
-  uniteSingulier?: string;
-  /** Libellés à la place des nombres (ex. 0 : « Contre », 100 : « Pour »). */
-  libelles?: Record<number, string>;
-};
+/** Thème des orbites de l'accueil (les 4 mêmes autour de chaque candidat). */
+export type ThemeOrbite = { id: string; libelle: string; titre: string };
 
-/** Un point de rupture chiffré : chaque candidat y a une valeur, ou pas de position connue. */
-export type MesurePhare = {
-  id: string;
-  theme: string;
-  titre: string;
-  min: number;
-  max: number;
-  graduations: number[];
-  format: FormatValeur;
-  /** Valeur par candidat (identifiant du spectre) ; null = pas de position connue. */
-  valeurs: Record<string, number | null>;
-  /** Proposition complète, par candidat. */
-  propositions: Record<string, string>;
-  /** Libellé court affiché sur l'orbite (à défaut : le titre de la mesure). */
-  libellesCourts: Record<string, string>;
-  sources: Record<string, string>;
-};
-
-export type CandidatSpectre = {
-  id: string;
-  libelle: string;
-  /** Slug de la fiche dont la photo sert de médaillon. */
-  photoDe?: string;
+/** Position d'un candidat sur un thème, reprise de sa fiche. */
+export type PositionAccueil = {
+  /** Quelques mots, affichés sur l'orbite. */
+  court: string;
+  /** Détail affiché dans la bulle. */
+  detail: string;
+  /** Clé de la source dans data/fiches/sources.ts. */
+  source: CleSource;
+  /** Deux positions du même groupe sur un thème sont reliées par un trait (« même position »). */
+  groupe?: string;
 };
 
 /** Candidat en retrait sur la scène : petite étoile, sans mesures (claude/decisions-vue-macro.md, entrées 8 à 11). */
@@ -267,25 +247,24 @@ export type CandidatEnRetrait = {
 };
 
 export type SpectreAccueil = {
-  /** Vrai tant que les mesures ne viennent pas des données réelles. */
+  /** Vrai tant que les positions ne viennent pas des données réelles (affiche le bandeau). */
   fictif: boolean;
-  candidats: CandidatSpectre[];
+  /** Slugs des fiches des candidats du premier plan. */
+  premierPlan: string[];
   enRetrait: CandidatEnRetrait[];
-  mesures: MesurePhare[];
-  /** Mesures phares de chaque candidat, dans l'ordre de l'orbite. */
-  orbites: Record<string, string[]>;
+  themes: ThemeOrbite[];
+  /** Position de chaque candidat (slug) sur chaque thème (id). */
+  positions: Record<string, Record<string, PositionAccueil>>;
   textes: {
     fictif: string;
     positionsAVenir: string;
     enRetrait: string;
     bandeau: string;
-    sansPosition: string;
-    retour: string;
-    aideClic: string;
+    source: string;
     memePosition: string;
     pause: string;
     reprise: string;
-    alignes: string;
+    piedDePage: string;
   };
 };
 

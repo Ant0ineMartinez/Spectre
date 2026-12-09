@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Medaillon } from "@/components/commun/Medaillon";
 import { spectre } from "@/data/accueil";
 import { fiches } from "@/data/fiches";
-import { formaterValeur, initiales } from "@/lib/format";
+import { sources } from "@/data/fiches/sources";
+import { initiales } from "@/lib/format";
 import { melanger } from "@/lib/hasard";
 import { liens as routes } from "@/lib/routes";
-import type { CandidatEnRetrait, MesurePhare } from "@/lib/types";
-import { Medaillon } from "@/components/commun/Medaillon";
+import type { CandidatEnRetrait } from "@/lib/types";
 import styles from "./Spectre.module.css";
 
-/* Géométrie de la scène (prototype vue macro, entrée 2 : 1 360 × 480 px). */
+/* Géométrie de la scène (prototype vue macro : 1 360 × 480 px). */
 const LARGEUR = 1360;
 const HAUTEUR = 480;
 const EMPLACEMENTS = [
@@ -18,7 +19,6 @@ const EMPLACEMENTS = [
   { x: 1120, y: 300 },
 ];
 const DEMI_ORBITE = { x: 178, y: 55.5 };
-const AXE = { debut: 140, fin: 1220, y: 270, ecartLigne: 70, inconnusY: 410, inconnusX: 425, inconnusPas: 170 };
 const DUREE_ORBITE = 120; // secondes pour un tour
 
 /* Candidats en retrait (entrées 8 et 11) : 6 emplacements fixes, 3 de chaque côté. */
@@ -35,7 +35,22 @@ const EMPLACEMENTS_RETRAIT = {
   ],
 };
 
+type Repere = { c: string; theme: string };
 type Retrait = CandidatEnRetrait & { x: number; y: number; photoAffichee: string | null };
+
+const fiche = (slug: string) => fiches.find((f) => f.slug === slug);
+const nomDe = (slug: string) => fiche(slug)?.candidat ?? slug;
+const photoDe = (slug: string) => fiche(slug)?.photos[0]?.fichier ?? null;
+const position = (c: string, theme: string) => spectre.positions[c]?.[theme];
+const titreSource = (cle: string) => sources[cle]?.titre ?? cle;
+const memeRepere = (a: Repere | null, c: string, theme: string) => !!a && a.c === c && a.theme === theme;
+
+/** Candidats du premier plan qui ont la même position que `c` sur le thème (même groupe). */
+function memePosition(c: string, theme: string): string[] {
+  const groupe = position(c, theme)?.groupe;
+  if (!groupe) return [];
+  return spectre.premierPlan.filter((x) => x !== c && position(x, theme)?.groupe === groupe);
+}
 
 /**
  * Répartit les candidats en retrait : le côté qui en reçoit le plus et les emplacements sont tirés au
@@ -48,45 +63,8 @@ function placerEnRetrait(liste: CandidatEnRetrait[]): Retrait[] {
   return melanger(liste).map((c, i) => ({
     ...c,
     ...places[i],
-    photoAffichee: c.photo ?? fiches.find((f) => f.slug === c.fiche)?.photos[0]?.fichier ?? null,
+    photoAffichee: c.photo ?? (c.fiche ? photoDe(c.fiche) : null),
   }));
-}
-
-type Repere = { c: string; m: string };
-type Props = { photos: Record<string, string | null> };
-
-const MESURES = new Map(spectre.mesures.map((m) => [m.id, m]));
-const mesure = (id: string) => MESURES.get(id) as MesurePhare;
-const libelleDe = (id: string) => spectre.candidats.find((c) => c.id === id)?.libelle ?? id;
-const ids = spectre.candidats.map((c) => c.id);
-
-/** Candidats qui partagent la position de `c` sur la mesure `m`. */
-function memePosition(c: string, m: string): string[] {
-  const v = mesure(m).valeurs[c];
-  return v == null ? [] : ids.filter((x) => x !== c && mesure(m).valeurs[x] === v);
-}
-
-/** Positions sur l'axe chiffré d'une mesure : les égalités s'empilent, les inconnus vont en bas. */
-function positionsSurAxe(m: MesurePhare) {
-  const positions: Record<string, { x: number; y: number; connu: boolean }> = {};
-  const vus = new Map<number, number>();
-  let k = 0;
-  for (const c of ids) {
-    const v = m.valeurs[c];
-    if (v == null) {
-      positions[c] = { x: AXE.inconnusX + k * AXE.inconnusPas, y: AXE.inconnusY, connu: false };
-      k++;
-      continue;
-    }
-    const ligne = vus.get(v) ?? 0;
-    vus.set(v, ligne + 1);
-    positions[c] = {
-      x: AXE.debut + ((v - m.min) / (m.max - m.min)) * (AXE.fin - AXE.debut),
-      y: AXE.y - ligne * AXE.ecartLigne,
-      connu: true,
-    };
-  }
-  return positions;
 }
 
 /** Mise à l'échelle de la scène quand l'écran fait moins de 1 360 px. */
@@ -105,22 +83,23 @@ function useEchelle() {
   return { ref, echelle };
 }
 
-export function Spectre({ photos }: Props) {
-  // Tirage au sort fait dans le navigateur : la page statique ne fige pas une disposition.
+export function Spectre() {
+  // Tirages au sort faits dans le navigateur : la page publiée ne fige pas une disposition.
   const [ordre, setOrdre] = useState<string[] | null>(null);
   const [retraits, setRetraits] = useState<Retrait[]>([]);
   const [survol, setSurvol] = useState<Repere | null>(null);
-  const [axe, setAxe] = useState<string | null>(null);
+  const [epingle, setEpingle] = useState<Repere | null>(null);
   const [pause, setPause] = useState(false);
   const { ref, echelle } = useEchelle();
-  const boutonRetour = useRef<HTMLButtonElement>(null);
   const t = spectre.textes;
+  const premierPlan = spectre.premierPlan;
 
   useEffect(() => {
-    setOrdre(melanger(ids));
+    setOrdre(melanger(premierPlan));
     setRetraits(placerEnRetrait(spectre.enRetrait));
-  }, []);
+  }, [premierPlan]);
 
+  // Le bouton de pause arrête aussi les halos de fond.
   useEffect(() => {
     document.documentElement.dataset.animations = pause ? "pause" : "";
     return () => {
@@ -128,49 +107,31 @@ export function Spectre({ photos }: Props) {
     };
   }, [pause]);
 
-  const revenir = useCallback(() => {
-    setAxe(null);
-    setSurvol(null);
-  }, []);
-
+  // Un clic fige la bulle, un second clic sur le même point la ferme (entrée 12) ; Échap aussi.
   useEffect(() => {
-    if (!axe) return;
-    boutonRetour.current?.focus();
-    const echap = (e: KeyboardEvent) => e.key === "Escape" && revenir();
+    if (!epingle) return;
+    const echap = (e: KeyboardEvent) => e.key === "Escape" && setEpingle(null);
     window.addEventListener("keydown", echap);
     return () => window.removeEventListener("keydown", echap);
-  }, [axe, revenir]);
+  }, [epingle]);
 
   const emplacement = useMemo(() => {
     const e: Record<string, { x: number; y: number }> = {};
-    (ordre ?? ids).forEach((c, i) => (e[c] = EMPLACEMENTS[i]));
+    (ordre ?? premierPlan).forEach((c, i) => (e[c] = EMPLACEMENTS[i]));
     return e;
-  }, [ordre]);
+  }, [ordre, premierPlan]);
 
-  const mesureAxe = axe ? mesure(axe) : null;
-  const surAxe = mesureAxe ? positionsSurAxe(mesureAxe) : null;
-  const survolActif = axe ? null : survol;
-
-  const liens = survolActif
-    ? memePosition(survolActif.c, survolActif.m).map((c) => {
-        const a = emplacement[survolActif.c];
+  // Une bulle épinglée reste ouverte ; le survol d'un autre point l'emporte le temps du survol.
+  const actif = survol ?? epingle;
+  const traits = actif
+    ? memePosition(actif.c, actif.theme).map((c) => {
+        const a = emplacement[actif.c];
         const b = emplacement[c];
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         return { c, left: a.x, top: a.y, largeur: Math.hypot(dx, dy), angle: (Math.atan2(dy, dx) * 180) / Math.PI };
       })
     : [];
-
-  const annonce = mesureAxe
-    ? `${t.alignes} : ${mesureAxe.titre}. ` +
-      ids
-        .map((c) => {
-          const v = mesureAxe.valeurs[c];
-          return `${libelleDe(c)} : ${v == null ? t.sansPosition : formaterValeur(v, mesureAxe.format)}`;
-        })
-        .join(" ; ")
-    : "";
-
 
   return (
     <div className={styles.spectre}>
@@ -179,44 +140,12 @@ export function Spectre({ photos }: Props) {
         <div
           className={styles.scene}
           style={{ transform: `scale(${echelle})` }}
-          data-pause={pause || axe ? "" : undefined}
+          data-pause={pause || epingle ? "" : undefined}
           data-pret={ordre ? "" : undefined}
           role="group"
           aria-label={`Le spectre des positions${spectre.fictif ? ` · ${t.fictif}` : ""}`}
         >
-          {/* Axe chiffré, visible quand une mesure est choisie */}
-          <div className={styles.axe} aria-hidden="true" data-visible={mesureAxe ? "" : undefined}>
-            {mesureAxe && (
-              <>
-                <div className={styles.axeTitre}>
-                  <p className={styles.surtitre}>{mesureAxe.theme}</p>
-                  <p className={styles.axeNom}>{mesureAxe.titre}</p>
-                </div>
-                <div className={styles.axeLigne} />
-                {mesureAxe.graduations.map((g) => {
-                  const x = AXE.debut + ((g - mesureAxe.min) / (mesureAxe.max - mesureAxe.min)) * (AXE.fin - AXE.debut);
-                  return (
-                    <div key={g}>
-                      <div className={styles.graduation} style={{ left: x }} />
-                      <div className={styles.graduationTexte} style={{ left: x }}>
-                        {formaterValeur(g, mesureAxe.format)}
-                      </div>
-                    </div>
-                  );
-                })}
-                <div className={styles.inconnusLigne} />
-                <p className={styles.inconnusTexte}>{t.sansPosition}</p>
-              </>
-            )}
-          </div>
-
-          {mesureAxe && (
-            <button ref={boutonRetour} type="button" className={styles.retour} onClick={revenir}>
-              {t.retour}
-            </button>
-          )}
-
-          {liens.map((l) => (
+          {traits.map((l) => (
             <div
               key={l.c}
               className={styles.lien}
@@ -226,7 +155,6 @@ export function Spectre({ photos }: Props) {
           ))}
 
           {retraits.map((r, i) => {
-            const libelle = `${r.nom} · ${t.positionsAVenir}`;
             const contenu = (
               <>
                 <span className={styles.retraitAnneau} aria-hidden="true" />
@@ -234,7 +162,7 @@ export function Spectre({ photos }: Props) {
                   <Medaillon photo={r.photoAffichee} repli={initiales(r.nom)} taille={30} />
                 </span>
                 <span className={styles.retraitBulle} aria-hidden="true">
-                  {libelle}
+                  {r.nom} · {t.positionsAVenir}
                 </span>
               </>
             );
@@ -245,8 +173,6 @@ export function Spectre({ photos }: Props) {
                 href={routes.fiche(r.fiche)}
                 className={styles.retrait}
                 style={style}
-                data-cache={mesureAxe ? "" : undefined}
-                tabIndex={mesureAxe ? -1 : undefined}
                 aria-label={`${r.nom}, ${t.enRetrait} : ${t.positionsAVenir}. Ouvrir sa fiche.`}
               >
                 {contenu}
@@ -256,7 +182,6 @@ export function Spectre({ photos }: Props) {
                 key={r.nom}
                 className={styles.retrait}
                 style={style}
-                data-cache={mesureAxe ? "" : undefined}
                 role="img"
                 aria-label={`${r.nom}, ${t.enRetrait} : ${t.positionsAVenir}`}
               >
@@ -265,103 +190,121 @@ export function Spectre({ photos }: Props) {
             );
           })}
 
-          {(ordre ?? ids).map((c, i) => {
-            const pos = surAxe ? surAxe[c] : emplacement[c];
-            const connu = surAxe ? surAxe[c].connu : true;
-            const valeurAxe = mesureAxe ? mesureAxe.valeurs[c] : undefined;
-            const estSurvole = survolActif?.c === c;
+          {(ordre ?? premierPlan).map((c, i) => {
+            const pos = emplacement[c];
             return (
               <div
                 key={c}
                 className={styles.systeme}
-                style={{ left: pos.x - DEMI_ORBITE.x, top: pos.y - DEMI_ORBITE.y, zIndex: estSurvole ? 5 : 1 }}
+                style={{ left: pos.x - DEMI_ORBITE.x, top: pos.y - DEMI_ORBITE.y, zIndex: actif?.c === c ? 5 : 1 }}
               >
-                <div className={styles.orbite} aria-hidden="true" data-cache={mesureAxe ? "" : undefined} />
-                <div className={styles.satellites} data-cache={mesureAxe ? "" : undefined} inert={mesureAxe ? true : undefined}>
-                  {spectre.orbites[c].map((mid, j) => {
-                    const m = mesure(mid);
-                    const actif = survolActif?.c === c && survolActif.m === mid;
-                    const partenaires = memePosition(c, mid);
-                    const proposition = m.propositions[c] ?? m.titre;
+                <div className={styles.orbite} aria-hidden="true" />
+                <div className={styles.satellites}>
+                  {spectre.themes.map((theme, j) => {
+                    const p = position(c, theme.id);
+                    if (!p) return null;
+                    const ouvert = memeRepere(actif, c, theme.id);
+                    const fige = memeRepere(epingle, c, theme.id);
+                    const partenaires = memePosition(c, theme.id);
+                    const idBulle = `bulle-${c}-${theme.id}`;
+                    const source = sources[p.source];
                     return (
                       <div
-                        key={mid}
+                        key={theme.id}
                         className={styles.satellite}
-                        data-actif={actif ? "" : undefined}
+                        data-actif={ouvert ? "" : undefined}
                         style={{ "--depart": `${(((j * 30 + i * 7) % DUREE_ORBITE) / DUREE_ORBITE) * 100}%` } as CSSProperties}
                       >
                         <button
                           type="button"
                           className={styles.point}
-                          aria-label={`${libelleDe(c)} · ${m.theme.toLowerCase()} : ${proposition}. ${m.sources[c] ?? ""}. ${t.aideClic}.`}
-                          onMouseEnter={() => setSurvol({ c, m: mid })}
+                          aria-label={`${nomDe(c)} · ${theme.libelle.toLowerCase()} : ${p.court}`}
+                          aria-expanded={fige}
+                          aria-controls={ouvert ? idBulle : undefined}
+                          onMouseEnter={() => setSurvol({ c, theme: theme.id })}
                           onMouseLeave={() => setSurvol(null)}
-                          onFocus={() => setSurvol({ c, m: mid })}
+                          onFocus={() => setSurvol({ c, theme: theme.id })}
                           onBlur={() => setSurvol(null)}
-                          onClick={() => {
-                            setAxe(mid);
-                            setSurvol(null);
-                          }}
+                          onClick={() => setEpingle(fige ? null : { c, theme: theme.id })}
                         >
                           <span className={styles.pastille} />
                         </button>
                         <div className={styles.etiquette} aria-hidden="true">
-                          <span className={styles.surtitre}>{m.theme}</span>
-                          <span className={styles.etiquetteTexte}>{m.libellesCourts[c] ?? m.titre}</span>
+                          <span className={styles.surtitre}>{theme.libelle}</span>
+                          <span className={styles.etiquetteTexte}>{p.court}</span>
                         </div>
-                        {actif && (
-                          <div className={styles.bulle} role="tooltip">
+                        {ouvert && (
+                          <div id={idBulle} className={styles.bulle} role={fige ? "region" : "tooltip"} aria-label={fige ? `${nomDe(c)} · ${theme.libelle.toLowerCase()}` : undefined} data-fige={fige ? "" : undefined}>
                             <span className={styles.surtitre}>
-                              {m.theme} · {m.titre.toUpperCase()}
+                              {theme.libelle} · {theme.titre.toUpperCase()}
                             </span>
-                            <span className={styles.bulleTexte}>{proposition}</span>
-                            <span className={styles.bulleSource}>{m.sources[c]}</span>
+                            <span className={styles.bulleTexte}>{p.detail}</span>
+                            <span className={styles.bulleSource}>
+                              {t.source}{" "}
+                              {fige && source ? (
+                                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                                  {source.titre}
+                                </a>
+                              ) : (
+                                titreSource(p.source)
+                              )}
+                            </span>
                             {partenaires.length > 0 && (
                               <span className={styles.bulleMeme}>
                                 <span className={styles.bulleTrait} />
-                                {t.memePosition} : {partenaires.map(libelleDe).join(", ")}
+                                {t.memePosition} : {partenaires.map(nomDe).join(", ")}
                               </span>
                             )}
-                            <span className={styles.bulleAide}>{t.aideClic}</span>
                           </div>
                         )}
                       </div>
                     );
                   })}
                 </div>
-                <Medaillon
-                  photo={photos[c] ?? null}
-                  repli={c}
-                  taille={52}
-                  className={`${styles.etoile} ${!connu ? styles.etoileEstompee : ""}`}
-                />
-                {valeurAxe !== undefined && (
-                  <div className={styles.valeur} aria-hidden="true">
-                    {valeurAxe == null ? t.sansPosition : formaterValeur(valeurAxe, mesureAxe!.format)}
-                  </div>
-                )}
+                <Medaillon photo={photoDe(c)} repli={initiales(nomDe(c))} taille={52} className={styles.etoile} />
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* ── Petit écran : la liste des candidats et de leurs mesures ── */}
-      <ul className={styles.liste} aria-label={`Le spectre des positions${spectre.fictif ? ` · ${t.fictif}` : ""}`}>
-        {(ordre ?? ids).map((c) => (
+      {/* ── Petit écran : la liste des candidats et de leurs positions ── */}
+      <ul className={styles.liste} aria-label="Le spectre des positions">
+        {(ordre ?? premierPlan).map((c) => (
           <li key={c} className={styles.carte}>
             <div className={styles.carteTete}>
-              <Medaillon photo={photos[c] ?? null} repli={c} taille={44} className={styles.etoile} />
-              <h2 className={styles.carteNom}>{libelleDe(c)}</h2>
+              <Medaillon photo={photoDe(c)} repli={initiales(nomDe(c))} taille={44} className={styles.etoile} />
+              <h2 className={styles.carteNom}>
+                <a href={routes.fiche(c)}>{nomDe(c)}</a>
+              </h2>
             </div>
             <ul className={styles.carteMesures}>
-              {spectre.orbites[c].map((mid) => {
-                const m = mesure(mid);
+              {spectre.themes.map((theme) => {
+                const p = position(c, theme.id);
+                if (!p) return null;
+                const source = sources[p.source];
+                const partenaires = memePosition(c, theme.id);
                 return (
-                  <li key={mid}>
-                    <span className={styles.surtitre}>{m.theme}</span>
-                    <span className={styles.carteMesure}>{m.propositions[c] ?? m.titre}</span>
-                    <span className={styles.bulleSource}>{m.sources[c]}</span>
+                  <li key={theme.id}>
+                    <span className={styles.surtitre}>{theme.libelle}</span>
+                    <span className={styles.carteMesure}>{p.court}</span>
+                    <span className={styles.carteDetail}>{p.detail}</span>
+                    {partenaires.length > 0 && (
+                      <span className={styles.bulleMeme}>
+                        <span className={styles.bulleTrait} />
+                        {t.memePosition} : {partenaires.map(nomDe).join(", ")}
+                      </span>
+                    )}
+                    <span className={styles.bulleSource}>
+                      {t.source}{" "}
+                      {source ? (
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">
+                          {titreSource(p.source)}
+                        </a>
+                      ) : (
+                        p.source
+                      )}
+                    </span>
                   </li>
                 );
               })}
@@ -382,16 +325,12 @@ export function Spectre({ photos }: Props) {
         </ul>
       )}
 
-      {/* La légende sous la scène est supprimée (entrée 10) ; le bouton de pause reste, pour l'accessibilité. */}
+      {/* Pas de légende sous la scène (entrée 10) ; le bouton de pause reste, pour l'accessibilité. */}
       <div className={styles.pied}>
-        <button type="button" className={styles.pause} aria-pressed={pause} onClick={() => setPause((p) => !p)}>
+        <button type="button" className={styles.pause} aria-pressed={pause} onClick={() => setPause((v) => !v)}>
           {pause ? t.reprise : t.pause}
         </button>
       </div>
-
-      <p className="visuellement-cache" aria-live="polite">
-        {annonce}
-      </p>
     </div>
   );
 }
