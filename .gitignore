@@ -12,3 +12,10 @@ sources/
 .DS_Store
 npm-debug.log*
 .env*
+
+# Photos des candidats : jamais versionnées. Le dépôt est public et les droits
+# des photos de presse ne sont pas vérifiés (voir public/candidats/LISEZMOI.md).
+public/candidats/*.jpg
+public/candidats/*.jpeg
+public/candidats/*.png
+public/candidats/*.webp

@@ -1,0 +1,531 @@
+/*
+  Fiche Philippe.
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Ne pas modifier à la main : la prochaine importation l'écraserait.
+*/
+import type { Candidat } from "@/lib/types";
+
+export const philippe: Candidat = {
+  "cle": "ep",
+  "slug": "philippe",
+  "nomCourt": "Philippe",
+  "nomAffiche": "Philippe",
+  "nomTri": "philippe",
+  "parti": "Horizons",
+  "partiCourt": "Horizons",
+  "identite": "Édouard Philippe · Premier ministre non désigné",
+  "photos": [
+    {
+      "fichier": "/candidats/edouard-philippe.jpg",
+      "alt": "Édouard Philippe"
+    }
+  ],
+  "titre": "Ex-favori de son camp, en chute dans les sondages",
+  "chapeau": "Ancien Premier ministre (2017-2020), favori du centre et de la droite au début de l’été 2026, il recule autour de 9 % des intentions de vote, dépassé par David Lisnard. Les critiques portent sur la dureté de ses réformes, l’absence de chiffrage détaillé et l’enquête en cours au Havre.",
+  "chapeaux": {
+    "programme": "Pour chaque mesure : ce que propose Édouard Philippe, puis ce qu’on lui reproche. Son programme (« volume 1 », 18 novembre 2026) vise près de 150 Md€ d’économies ; le chiffrage détaillé n’est pas publié à ce jour.",
+    "justice": "Témoin assisté, Édouard Philippe n’est ni mis en examen ni condamné. Deux enquêtes concernent l’agglomération du Havre qu’il préside ; l’enquête sur la gestion du Covid s’est close par un non-lieu.",
+    "alliances": "Qui le soutient, qui le concurrence au centre et à droite, et sa rupture avec Emmanuel Macron.",
+    "influences": "Qui pèse autour de Philippe : partis, pays, argent. Un lien documenté n’est pas une dépendance. Chaque lien a son niveau de preuve ; cliquer sur un nom pour le détail et les sources.",
+    "votes": "Édouard Philippe n’est plus député depuis 2017 : voici les votes du groupe Horizons à l’Assemblée sur deux textes majeurs. Échantillon réduit, à compléter.",
+    "declarations": "Ses déclarations vérifiées par une cellule de fact-checking depuis 2024, d’après la base Poligraph. Échantillon très réduit : 1 déclaration.",
+    "factchecks": "Des affirmations fausses circulent aussi contre Philippe, dont des campagnes attribuées à des réseaux prorusses. Les reprendre ruinerait ta crédibilité."
+  },
+  "libelles": {
+    "colonneVote": "Vote du groupe Horizons",
+    "tuileVotes": "votes clés du groupe Horizons",
+    "colonneRiposte": "Ce qu’on entend",
+    "tuileEquipe": "acteurs autour de Philippe",
+    "tuileAlliances": "soutiens et concurrents",
+    "tuileFactchecks": "intox visant Philippe",
+    "sousTitreFactchecks": "Fausses : à ne pas reprendre",
+    "tuileJustice": "enquêtes en cours ou non-lieu"
+  },
+  "recherche": {
+    "exempleSaisie": "Philippe veut la retraite à 65 ans",
+    "exemples": [
+      "Philippe veut la retraite à 65 ans",
+      "Philippe est mis en examen",
+      "Philippe a une villa en Sicile",
+      "Philippe veut supprimer 250 000 fonctionnaires",
+      "Philippe veut supprimer les 35 heures"
+    ],
+    "motsCles": "retraites, Le Havre, 35 heures, fonctionnaires…",
+    "noms": [
+      "philippe",
+      "edouard",
+      "horizons"
+    ]
+  },
+  "personnes": [
+    {
+      "cle": "ep",
+      "nom": "Édouard Philippe",
+      "nomCourt": "Philippe"
+    }
+  ],
+  "personnesJustice": [
+    "ep"
+  ],
+  "noteJustice": {
+    "texte": "Pas de Premier ministre désigné à ce jour. Selon Poligraph, Édouard Philippe n’a jamais été condamné.",
+    "sources": [],
+    "liens": [
+      {
+        "titre": "Poligraph, fiche Philippe",
+        "url": "https://poligraph.fr/politiques/edouard-philippe",
+        "nature": "Observatoire citoyen, agrège des sources publiques"
+      }
+    ]
+  },
+  "sourcesSupplementaires": [
+    "pt",
+    "polEP"
+  ],
+  "programme": [
+    {
+      "titre": "Retraite à 65 ans et 45 annuités",
+      "niveau": "discute",
+      "chiffre": "≈ 30 Md€ / an selon lui",
+      "resume": "Âge légal porté à 65 ans en moins de dix ans et 45 années de cotisation, avec une part de capitalisation obligatoire. Aucun chiffrage indépendant publié.",
+      "proposition": "Rétablir la réforme de 2023 puis aller plus loin : 65 ans « en moins de dix ans », 45 ans de cotisation. Un Français sur trois pourrait partir entre 60 et 64 ans (carrières longues, métiers pénibles) ; âges actuels maintenus en cas de handicap ou d’incapacité. Fonds de capitalisation collectif obligatoire, plan d’épargne retraite généralisé, 500 € versés par l’État à la signature du premier contrat de travail. Économie annoncée : environ 30 Md€ par an à terme.",
+      "reproche": "C’est le chiffre de sa campagne, sans évaluation indépendante. En 2021, il évoquait déjà « 65, 66 ou 67 ans » ; son allié Gérald Darmanin s’est dit opposé à « la retraite à 67 ans ».",
+      "consensus": [
+        "Le report de l’âge réduit le déficit des retraites : tous les chiffrages vont dans ce sens."
+      ],
+      "discute": [
+        "Pour ses soutiens, la condition de l’équilibre du système. Pour ses opposants, une réforme plus dure que celle de 2023, qui avait déclenché des manifestations massives."
+      ],
+      "sources": [
+        "psRet",
+        "bxEP",
+        "lcpDarm"
+      ]
+    },
+    {
+      "titre": "150 Md€ d’économies et règle d’or",
+      "niveau": "discute",
+      "chiffre": "≈ 150 Md€",
+      "resume": "Ramener le déficit sous 2,5 % du PIB en fin de quinquennat, dont la moitié de l’effort sur les dépenses sociales, et inscrire une règle d’or par référendum.",
+      "proposition": "Déficit sous 2,5 % de la richesse nationale en fin de mandat, soit près de 150 Md€ d’économies : moitié sur les dépenses sociales, un quart sur l’État et les collectivités, un quart attendu de la croissance. Une règle d’or adoptée par référendum dès le début du quinquennat.",
+      "reproche": "Le détail des économies n’est pas publié. Une règle d’or inscrite dans la Constitution exige une révision votée dans les mêmes termes par l’Assemblée et le Sénat avant le référendum.",
+      "verdictJuridique": "Révision constitutionnelle nécessaire",
+      "consensus": [
+        "L’objectif et la répartition de l’effort figurent dans son programme officiel."
+      ],
+      "discute": [
+        "Pour ses soutiens, le seul programme qui prend la dette au sérieux. Pour ses critiques, des économies sociales qui pèseront d’abord sur les retraités, les chômeurs et les malades."
+      ],
+      "sources": [
+        "epProg",
+        "const"
+      ]
+    },
+    {
+      "titre": "250 000 fonctionnaires en moins",
+      "niveau": "discute",
+      "chiffre": "− 250 000 postes",
+      "resume": "250 000 postes en moins sur le quinquennat, le statut de fonctionnaire réservé au régalien et aux enseignants, France Travail privatisé.",
+      "proposition": "Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat. Fusionner, supprimer ou privatiser une trentaine d’agences et d’opérateurs de l’État. Limiter le statut aux « postes régaliens » et aux enseignants. Privatiser France Travail.",
+      "reproche": "Aucun calendrier ni chiffrage détaillé n’est publié. Ces réformes passeront par la loi ou par des ordonnances, qui exigent une habilitation du Parlement.",
+      "consensus": [
+        "Les mesures figurent dans son programme et ont été présentées le 18 novembre 2026."
+      ],
+      "discute": [
+        "Pour ses soutiens, un État plus efficace. Pour ses critiques, un risque pour les services publics et pour l’accompagnement des chômeurs."
+      ],
+      "sources": [
+        "epProg",
+        "dhEP"
+      ]
+    },
+    {
+      "titre": "Sortir des 35 heures",
+      "niveau": "discute",
+      "resume": "Laisser les entreprises organiser le temps de travail, au nom d’une crise financière qui a selon lui « commencé ».",
+      "proposition": "Supprimer la durée légale de 35 heures, « pour gagner plus », et laisser les entreprises organiser le temps de travail. Mesure prévue par ordonnance dans ses premiers mois.",
+      "reproche": "Le cadre n’est pas précisé : durée de référence, majoration des heures supplémentaires, rôle des accords d’entreprise.",
+      "consensus": [
+        "La mesure est annoncée dans son programme et dans son livre de décembre 2026."
+      ],
+      "discute": [
+        "Pour ses soutiens, un levier de pouvoir d’achat et de compétitivité. Pour ses opposants, travailler plus sans garantie d’être mieux payé."
+      ],
+      "sources": [
+        "dhEP",
+        "bxEP"
+      ]
+    },
+    {
+      "titre": "Gouverner par ordonnances et votations",
+      "niveau": "discute",
+      "resume": "Une vingtaine de projets de loi en 180 jours, des ordonnances sur le logement, le temps de travail, les quotas migratoires et la famille, et des « votations » annuelles.",
+      "proposition": "Retour du référendum et « votations » annuelles sur les grandes orientations. Ordonnances sur ses priorités : logement, temps de travail, quotas migratoires, politique familiale. Un budget rectificatif et une loi de programmation des finances publiques dès le début du mandat.",
+      "reproche": "Les ordonnances exigent une loi d’habilitation votée par le Parlement (article 38 de la Constitution) : sans majorité à l’Assemblée, la méthode est bloquée.",
+      "consensus": [
+        "La procédure des ordonnances est prévue par la Constitution."
+      ],
+      "discute": [
+        "Pour ses soutiens, la rapidité d’action. Pour ses critiques, un contournement du débat parlementaire."
+      ],
+      "sources": [
+        "bxEP",
+        "const"
+      ]
+    }
+  ],
+  "justice": [
+    {
+      "personne": "ep",
+      "titre": "Agglomération du Havre : détournement de fonds publics présumé",
+      "niveau": "discute",
+      "statut": "Instruction en cours, témoin assisté",
+      "etapes": [
+        {
+          "date": "3 avr. 2024",
+          "texte": "Perquisitions à la mairie du Havre dans une enquête du Parquet national financier, ouverte après les plaintes d’une ancienne cadre de l’agglomération, reconnue depuis lanceuse d’alerte."
+        },
+        {
+          "date": "19 juin 2025",
+          "texte": "Nouvelle plainte, avec constitution de partie civile : détournement de fonds publics, favoritisme, prise illégale d’intérêts, concussion, harcèlement moral."
+        },
+        {
+          "date": "19 mai 2026",
+          "texte": "Le PNF demande l’ouverture d’une information judiciaire ; deux juges d’instruction sont désignés en juin."
+        },
+        {
+          "date": "29 oct. 2026",
+          "texte": "Entendu toute la journée, il est placé sous le statut de témoin assisté, et non mis en examen. Ce statut peut évoluer. Présomption d’innocence."
+        }
+      ],
+      "sources": [
+        "pnfEP",
+        "lcpTA",
+        "f3EP",
+        "polEP"
+      ]
+    },
+    {
+      "personne": "ep",
+      "titre": "Frais d’avocats payés par l’agglomération",
+      "niveau": "discute",
+      "statut": "Enquête préliminaire ouverte",
+      "etapes": [
+        {
+          "date": "24 nov. 2026",
+          "texte": "Le parquet du Havre ouvre une enquête après un signalement de la même lanceuse d’alerte : plus de 28 000 € de frais d’avocats payés par l’agglomération dans des procédures qui le concernent. Il dénonce une « vendetta judiciaire ». Présomption d’innocence."
+        }
+      ],
+      "sources": [
+        "enEP"
+      ]
+    },
+    {
+      "personne": "ep",
+      "titre": "Gestion du Covid-19 (Cour de justice de la République)",
+      "niveau": "etabli",
+      "statut": "Non-lieu",
+      "etapes": [
+        {
+          "date": "Juil. 2020",
+          "texte": "Des plaintes de médecins, syndicats et particuliers sont transmises à la CJR, seule compétente pour juger les ministres."
+        },
+        {
+          "date": "Oct. 2022",
+          "texte": "Il est placé sous le statut de témoin assisté, sans mise en examen."
+        },
+        {
+          "date": "7 juil. 2025",
+          "texte": "La CJR prononce un non-lieu pour lui, Agnès Buzyn et Olivier Véran."
+        }
+      ],
+      "sources": [
+        "cdjCJR",
+        "lqmCJR"
+      ]
+    }
+  ],
+  "alliances": [
+    {
+      "titre": "Horizons et les ralliements du bloc central",
+      "niveau": "etabli",
+      "texte": "Son parti, fondé en 2021. En 2026, plusieurs ministres issus de Renaissance l’ont rallié, dont Gérald Darmanin, Maud Bregeon, Mathieu Lefèvre et Benjamin Haddad.",
+      "sources": [
+        "fiPhil",
+        "lncDarm",
+        "lcpHad"
+      ]
+    },
+    {
+      "titre": "Gabriel Attal : concurrence au centre",
+      "niveau": "etabli",
+      "texte": "Le secrétaire général de Renaissance est lui aussi candidat : le bloc central part divisé au premier tour.",
+      "sources": [
+        "lncDarm"
+      ]
+    },
+    {
+      "titre": "David Lisnard et la primaire refusée",
+      "niveau": "etabli",
+      "texte": "Il refuse catégoriquement une primaire de la droite et du centre. David Lisnard le devance désormais dans les sondages ; la numéro 2 d’Horizons, Christelle Morançais, a fixé un délai d’un mois pour se ranger derrière un candidat unique.",
+      "sources": [
+        "fiPhil",
+        "psOdoxa",
+        "bxEP"
+      ]
+    },
+    {
+      "titre": "Emmanuel Macron : rupture",
+      "niveau": "etabli",
+      "texte": "Son ancien Premier ministre juge que le second quinquennat sera « le plus raté de la Ve République » et réitère son appel de 2025 à la démission du président.",
+      "sources": [
+        "cnEP",
+        "bxEP"
+      ]
+    }
+  ],
+  "votesDetailles": [],
+  "votes": [
+    {
+      "date": "19 déc. 2023",
+      "texte": "Loi immigration (texte de la commission mixte paritaire)",
+      "sens": "pour",
+      "libelle": "Pour",
+      "detail": "Adoptée par 349 voix contre 186",
+      "lecture": "Le groupe Horizons a voté pour, à deux voix près.",
+      "sources": [
+        "mi2023"
+      ]
+    },
+    {
+      "date": "12 nov. 2025",
+      "texte": "Suspension de la réforme des retraites (budget de la Sécu 2026)",
+      "sens": "contre",
+      "libelle": "Contre",
+      "detail": "29 députés Horizons contre",
+      "lecture": "Les autres groupes du bloc central se sont surtout abstenus. Cohérent avec sa retraite à 65 ans.",
+      "sources": [
+        "lcpSusp",
+        "datSusp"
+      ]
+    }
+  ],
+  "factchecks": [
+    {
+      "affirmation": "« Édouard Philippe a acheté une villa de 15 millions d’euros en Sicile avec des fonds occultes. »",
+      "verdict": "Faux",
+      "date": "Août 2026",
+      "explication": "Histoire inventée par un faux site imitant le quotidien italien La Repubblica. La justice enquête sur une possible ingérence étrangère.",
+      "sources": [
+        "euVilla",
+        "lsVilla"
+      ]
+    },
+    {
+      "affirmation": "« Les contenus viraux de juillet 2026 sur Édouard Philippe sont authentiques. »",
+      "verdict": "Faux",
+      "date": "Juil. 2026",
+      "explication": "Campagne attribuée au réseau prorusse Storm-1516, selon une source sécuritaire citée par l’AFP.",
+      "sources": [
+        "bnP"
+      ]
+    },
+    {
+      "affirmation": "« Une photo montre Édouard Philippe endormi à l’Assemblée nationale. »",
+      "verdict": "Faux",
+      "date": "Févr. 2019",
+      "explication": "La photo ne montre pas ce qu’affirment les publications.",
+      "sources": [
+        "lmDort"
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "personne": "ep",
+      "date": "25 août 2026",
+      "citation": "« En maternelle, beaucoup d’enfants ne maîtrisent pas plus de 500 mots »",
+      "verdict": "À moitié vrai",
+      "verificateur": "TF1 Info",
+      "url": "https://www.tf1info.fr/education/verif-en-maternelle-beaucoup-d-enfants-maitrisent-ils-seulement-500-mots-loin-d-une-cible-de-2-500-mots-comme-le-dit-edouard-philippe-2460592.html"
+    }
+  ],
+  "influences": [
+    {
+      "zone": "a",
+      "titre": "Partis et groupes",
+      "liens": [
+        {
+          "nom": "Horizons",
+          "type": "alliance",
+          "niveau": "etabli",
+          "poids": 3,
+          "texte": "Le parti qu’il a fondé en 2021 et dont le groupe siège à l’Assemblée nationale.",
+          "sources": [
+            "fiPhil"
+          ]
+        },
+        {
+          "nom": "Renaissance",
+          "type": "distance",
+          "niveau": "etabli",
+          "poids": 2,
+          "texte": "Concurrent au centre avec la candidature de Gabriel Attal, mais plusieurs de ses ministres ont rallié Philippe.",
+          "sources": [
+            "lncDarm",
+            "lcpHad"
+          ]
+        },
+        {
+          "nom": "David Lisnard et LR",
+          "type": "distance",
+          "niveau": "etabli",
+          "poids": 2,
+          "texte": "Rival direct à droite. Philippe refuse la primaire que réclament ses concurrents.",
+          "sources": [
+            "fiPhil",
+            "psOdoxa"
+          ]
+        }
+      ]
+    },
+    {
+      "zone": "b",
+      "titre": "Pays",
+      "liens": [
+        {
+          "nom": "Russie",
+          "type": "distance",
+          "niveau": "etabli",
+          "poids": 2,
+          "texte": "Il dénonce la « fascination malsaine » de LFI et du RN pour Vladimir Poutine. Il a été la cible d’une campagne attribuée au réseau prorusse Storm-1516 en juillet 2026.",
+          "sources": [
+            "dhEP",
+            "bnP"
+          ]
+        }
+      ]
+    },
+    {
+      "zone": "d",
+      "titre": "Argent",
+      "liens": [
+        {
+          "nom": "Communauté urbaine du Havre",
+          "type": "argent",
+          "niveau": "discute",
+          "poids": 2,
+          "texte": "Deux enquêtes portent sur l’usage de fonds publics par l’agglomération qu’il préside. Il est témoin assisté dans la première ; la seconde est au stade préliminaire.",
+          "sources": [
+            "lcpTA",
+            "enEP"
+          ]
+        }
+      ]
+    }
+  ],
+  "riposte": [
+    {
+      "argument": "« Il a déjà redressé les comptes à Matignon. »",
+      "reponse": "Le déficit est passé sous 3 % du PIB en 2018, quand il était Premier ministre. Son programme actuel vise près de 150 Md€ d’économies, sans détail publié."
+    },
+    {
+      "argument": "« C’est le mieux placé pour battre Marine Le Pen. »",
+      "reponse": "Plus selon les sondages de décembre 2026 : autour de 6 à 10 %, il est devancé par David Lisnard et n’est plus donné au second tour."
+    },
+    {
+      "argument": "« L’affaire du Havre est une vendetta. »",
+      "reponse": "C’est sa défense. Il est témoin assisté, pas mis en examen. Mais deux juges instruisent l’affaire, et une seconde enquête a été ouverte en novembre 2026."
+    },
+    {
+      "argument": "« La retraite à 65 ans sauvera le système. »",
+      "reponse": "Il en attend 30 Md€ par an à terme, selon son propre chiffrage. Aucune évaluation indépendante n’est publiée."
+    },
+    {
+      "argument": "« Il a bien géré le Covid. »",
+      "reponse": "La Cour de justice de la République a prononcé un non-lieu en juillet 2025 ; il n’a jamais été mis en examen. Le jugement politique reste débattu."
+    }
+  ],
+  "equipe": [
+    {
+      "cercle": 1,
+      "nom": "Gilles Boyer",
+      "role": "Eurodéputé, codirecteur de campagne",
+      "apport": "appareil",
+      "lien": "« Ami de vingt-cinq ans » et coauteur de plusieurs livres avec lui, il codirige la campagne avec Christophe Béchu, maire d’Angers, et Marie Guévenoux, ancienne ministre.",
+      "vigilance": [
+        {
+          "gravite": "sans-suite",
+          "libelle": "Aucun",
+          "date": "",
+          "texte": "Selon Poligraph, aucune affaire judiciaire où il est mis en cause."
+        }
+      ],
+      "sources": [
+        "gzBoy",
+        "gzColl",
+        "polGB"
+      ]
+    },
+    {
+      "cercle": 2,
+      "nom": "Gérald Darmanin",
+      "role": "Garde des Sceaux, ministre de la Justice",
+      "apport": "electorat",
+      "lien": "Il a renoncé à se présenter et soutient Philippe depuis août 2026, sans rôle officiel dans la campagne. Son camp présente ce ralliement comme une « dynamique de rassemblement ». Il prévient que ce n’est « pas un chèque en blanc » et s’oppose à une retraite à 67 ans.",
+      "vigilance": [
+        {
+          "gravite": "sans-suite",
+          "libelle": "Non-lieu définitif",
+          "date": "14 févr. 2024",
+          "texte": "Accusation de viol et de harcèlement portée en 2017 : la Cour de cassation a rendu le non-lieu définitif, faute de charges suffisantes."
+        },
+        {
+          "gravite": "sans-suite",
+          "libelle": "Plainte classée",
+          "date": "8 sept. 2026",
+          "texte": "Plainte devant la Cour de justice de la République dans l’affaire Lyhanna, classée sans suite : infractions non caractérisées."
+        }
+      ],
+      "sources": [
+        "lncDarm",
+        "psDarm",
+        "lcpDarm",
+        "polGD"
+      ]
+    },
+    {
+      "cercle": 2,
+      "nom": "Éric Woerth",
+      "role": "Ancien ministre du Budget (2007-2010)",
+      "apport": "electorat",
+      "lien": "Ancien ministre de Nicolas Sarkozy, il a rejoint la campagne de Philippe avec d’autres figures de la droite, dont Nathalie Kosciusko-Morizet.",
+      "vigilance": [
+        {
+          "gravite": "condamnation",
+          "libelle": "Condamnation en appel",
+          "date": "30 nov. 2026",
+          "texte": "Six mois de prison avec sursis pour complicité de financement illégal de la campagne présidentielle de 2007, après une relaxe en 1re instance. Décision non définitive."
+        },
+        {
+          "gravite": "sans-suite",
+          "libelle": "Relaxe",
+          "date": "28 mai 2015",
+          "texte": "Affaire Bettencourt : relaxé du chef de trafic d’influence."
+        },
+        {
+          "gravite": "sans-suite",
+          "libelle": "Non-lieu",
+          "date": "3 oct. 2022",
+          "texte": "Affaire Tapie : non-lieu de la Cour de justice de la République."
+        }
+      ],
+      "reponse": "Il a annoncé se pourvoir en cassation.",
+      "sources": [
+        "srEP",
+        "f3EW",
+        "polEW"
+      ]
+    }
+  ]
+};
