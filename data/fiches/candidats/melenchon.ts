@@ -1,6 +1,6 @@
 /*
   Fiche Mélenchon.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -11,12 +11,13 @@ export const melenchon: Candidat = {
   "nomCourt": "Mélenchon",
   "nomAffiche": "Mélenchon",
   "nomTri": "melenchon",
+  "candidat": "Jean-Luc Mélenchon",
   "parti": "La France insoumise",
   "partiCourt": "La France insoumise",
-  "identite": "Jean-Luc Mélenchon · Premier ministre non désigné, proposé par LFI",
+  "premierMinistre": "Premier ministre non désigné, proposé par LFI",
   "photos": [
     {
-      "fichier": "/candidats/jean-luc-melenchon.jpg",
+      "fichier": "candidats/jean-luc-melenchon.jpg",
       "alt": "Jean-Luc Mélenchon"
     }
   ],
@@ -79,8 +80,7 @@ export const melenchon: Candidat = {
       "lfiCoal",
       "essPM",
       "polJLM"
-    ],
-    "liens": []
+    ]
   },
   "sourcesSupplementaires": [
     "pt",

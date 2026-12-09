@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { TetePage } from "@/components/commun/TetePage";
 import { pages } from "@/data/site";
 
-export const metadata: Metadata = { title: "Les thèmes" };
-
-export default function PageThemes() {
+export function Themes() {
   const p = pages.themes;
   return (
     <div className="conteneur-lecture">

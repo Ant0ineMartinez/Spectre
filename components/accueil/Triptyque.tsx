@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Photo } from "@/components/commun/Photo";
 import { triptyque as t } from "@/data/accueil";
 import { VisuelFaceAFace, type CandidatVisuel } from "./VisuelFaceAFace";
 import styles from "./Triptyque.module.css";
@@ -41,30 +41,25 @@ export function Triptyque({ candidats }: Props) {
   const formes = bandes(candidats.length);
   return (
     <section className={styles.triptyque} aria-label="Portes d’entrée">
-      <Link href={t.candidats.href} className={styles.carte}>
+      <a href={t.candidats.href} className={styles.carte}>
         <div className={styles.visuel} aria-hidden="true">
           {candidats.map((c, i) => (
             <div key={c.slug} className={styles.bande} style={{ clipPath: formes[i].forme }}>
               <div className={styles.cadrePhoto} style={formes[i].cadre}>
-                {c.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- export statique
-                  <img src={c.photo} alt="" />
-                ) : (
-                  <span className={styles.initiales}>{c.initiales}</span>
-                )}
+                <Photo src={c.photo} repli={<span className={styles.initiales}>{c.initiales}</span>} />
               </div>
             </div>
           ))}
         </div>
         <div className={styles.voile} aria-hidden="true" />
         <Contenu {...t.candidats} />
-      </Link>
+      </a>
 
-      <Link href={t.faceAFace.href} className={styles.carte}>
+      <a href={t.faceAFace.href} className={styles.carte}>
         <VisuelFaceAFace candidats={candidats} />
         <div className={styles.voile} aria-hidden="true" />
         <Contenu {...t.faceAFace} />
-      </Link>
+      </a>
 
       <div className={`${styles.carte} ${styles.inactive}`}>
         <div className={styles.visuelThemes} aria-hidden="true">

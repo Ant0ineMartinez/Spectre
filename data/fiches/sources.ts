@@ -1,6 +1,6 @@
 /*
   Toutes les sources citées dans les fiches, par clé.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { CleSource, Source } from "@/lib/types";

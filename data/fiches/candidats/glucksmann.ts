@@ -1,6 +1,6 @@
 /*
   Fiche Glucksmann.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -11,12 +11,13 @@ export const glucksmann: Candidat = {
   "nomCourt": "Glucksmann",
   "nomAffiche": "Glucksmann",
   "nomTri": "glucksmann",
+  "candidat": "Raphaël Glucksmann",
   "parti": "Place publique · Parti socialiste",
   "partiCourt": "Place publique · PS",
-  "identite": "Raphaël Glucksmann · Premier ministre non désigné",
+  "premierMinistre": "Premier ministre non désigné",
   "photos": [
     {
-      "fichier": "/candidats/raphael-glucksmann.jpg",
+      "fichier": "candidats/raphael-glucksmann.jpg",
       "alt": "Raphaël Glucksmann"
     }
   ],
@@ -69,13 +70,8 @@ export const glucksmann: Candidat = {
   ],
   "noteJustice": {
     "texte": "Pas de Premier ministre désigné à ce jour. Selon Poligraph, Raphaël Glucksmann n’est mis en cause dans aucune procédure.",
-    "sources": [],
-    "liens": [
-      {
-        "titre": "Poligraph, fiche Glucksmann",
-        "url": "https://poligraph.fr/politiques/raphael-glucksmann",
-        "nature": "Observatoire citoyen, agrège des sources publiques"
-      }
+    "sources": [
+      "polRG"
     ]
   },
   "sourcesSupplementaires": [

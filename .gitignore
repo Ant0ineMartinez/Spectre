@@ -1,8 +1,6 @@
 # Dépendances et fichiers générés
 node_modules/
-.next/
-out/
-next-env.d.ts
+dist/
 *.tsbuildinfo
 
 # Copies locales des artefacts, téléchargées pour l'import des fiches

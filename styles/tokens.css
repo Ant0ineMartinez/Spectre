@@ -7,8 +7,10 @@
 
 :root {
   /* ── Polices ─────────────────────────────────────────────
-     Pour changer la police des titres : remplacer le fichier dans app/fonts.ts.
-     Ce jeton reste le seul utilisé par les composants. */
+     Chargées dans index.html (Google Fonts, seule source de polices permise dans un artefact).
+     Pour changer la police des titres : changer --font-titres et le lien dans index.html. */
+  --font-titres: "Source Serif 4";
+  --font-texte: "Inter";
   --police-titres: var(--font-titres), Georgia, serif;
   --police-texte: var(--font-texte), system-ui, -apple-system, "Segoe UI", sans-serif;
   --graisse-titres: 600;

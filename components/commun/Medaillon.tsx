@@ -1,7 +1,8 @@
+import { Photo } from "./Photo";
 import styles from "./Medaillon.module.css";
 
 type Props = {
-  photo: string | null;
+  photo: string | null | undefined;
   /** Texte affiché quand la photo manque (initiales ou lettre). */
   repli: string;
   taille: number;
@@ -18,12 +19,7 @@ export function Medaillon({ photo, repli, taille, alt = "", className }: Props) 
       style={{ width: taille, height: taille, fontSize: Math.round(taille * 0.34) }}
       aria-hidden={alt ? undefined : true}
     >
-      {photo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- export statique, images non optimisées
-        <img src={photo} alt={alt} width={taille} height={taille} />
-      ) : (
-        <span>{repli}</span>
-      )}
+      <Photo src={photo} alt={alt} width={taille} height={taille} repli={<span>{repli}</span>} />
     </span>
   );
 }

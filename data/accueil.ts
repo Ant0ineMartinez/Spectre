@@ -204,14 +204,14 @@ export const triptyque = {
     titre: "Les candidats",
     texte: "Une fiche par candidat : programme, votes, déclarations, affaires. Chaque fait porte son niveau de preuve.",
     appel: "Ouvrir les fiches →",
-    href: "/candidats",
+    href: "#candidats",
   },
   faceAFace: {
     numero: "02",
     titre: "Face-à-face",
     texte: "Deux candidats, un thème : leurs propositions, leurs coûts et leurs actes, côte à côte. Sans score ni vainqueur.",
     appel: "Ouvrir le face-à-face →",
-    href: "/face-a-face",
+    href: "#face-a-face",
   },
   themes: {
     numero: "03",

@@ -1,6 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
+import { Photo } from "@/components/commun/Photo";
 import { melanger } from "@/lib/hasard";
 import styles from "./Triptyque.module.css";
 
@@ -33,12 +32,7 @@ export function VisuelFaceAFace({ candidats }: { candidats: CandidatVisuel[] }) 
         return (
           <div key={i} className={styles.bande} style={{ clipPath: forme }}>
             <div className={styles.cadrePhoto} style={cadre}>
-              {c?.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- export statique
-                <img src={c.photo} alt="" />
-              ) : c ? (
-                <span className={styles.initiales}>{c.initiales}</span>
-              ) : null}
+              {c ? <Photo src={c.photo} repli={<span className={styles.initiales}>{c.initiales}</span>} /> : null}
             </div>
           </div>
         );

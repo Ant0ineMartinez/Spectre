@@ -12,14 +12,13 @@
 */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { JSDOM } from "jsdom";
 import type {
   Affaire, Alliance, ApportRelation, Candidat, CleSource, Declaration, DonneesRecherche, FactCheck,
-  GraviteVigilance, GroupeInfluences, Lien, Mesure, NiveauPreuve, Photo, Relation, Riposte, SensVote,
+  GraviteVigilance, GroupeInfluences, Mesure, NiveauPreuve, Photo, Relation, Riposte, SensVote,
   Source, TypeInfluence, Vote, VoteDetaille,
 } from "../lib/types";
 import { typographier } from "../lib/typographie";
-import { lireFiches, MARQUEUR_SOURCES, type Brut } from "./lib/lecture-fiches";
+import { lireFiches, type Brut, type LectureFiches } from "./lib/lecture-fiches";
 
 const DOSSIER_SOURCE = "sources/fiches";
 const DOSSIER_DONNEES = "data/fiches";
@@ -216,78 +215,40 @@ function relation(t: Brut, ou: string): Relation {
   };
 }
 
-/* ── Champs d'identité écrits en HTML dans l'artefact ─────── */
+/* ── Photos ────────────────────────────────────────────────── */
 
-const fragment = (html: string) => JSDOM.fragment(html);
-
-function lireIdentite(who: string, core: string, ou: string) {
-  const [partie1, ...reste] = who.split(/<br\s*\/?>/i);
-  const f = fragment(core);
-  const nomAffiche = f.querySelector("b")?.textContent?.trim();
-  const partiCourt = f.querySelector("small")?.textContent?.trim();
-  if (!nomAffiche || !partiCourt) throw new ErreurImport(`Champ core illisible dans ${ou}`);
-  return {
-    parti: typographier(fragment(partie1).textContent?.trim() ?? ""),
-    identite: typographier(fragment(reste.join(" ")).textContent?.trim() ?? ""),
-    nomAffiche: typographier(nomAffiche),
-    partiCourt: typographier(partiCourt),
-  };
-}
-
-function lireNote(html: string, ou: string): Candidat["noteJustice"] {
-  const sources: CleSource[] = [];
-  const html2 = html.replace(MARQUEUR_SOURCES, (_, liste: string) => {
-    sources.push(...liste.split(",").filter(Boolean));
-    return "";
-  });
-  const f = fragment(html2);
-  const liens: Lien[] = [...f.querySelectorAll("a")].map((a) => {
-    const nature = a.querySelector("small")?.textContent?.replace(/^\s*·\s*/, "").trim();
-    a.querySelector("small")?.remove();
-    return { titre: typographier(a.textContent?.trim() ?? ""), url: a.getAttribute("href") ?? "", nature: nature ? typographier(nature) : undefined };
-  });
-  const note = [...f.querySelectorAll("p")].map((p) => p.textContent?.trim()).filter(Boolean).join(" ");
-  if (!note && !sources.length && !liens.length) throw new ErreurImport(`Note de justice vide dans ${ou}`);
-  return { texte: typographier(note), sources, liens };
-}
-
-function lirePhotos(pp: string, photosIntegrees: ReturnType<typeof lireFiches>["photosIntegrees"], ou: string): Photo[] {
-  const photos: Photo[] = [];
-  for (const img of fragment(pp).querySelectorAll("img")) {
-    const alt = img.getAttribute("alt") ?? "";
-    const src = img.getAttribute("src") ?? "";
+function lirePhotos(photos: unknown, ou: string): Photo[] {
+  if (!Array.isArray(photos) || !photos.length) throw new ErreurImport(`Aucune photo dans ${ou}`);
+  return photos.map((p: Brut) => {
+    verifierCles(p, ["src", "alt"], `${ou}.photos`);
+    const alt = String(p.alt ?? "");
     if (!alt) throw new ErreurImport(`Photo sans texte alternatif dans ${ou}`);
+    const chemin = join(DOSSIER_SOURCE, String(p.src));
+    if (!existsSync(chemin)) throw new ErreurImport(`Photo absente : ${chemin} (télécharger le dossier img/ de l'artefact)`);
     const fichier = `${slugifier(alt)}.jpg`;
-    if (src.startsWith("data:")) {
-      const integree = photosIntegrees[alt];
-      if (!integree) throw new ErreurImport(`Photo intégrée introuvable : ${alt}`);
-      writeFileSync(join(DOSSIER_PHOTOS, fichier), integree.donnees);
-    } else {
-      const chemin = join(DOSSIER_SOURCE, src);
-      if (!existsSync(chemin)) throw new ErreurImport(`Photo absente : ${chemin} (télécharger le dossier img/ de l'artefact)`);
-      copyFileSync(chemin, join(DOSSIER_PHOTOS, fichier));
-    }
-    photos.push({ fichier: `/candidats/${fichier}`, alt: typographier(alt) });
-  }
-  return photos;
+    copyFileSync(chemin, join(DOSSIER_PHOTOS, fichier));
+    // Chemin relatif : le site est publié comme un artefact, qui ne charge ses fichiers que par chemin relatif.
+    return { fichier: `candidats/${fichier}`, alt: typographier(alt) };
+  });
 }
 
 /* ── Candidat complet ──────────────────────────────────────── */
 
 const CHAMPS_CANDIDAT = [
-  "k", "pn", "team", "prog", "cases", "ally", "votes", "vtbl", "fc", "said", "neb", "rip", "h1", "lede", "who", "pp",
-  "core", "plede", "jlede", "alede", "nlede", "vlede", "dlede", "flede", "vth", "vu", "vk", "rth", "ph", "ex", "kw",
-  "wn", "wl", "people", "cnote", "extra", "tandem", "alu", "fcu", "fcs", "jo",
+  "k", "pn", "libelle", "candidat", "qualite", "parti", "partiCourt", "pm", "photos", "h1", "lede", "note", "noteSrc",
+  "team", "prog", "cases", "ally", "votes", "vtbl", "fc", "said", "neb", "rip",
+  "plede", "jlede", "alede", "nlede", "vlede", "dlede", "flede", "vth", "vu", "vk", "rth", "ph", "ex", "kw",
+  "wn", "wl", "people", "extra", "tandem", "alu", "fcu", "fcs", "jo",
 ];
 
-function candidat(c: Brut, lecture: ReturnType<typeof lireFiches>): Candidat {
+function candidat(c: Brut, lecture: LectureFiches): Candidat {
   const cle = String(c.k);
   const ou = `candidat ${cle}`;
   verifierCles(c, CHAMPS_CANDIDAT, ou);
   const slug = lecture.slugs[cle];
   if (!slug) throw new ErreurImport(`Pas de slug pour ${cle} (table SLUG de l'artefact)`);
-  const id = lireIdentite(String(c.who), String(c.core), ou);
   const nomCourt = texte(c.pn, ou);
+  const parti = texte(c.parti, ou);
   const wn = c.wn as Record<string, string>;
   const wl = c.wl as Record<string, string>;
   const liste = <T>(nom: string, f: (x: never, ou: string) => T) =>
@@ -297,12 +258,14 @@ function candidat(c: Brut, lecture: ReturnType<typeof lireFiches>): Candidat {
     cle,
     slug,
     nomCourt,
-    nomAffiche: id.nomAffiche,
+    nomAffiche: texte(c.libelle, ou),
     nomTri: sansAccents(nomCourt.split("/")[0]).trim().toLowerCase(),
-    parti: id.parti,
-    partiCourt: id.partiCourt,
-    identite: id.identite,
-    photos: lirePhotos(String(c.pp), lecture.photosIntegrees, ou),
+    candidat: texte(c.candidat, ou),
+    qualite: texteOpt(c.qualite, ou),
+    parti,
+    partiCourt: texteOpt(c.partiCourt, ou) ?? parti,
+    premierMinistre: texte(c.pm, ou),
+    photos: lirePhotos(c.photos, ou),
     titre: texte(c.h1, ou),
     chapeau: texte(c.lede, ou),
     chapeaux: {
@@ -333,7 +296,7 @@ function candidat(c: Brut, lecture: ReturnType<typeof lireFiches>): Candidat {
     },
     personnes: Object.keys(wn).map((k) => ({ cle: k, nom: typographier(wn[k]), nomCourt: wl[k] ? typographier(wl[k]) : undefined })),
     personnesJustice: (c.people as string[][]).map(([, k]) => k),
-    noteJustice: lireNote(String(c.cnote), ou),
+    noteJustice: { texte: texte(c.note, ou), sources: cles(c.noteSrc) },
     sourcesSupplementaires: cles(c.extra),
     programme: liste("prog", mesure),
     justice: liste("cases", affaire),
@@ -363,7 +326,9 @@ function ecrire() {
   mkdirSync(DOSSIER_PHOTOS, { recursive: true });
   for (const f of readdirSync(DOSSIER_PHOTOS)) if (f.endsWith(".jpg")) rmSync(join(DOSSIER_PHOTOS, f));
 
-  const candidats = Object.values(lecture.candidats).map((c) => candidat(c, lecture));
+  const inconnus = lecture.ordre.filter((k) => !lecture.candidats[k]);
+  if (inconnus.length) throw new ErreurImport(`Candidats de « ordre » sans données : ${inconnus.join(", ")}`);
+  const candidats = lecture.ordre.map((k) => candidat(lecture.candidats[k], lecture));
 
   for (const c of candidats) {
     writeFileSync(
@@ -384,7 +349,7 @@ function ecrire() {
   const recherche: DonneesRecherche = {
     synonymes: lecture.synonymes,
     motsVides: lecture.motsVides,
-    nomsGeneriques: lecture.nomsGeneriques,
+    nomsGeneriques: lecture.nomsExtra,
   };
   writeFileSync(
     join(DOSSIER_DONNEES, "recherche.ts"),
@@ -394,10 +359,10 @@ function ecrire() {
   const imports = candidats.map((c) => `import { ${nomVariable(c.slug)} } from "./candidats/${c.slug}";`).join("\n");
   writeFileSync(
     join(DOSSIER_DONNEES, "index.ts"),
-    `${ENTETE("Liste des fiches, dans l'ordre de l'artefact.")}import type { Candidat } from "@/lib/types";\n${imports}\n\nexport const fiches: Candidat[] = [${candidats.map((c) => nomVariable(c.slug)).join(", ")}];\n\nexport const importFiches = { versionArtefact: ${JSON.stringify(versionArtefact)}, date: ${JSON.stringify(new Date().toISOString().slice(0, 10))} };\n`,
+    `${ENTETE("Liste des fiches, dans l'ordre de l'artefact.")}import type { Candidat } from "@/lib/types";\n${imports}\n\nexport const fiches: Candidat[] = [${candidats.map((c) => nomVariable(c.slug)).join(", ")}];\n\nexport const importFiches = ${JSON.stringify({ versionArtefact, dateDonnees: lecture.maj, dateImport: new Date().toISOString().slice(0, 10) })};\n\n/** Fiches annoncées, pas encore rédigées. */\nexport const fichesAVenir: { candidat: string; partiCourt: string }[] = ${JSON.stringify(lecture.avenir.map((a) => ({ candidat: typographier(a.candidat), partiCourt: typographier(a.partiCourt) })))};\n`,
   );
 
-  console.log(`Import terminé (artefact ${versionArtefact}) :`);
+  console.log(`Import terminé (artefact ${versionArtefact}, données au ${lecture.maj}) :`);
   for (const c of candidats) {
     console.log(
       `  ${c.nomAffiche.padEnd(20)} ${c.programme.length} mesures · ${c.justice.length} affaires · ${c.alliances.length} alliances · ${c.votes.length + c.votesDetailles.length} votes · ${c.declarations.length} déclarations · ${c.factchecks.length} fact-checks · ${c.equipe.length} relations · ${c.photos.length} photo(s)`,

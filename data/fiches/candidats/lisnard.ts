@@ -1,6 +1,6 @@
 /*
   Fiche Lisnard.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -11,12 +11,13 @@ export const lisnard: Candidat = {
   "nomCourt": "Lisnard",
   "nomAffiche": "Lisnard",
   "nomTri": "lisnard",
+  "candidat": "David Lisnard",
   "parti": "Nouvelle Énergie",
   "partiCourt": "Nouvelle Énergie",
-  "identite": "David Lisnard · Premier ministre non désigné",
+  "premierMinistre": "Premier ministre non désigné",
   "photos": [
     {
-      "fichier": "/candidats/david-lisnard.jpg",
+      "fichier": "candidats/david-lisnard.jpg",
       "alt": "David Lisnard"
     }
   ],
@@ -68,18 +69,9 @@ export const lisnard: Candidat = {
   ],
   "noteJustice": {
     "texte": "Pas de Premier ministre désigné à ce jour. Selon Poligraph, David Lisnard n’est mis en cause dans aucune procédure. Il cumule la mairie de Cannes, la présidence de l’AMF, où il a été réélu fin novembre 2026, et sa campagne.",
-    "sources": [],
-    "liens": [
-      {
-        "titre": "Poligraph, fiche Lisnard",
-        "url": "https://poligraph.fr/politiques/david-lisnard",
-        "nature": "Observatoire citoyen, agrège des sources publiques"
-      },
-      {
-        "titre": "AFP, 4 déc. 2026",
-        "url": "https://www.lagazettefrance.fr/article/porte-par-les-sondages-lisnard-en-quete-de-ralliements-de-conviction",
-        "nature": "Dépêche reprise"
-      }
+    "sources": [
+      "polDL",
+      "gzDL"
     ]
   },
   "sourcesSupplementaires": [

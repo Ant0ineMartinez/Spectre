@@ -1,6 +1,6 @@
 /*
   Fiche Philippe.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -11,12 +11,13 @@ export const philippe: Candidat = {
   "nomCourt": "Philippe",
   "nomAffiche": "Philippe",
   "nomTri": "philippe",
+  "candidat": "Édouard Philippe",
   "parti": "Horizons",
   "partiCourt": "Horizons",
-  "identite": "Édouard Philippe · Premier ministre non désigné",
+  "premierMinistre": "Premier ministre non désigné",
   "photos": [
     {
-      "fichier": "/candidats/edouard-philippe.jpg",
+      "fichier": "candidats/edouard-philippe.jpg",
       "alt": "Édouard Philippe"
     }
   ],
@@ -69,13 +70,8 @@ export const philippe: Candidat = {
   ],
   "noteJustice": {
     "texte": "Pas de Premier ministre désigné à ce jour. Selon Poligraph, Édouard Philippe n’a jamais été condamné.",
-    "sources": [],
-    "liens": [
-      {
-        "titre": "Poligraph, fiche Philippe",
-        "url": "https://poligraph.fr/politiques/edouard-philippe",
-        "nature": "Observatoire citoyen, agrège des sources publiques"
-      }
+    "sources": [
+      "polEP"
     ]
   },
   "sourcesSupplementaires": [

@@ -2,68 +2,63 @@
 
 Outil d'utilité publique pour comparer les candidats à la présidentielle 2027 : programme, votes, déclarations, affaires. Tout est sourcé, tout est comparable, sans score ni vainqueur.
 
-Version 1 : site statique qui tourne en local. Aucune mise en ligne.
+## Voir le site
 
-## Lancer le site sur ton ordinateur
+Le site est publié comme un **artefact claude.ai** : https://claude.ai/artifact/KtymJ21JKZDbEmk5ekDmdU
 
-### 1. Installer Node.js (une seule fois)
+Rien à installer. Pour le partager, ouvrir l'artefact sur claude.ai et utiliser le bouton de partage. Le lien reste le même à chaque mise à jour.
 
-1. Va sur https://nodejs.org et télécharge la version **LTS** (22 ou plus récente).
-2. Lance l'installateur et accepte les options par défaut.
-3. Vérifie dans le Terminal : `node -v` doit afficher `v22…` ou plus.
+## Mettre à jour le site
 
-### 2. Récupérer le code (une seule fois)
+C'est le rôle de la conversation Dev du projet claude.ai « Spectre Politique » :
+
+1. elle lit les journaux des docs de décisions (`claude/decisions-*.md`) ;
+2. elle récupère la dernière version de l'artefact Fiches dans `sources/fiches/` et lance `npm run import:fiches -- --version <version>` ;
+3. elle modifie le code, lance `npm run build` et republie le dossier `dist/` sur le même artefact.
+
+## Travailler sur le code (facultatif)
+
+Il faut Node.js 20.19 ou plus récent (version LTS sur https://nodejs.org).
 
 ```bash
 git clone https://github.com/Ant0ineMartinez/Spectre.git
 cd Spectre
 npm install
+npm run dev        # http://localhost:3000
 ```
-
-### 3. Lancer
-
-```bash
-npm run dev
-```
-
-Puis ouvre http://localhost:3000. Le site se met à jour tout seul quand un fichier change. `Ctrl + C` dans le Terminal pour l'arrêter.
-
-### Mettre à jour
-
-```bash
-git pull
-npm install
-npm run dev
-```
-
-## Les commandes
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `npm run dev` | Lance le site en local sur http://localhost:3000. |
-| `npm run build` | Produit le site complet, statique, dans `out/`. |
-| `npm run lint` | Vérifie les types TypeScript. |
-| `npm run import:fiches` | Régénère les données des fiches depuis l'artefact Fiches (voir plus bas). |
-| `npm run controle:donnees` | Liste les faits sans source ou sans niveau de preuve. |
+| `npm run dev` | Lance le site en local sur http://localhost:3000, mis à jour à chaque modification. |
+| `npm run build` | Vérifie les types, puis produit le site complet dans `dist/` (ce qui est publié). |
+| `npm run apercu` | Sert le contenu de `dist/` en local. |
+| `npm run import:fiches` | Régénère les données des fiches depuis l'artefact Fiches. |
+| `npm run controle:donnees` | Liste les faits sans source. |
 
 ## Organisation
 
 ```
-app/            Les pages (une route par dossier)
-  (sombre)/     L'accueil, en ambiance sombre
-  (claire)/     Les pages intérieures, en ambiance claire
-  fonts/        Polices servies en local (Source Serif 4, Inter)
-components/     Les briques d'interface, sans aucun texte éditorial
+index.html      Page unique du site (polices, métadonnées)
+src/            Point d'entrée, navigation et pages
+components/     Briques d'interface, sans aucun texte éditorial
 data/           Toutes les données et tous les textes du site
-lib/            Types, libellés, recherche « On m'a dit que »
+  fiches/       Généré par l'import : ne pas modifier à la main
+lib/            Types, libellés, navigation, recherche « On m'a dit que »
 scripts/        Import des fiches et contrôle des données
 styles/         tokens.css : toutes les couleurs, polices et mesures
-public/         Fichiers servis tels quels (photos des candidats)
+public/         Fichiers copiés tels quels (photos des candidats)
 ```
 
-**Changer une couleur ou une police** : `styles/tokens.css` (et `app/fonts.ts` pour remplacer le fichier de police).
+- **Changer une couleur ou une police** : `styles/tokens.css` (et le lien Google Fonts dans `index.html`).
+- **Changer un texte du site** : `data/site.ts` et `data/accueil.ts`.
 
-**Changer un texte du site** : `data/site.ts`.
+### Pourquoi une seule page
+
+Un artefact ne transmet que l'ancre de son adresse (`#candidats`, `#le-pen`) et refuse les fichiers dont le nom commence par `_`. Le site est donc une seule page dont les vues changent selon l'ancre. Une section de fiche s'écrit `#le-pen--programme`.
+
+### Photos des candidats
+
+Elles ne sont **pas versionnées** : le dépôt est public et les droits des photos de presse ne sont pas vérifiés. `npm run import:fiches` les place dans `public/candidats/`. Sans photo, le site affiche les initiales.
 
 ## Règles de neutralité
 
@@ -73,7 +68,3 @@ public/         Fichiers servis tels quels (photos des candidats)
 - Chaque fait porte sa source et son niveau de preuve.
 - Une page qui montre des données fictives affiche le bandeau « Données fictives ».
 - `data/site.ts` → `sondages.afficherCritere` masque le critère « en tête des sondages » (loi du 19 juillet 1977).
-
-## Coordination
-
-Les décisions sont prises dans les conversations du projet claude.ai « Spectre Politique » et consignées dans leurs docs (`claude/decisions-*.md`). L'avancement du code est suivi dans `claude/journal-dev.md`.

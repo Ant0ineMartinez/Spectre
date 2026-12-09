@@ -11,6 +11,7 @@
 */
 import { fiches } from "@/data/fiches";
 import { recherche } from "@/data/fiches/recherche";
+import { liens } from "./routes";
 import { APPORTS_RELATION, NIVEAUX_PREUVE, tonVerdict, type TonVerdict } from "./libelles";
 import type { Candidat, NiveauPreuve } from "./types";
 
@@ -40,7 +41,7 @@ type Element = Omit<ResultatVerification, "score"> & {
 
 type ElementIndexe = Element & { T: string; B: string; TW: Set<string>; BW: Set<string> };
 
-const lienFiche = (c: Candidat, section: string) => `/candidats/${c.slug}/#${section}`;
+const lienFiche = (c: Candidat, section: string) => liens.fiche(c.slug, section);
 const niveau = (n: NiveauPreuve) => NIVEAUX_PREUVE[n].libelle;
 const plusLong = (textes: string[]) => textes.reduce((a, t) => (t.length > a.length ? t : a), "");
 

@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import { BandeauFictif } from "@/components/commun/BandeauFictif";
 import { TetePage } from "@/components/commun/TetePage";
 import { pages } from "@/data/site";
 
-export const metadata: Metadata = { title: "Face-à-face" };
-
-export default function PageFaceAFace() {
+export function FaceAFace() {
   const p = pages.faceAFace;
   return (
     <>

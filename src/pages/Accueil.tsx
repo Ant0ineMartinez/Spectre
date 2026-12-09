@@ -6,14 +6,13 @@ import { spectre } from "@/data/accueil";
 import { fiches } from "@/data/fiches";
 import { pages } from "@/data/site";
 import { initiales } from "@/lib/format";
-import { photoDeFiche, photoPresente } from "@/lib/photos";
-import styles from "./accueil.module.css";
+import styles from "./Accueil.module.css";
 
-export default function Accueil() {
+const photoDe = (slug?: string) => fiches.find((f) => f.slug === slug)?.photos[0]?.fichier ?? null;
+
+export function Accueil() {
   const p = pages.accueil;
-
-  // Photos lues au rendu : seules celles présentes dans public/candidats/ sont utilisées.
-  const photosSpectre = Object.fromEntries(spectre.candidats.map((c) => [c.id, photoDeFiche(c.photoDe)]));
+  const photosSpectre = Object.fromEntries(spectre.candidats.map((c) => [c.id, photoDe(c.photoDe)]));
   const candidatsFiches = [...fiches]
     .sort((a, b) => a.nomTri.localeCompare(b.nomTri, "fr"))
     .map((f) => ({
@@ -21,7 +20,7 @@ export default function Accueil() {
       nom: f.nomAffiche,
       nomTri: f.nomTri,
       initiales: initiales(f.nomAffiche),
-      photo: photoPresente(f.photos[0]?.fichier),
+      photo: f.photos[0]?.fichier ?? null,
     }));
 
   return (

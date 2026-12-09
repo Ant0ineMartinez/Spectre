@@ -1,8 +1,7 @@
-"use client";
-
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { blocVerifier as t } from "@/data/accueil";
+import { memoriserPhrase } from "@/lib/phrase-en-attente";
+import { liens } from "@/lib/routes";
 import { verifier, type ResultatVerification } from "@/lib/verifier";
 import styles from "./BlocVerifier.module.css";
 
@@ -58,8 +57,6 @@ export function BlocVerifier() {
     setErreur("");
     lancer(exemple);
   };
-
-  const lienComplet = etat ? `/verifier/?q=${encodeURIComponent(etat.phrase)}` : "/verifier/";
 
   return (
     <section className={styles.bloc} aria-labelledby={idTitre}>
@@ -123,9 +120,9 @@ export function BlocVerifier() {
                       <span className={styles.candidat}>{r.candidat.nom}</span>
                       <b className={styles.affirmation}>{r.titre}</b>
                       <p className={styles.texte}>{r.texte}</p>
-                      <Link href={r.lien} className={styles.lienFiche}>
+                      <a href={r.lien} className={styles.lienFiche}>
                         {t.lienFiche}
-                      </Link>
+                      </a>
                     </div>
                   </li>
                 ))
@@ -134,9 +131,9 @@ export function BlocVerifier() {
               )}
             </ul>
             <div className={styles.suite}>
-              <Link href={lienComplet} className={styles.lienComplet}>
+              <a href={liens.verifier} className={styles.lienComplet} onClick={() => memoriserPhrase(etat.phrase)}>
                 {t.lienComplet}
-              </Link>
+              </a>
               <span className={styles.avertissement}>{t.avertissement}</span>
             </div>
           </>

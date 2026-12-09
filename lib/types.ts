@@ -158,10 +158,14 @@ export type Candidat = {
   nomAffiche: string;
   /** Clé de tri alphabétique (nom de famille, sans accents). */
   nomTri: string;
+  /** Nom complet du candidat (« Marine Le Pen »). */
+  candidat: string;
+  /** Qualité éventuelle (« présidente », pour un ticket). */
+  qualite?: string;
   parti: string;
   partiCourt: string;
-  /** Ligne d'identité (« Marine Le Pen présidente · Jordan Bardella Premier ministre »). */
-  identite: string;
+  /** Mention du Premier ministre (« Jordan Bardella Premier ministre », « Pas de Premier ministre désigné »). */
+  premierMinistre: string;
   photos: Photo[];
   titre: string;
   chapeau: string;
@@ -189,7 +193,7 @@ export type Candidat = {
   personnes: Personne[];
   /** Personnes dont les affaires sont listées, dans l'ordre d'affichage. */
   personnesJustice: string[];
-  noteJustice: { texte: string; sources: CleSource[]; liens: Lien[] };
+  noteJustice: { texte: string; sources: CleSource[] };
   sourcesSupplementaires: CleSource[];
   programme: Mesure[];
   justice: Affaire[];

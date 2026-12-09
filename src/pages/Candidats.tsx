@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { TetePage } from "@/components/commun/TetePage";
 import { fiches } from "@/data/fiches";
 import { pages } from "@/data/site";
+import { liens } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Les candidats" };
-
-export default function PageCandidats() {
+export function Candidats() {
   const p = pages.candidats;
   const triees = [...fiches].sort((a, b) => a.nomTri.localeCompare(b.nomTri, "fr"));
   return (
@@ -15,7 +12,7 @@ export default function PageCandidats() {
       <ul>
         {triees.map((f) => (
           <li key={f.slug}>
-            <Link href={`/candidats/${f.slug}/`}>{f.nomAffiche}</Link> · {f.partiCourt}
+            <a href={liens.fiche(f.slug)}>{f.nomAffiche}</a> · {f.partiCourt}
           </li>
         ))}
       </ul>

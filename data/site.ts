@@ -9,13 +9,13 @@ export const site = {
     "Ce que chaque candidat à la présidentielle 2027 propose, ce qu'il a voté, ce que disent les faits. Tout est sourcé, tout est comparable.",
 
   navigation: [
-    { libelle: "Candidats", href: "/candidats" },
-    { libelle: "Thèmes", href: "/themes" },
-    { libelle: "Face-à-face", href: "/face-a-face" },
+    { libelle: "Candidats", href: "#candidats" },
+    { libelle: "Thèmes", href: "#themes" },
+    { libelle: "Face-à-face", href: "#face-a-face" },
   ],
 
   /** Bouton « On m'a dit que… », présent dans l'en-tête de toutes les pages. */
-  verifier: { libelle: "On m’a dit que…", href: "/verifier" },
+  verifier: { libelle: "On m’a dit que…", href: "#verifier" },
 
   piedDePage: {
     mentions: ["Spectre Politique · outil d’utilité publique", "Méthode · Sources · Mentions légales"],

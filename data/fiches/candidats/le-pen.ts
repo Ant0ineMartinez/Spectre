@@ -1,6 +1,6 @@
 /*
   Fiche Le Pen / Bardella.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796806078-73c4).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -11,16 +11,18 @@ export const lePen: Candidat = {
   "nomCourt": "Le Pen",
   "nomAffiche": "Le Pen / Bardella",
   "nomTri": "le pen",
+  "candidat": "Marine Le Pen",
+  "qualite": "présidente",
   "parti": "Rassemblement national",
   "partiCourt": "Rassemblement national",
-  "identite": "Marine Le Pen présidente · Jordan Bardella Premier ministre",
+  "premierMinistre": "Jordan Bardella Premier ministre",
   "photos": [
     {
-      "fichier": "/candidats/marine-le-pen.jpg",
+      "fichier": "candidats/marine-le-pen.jpg",
       "alt": "Marine Le Pen"
     },
     {
-      "fichier": "/candidats/jordan-bardella.jpg",
+      "fichier": "candidats/jordan-bardella.jpg",
       "alt": "Jordan Bardella"
     }
   ],
@@ -90,8 +92,7 @@ export const lePen: Candidat = {
     "sources": [
       "hatmlp",
       "hatjb"
-    ],
-    "liens": []
+    ]
   },
   "sourcesSupplementaires": [
     "pt",
