@@ -12,7 +12,9 @@
     "apercu": "vite preview --port 3000",
     "lint": "tsc --noEmit",
     "import:fiches": "tsx scripts/import-fiches.ts",
-    "controle:donnees": "tsx scripts/controle-donnees.ts"
+    "controle:donnees": "tsx scripts/controle-donnees.ts",
+    "test:verifier": "tsx --tsconfig tsconfig.json scripts/test-verifier.ts",
+    "collecte": "tsx --tsconfig tsconfig.json scripts/collecte.ts"
   },
   "dependencies": {
     "react": "19.3.1",

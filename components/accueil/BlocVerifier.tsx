@@ -2,14 +2,16 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { blocVerifier as t } from "@/data/accueil";
 import { memoriserPhrase } from "@/lib/phrase-en-attente";
 import { liens } from "@/lib/routes";
-import { verifier, type ResultatVerification } from "@/lib/verifier";
+import { verifier } from "@/lib/verifier";
+import type { Reponse } from "@/lib/types-verifier";
+import { ReponseVerification } from "@/components/verifier/ReponseVerification";
 import styles from "./BlocVerifier.module.css";
 
 /** Délai avant la recherche pendant la frappe, comme dans l'artefact Fiches. */
 const DELAI_FRAPPE = 250;
 const LONGUEUR_MIN = 3;
 
-type Etat = { phrase: string; resultats: ResultatVerification[] } | null;
+type Etat = Reponse | null;
 
 export function BlocVerifier() {
   const [saisie, setSaisie] = useState("");
@@ -21,9 +23,9 @@ export function BlocVerifier() {
   const idTitre = useId();
 
   const lancer = (phrase: string) => {
-    const resultats = verifier(phrase);
-    setEtat({ phrase, resultats });
-    return resultats;
+    const reponse = verifier(phrase);
+    setEtat(reponse);
+    return reponse;
   };
 
   useEffect(() => () => clearTimeout(minuterie.current), []);
@@ -48,7 +50,9 @@ export function BlocVerifier() {
       champ.current?.focus();
       return;
     }
-    lancer(phrase);
+    // Une saisie qui ne contient qu'un nom de candidat mène à sa fiche.
+    const reponse = lancer(phrase);
+    if (reponse.fiche) window.location.hash = liens.fiche(reponse.fiche);
   };
 
   const choisirExemple = (exemple: string) => {
@@ -106,36 +110,15 @@ export function BlocVerifier() {
       <div aria-live="polite">
         {etat && (
           <>
-            <ul className={styles.resultats}>
-              {etat.resultats.length ? (
-                etat.resultats.map((r) => (
-                  <li key={`${r.lien}-${r.titre}`} className={styles.resultat}>
-                    <div className={styles.verdict}>
-                      <span className={styles.genre}>{r.genre}</span>
-                      <span className={styles.etiquette} data-ton={r.ton}>
-                        {r.etiquette}
-                      </span>
-                    </div>
-                    <div>
-                      <span className={styles.candidat}>{r.candidat.nom}</span>
-                      <b className={styles.affirmation}>{r.titre}</b>
-                      <p className={styles.texte}>{r.texte}</p>
-                      <a href={r.lien} className={styles.lienFiche}>
-                        {t.lienFiche}
-                      </a>
-                    </div>
-                  </li>
-                ))
-              ) : (
-                <li className={styles.vide}>{t.aucunResultat}</li>
-              )}
-            </ul>
-            <div className={styles.suite}>
-              <a href={liens.verifier} className={styles.lienComplet} onClick={() => memoriserPhrase(etat.phrase)}>
-                {t.lienComplet}
-              </a>
-              <span className={styles.avertissement}>{t.avertissement}</span>
-            </div>
+            {/* Statut en tête (entrée 3) ; plus de mention en bas des résultats. */}
+            <ReponseVerification reponse={etat} choisir={choisirExemple} />
+            {!etat.fiche ? (
+              <div className={styles.suite}>
+                <a href={liens.verifier} className={styles.lienComplet} onClick={() => memoriserPhrase(etat.phrase)}>
+                  {t.lienComplet}
+                </a>
+              </div>
+            ) : null}
           </>
         )}
       </div>

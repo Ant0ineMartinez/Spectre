@@ -158,11 +158,7 @@ export const blocVerifier = {
   libelleBouton: "Vérifier",
   libelleExemples: "Exemples :",
   erreurVide: "Écrivez d’abord une phrase à vérifier.",
-  erreurTropCourt: "Ajoutez un mot-clé plus précis.",
-  aucunResultat: "Rien de concluant pour l’instant dans les fiches vérifiées.",
   lienComplet: "Voir la réponse complète →",
-  lienFiche: "Voir dans la fiche →",
-  avertissement: "Recherche par mots-clés : elle rapproche votre phrase des faits des fiches, elle ne juge pas la phrase.",
   exemples: fiches.map((f) => f.recherche.exemples[0]).filter(Boolean),
   exempleSaisie: fiches[0]?.recherche.exempleSaisie ?? "",
 };

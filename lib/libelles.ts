@@ -4,8 +4,8 @@
 import type { ApportRelation, GraviteVigilance, NiveauPreuve, SensVote, TypeInfluence } from "./types";
 
 /*
-  Niveaux de preuve, selon claude/decisions-fiches-candidats.md.
-  Question ouverte (journal dev, n° 4) : le brief dev nomme le 3e niveau « non recoupé ».
+  Niveaux de preuve, selon claude/decisions-fiches-candidats.md, confirmés par
+  claude/decisions-on-m-a-dit-que.md (entrée 1) : Établi / Discuté / Accusation.
 */
 export const NIVEAUX_PREUVE: Record<NiveauPreuve, { libelle: string; definition: string }> = {
   etabli: { libelle: "Établi", definition: "Décision de justice, document officiel." },
@@ -40,8 +40,8 @@ export const ORDRE_GRAVITE: GraviteVigilance[] = ["condamnation", "procedure", "
 export const SENS_VOTE: Record<SensVote, string> = { pour: "Pour", contre: "Contre", divise: "Divisé" };
 
 /*
-  Verdicts des cellules de fact-checking (échelle reprise de Poligraph), regroupés en 3 tons.
-  Question ouverte (journal dev, n° 5) : coexistence avec l'échelle à 4 niveaux de « On m'a dit que ».
+  Verdicts des cellules de fact-checking (échelle Poligraph), regroupés en 3 tons pour les fiches.
+  Dans « On m'a dit que », ces verdicts s'affichent tels quels en pastille neutre (entrée 1).
 */
 export type TonVerdict = "vrai" | "mitige" | "faux" | "neutre";
 
@@ -56,3 +56,46 @@ export const TONS_VERDICT: Record<string, TonVerdict> = {
 };
 
 export const tonVerdict = (verdict: string): TonVerdict => TONS_VERDICT[verdict] ?? "neutre";
+
+/* ── « On m'a dit que » (claude/decisions-on-m-a-dit-que.md) ── */
+
+/** Niveau de preuve d'une réponse : les 3 des fiches, plus « Sources insuffisantes » (entrée 1). */
+export type NiveauReponse = NiveauPreuve | "sources_insuffisantes";
+
+export const NIVEAUX_REPONSE: Record<NiveauReponse, string> = {
+  etabli: NIVEAUX_PREUVE.etabli.libelle,
+  discute: NIVEAUX_PREUVE.discute.libelle,
+  accusation: NIVEAUX_PREUVE.accusation.libelle,
+  sources_insuffisantes: "Sources insuffisantes",
+};
+
+/** Verdict du site : 4 niveaux, affichés seulement sur les questions fréquentes validées. */
+export type VerdictSite = "vrai" | "trompeur" | "faux" | "non_concluant";
+
+export const VERDICTS_SITE: Record<VerdictSite, string> = {
+  vrai: "Vrai",
+  trompeur: "Trompeur",
+  faux: "Faux",
+  non_concluant: "Non concluant",
+};
+
+/** Table de passage : verdict d'un fact-checker → verdict du site (publique, sert au calcul seulement). */
+export const PASSAGE_VERDICTS: Record<string, VerdictSite> = {
+  Vrai: "vrai",
+  "Plutôt vrai": "vrai",
+  "À moitié vrai": "trompeur",
+  Trompeur: "trompeur",
+  "Hors contexte": "trompeur",
+  "À nuancer": "trompeur",
+  "Plutôt faux": "faux",
+  Faux: "faux",
+  Invérifiable: "non_concluant",
+};
+
+/** Origine d'une réponse vérifiée (entrée 7 : « ia » devient « ia_relue »). */
+export type OrigineReponse = "equipe" | "ia_relue";
+
+export const ORIGINES_REPONSE: Record<OrigineReponse, string> = {
+  equipe: "Validée par l’équipe",
+  ia_relue: "Rédigée avec une IA · validée par l’équipe",
+};

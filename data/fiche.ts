@@ -46,10 +46,10 @@ export const texteFiche = {
     bouton: "Vérifier",
     exemples: "Exemples :",
     erreurVide: "Tapez une phrase à vérifier.",
-    erreurTropCourt: "Ajoutez un mot-clé plus précis.",
     autreCandidat: "Votre phrase parle de",
     voirSaFiche: "voir sa fiche",
-    aucunResultat: "Rien de concluant dans cette fiche.",
+    // Statut « rien » (On m'a dit que, entrée 3) : jamais de « sujet voisin ».
+    aucunResultat: "Cette fiche ne traite pas ce point. L’absence d’élément ne prouve rien.",
     voirDansLaFiche: "Voir dans la fiche",
   },
   carte: {

@@ -6,7 +6,8 @@ import { dateLongue, type Tuile } from "@/lib/fiche";
 import { initiales } from "@/lib/format";
 import { liens } from "@/lib/routes";
 import type { Candidat, CleSection } from "@/lib/types";
-import { verifierDansFiche, type ResultatVerification } from "@/lib/verifier";
+import { etiquetteResultat, verdictAttribue, verifierDansFiche } from "@/lib/verifier";
+import type { Resultat } from "@/lib/types-verifier";
 import styles from "./fiche.module.css";
 
 /** Tête de fiche : photos, parti, ticket, titre et chapeau. */
@@ -106,11 +107,10 @@ export function RechercheFiche({ c, ouvrir }: { c: Candidat; ouvrir: (s: CleSect
       setErreur(t.erreurVide);
       return;
     }
-    const r = lancer(saisie);
-    if (!r.resultats.length && !r.autres.length) setErreur(t.erreurTropCourt);
+    lancer(saisie);
   };
 
-  const section = (r: ResultatVerification) => r.lien.split("--")[1] as CleSection;
+  const section = (r: Resultat) => r.lien.split("--")[1] as CleSection;
 
   return (
     <section className={styles.recherche} aria-labelledby={idTitre}>
@@ -179,8 +179,8 @@ export function RechercheFiche({ c, ouvrir }: { c: Candidat; ouvrir: (s: CleSect
           <li key={`${r.lien}-${r.titre}`}>
             <div>
               <span className={styles.genre}>{r.genre}</span>
-              <span className={styles.verdict} data-ton={r.ton}>
-                {r.etiquette}
+              <span className={styles.verdict} data-ton={etiquetteResultat(r).ton}>
+                {r.verdictSource ? verdictAttribue(r.verdictSource) : etiquetteResultat(r).libelle}
               </span>
             </div>
             <div>

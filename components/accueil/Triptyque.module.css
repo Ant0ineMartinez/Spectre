@@ -74,6 +74,14 @@ a.carte:hover .image {
   object-position: 50% 22%;
 }
 
+/* Léger flou pour masquer la pixelisation des photos agrandies (vue macro, entrée 15).
+   Solution d'attente : à retirer avec des portraits d'au moins 800 px de haut. */
+.bande img,
+.duelPhoto {
+  filter: blur(1.2px);
+  transform: scale(1.04);
+}
+
 /* 02 · Face-à-face coupé en diagonale */
 
 .duelMoitie {

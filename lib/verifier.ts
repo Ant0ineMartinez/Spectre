@@ -1,149 +1,35 @@
 /*
-  « On m'a dit que » : interface unique `verifier(phrase) → résultats[]`.
+  « On m'a dit que » : `verifier(phrase) → Reponse` (claude/decisions-on-m-a-dit-que.md).
 
-  v1 : recherche par mots-clés, reprise telle quelle de l'artefact Fiches (index, synonymes,
-  mots vides, noms de candidats, même barème de score). Une seule différence : l'artefact
-  cherche dans une fiche à la fois ; ici on cherche dans toutes, et si la phrase cite un ou
-  plusieurs candidats, seules leurs fiches sont retenues.
+  Recherche v1, sans IA, dans les données des fiches. Règles de la section « Recherche v1 » :
+   1. toutes les idées de la phrase doivent se trouver dans l'élément (titre ou texte) ;
+   2. mots entiers, au singulier ou au pluriel près ;
+   3. synonymes : surcharge locale prioritaire sur data/fiches/recherche.ts (« euro » hors du groupe UE ;
+      3 bis : groupe « justice » scindé, groupe « allier » ajouté) ;
+   4. aucun bonus selon la catégorie : pertinence seule, puis ordre des onglets de la fiche ;
+   5. Justice (et points de vigilance de l'Équipe) seulement si la phrase parle de justice ;
+   6. jamais de remplissage : 5 résultats au plus, zéro si rien ne correspond ;
+   7. phrase qui cite un candidat : sa fiche seule ;
+   9. paires « Riposte » exclues tant qu'elles n'ont pas de sources ;
+  10. phrase qui cite plusieurs candidats : un élément doit aussi mentionner les autres candidats cités.
+  La règle 8 (batterie de tests) est dans scripts/test-verifier.ts : `npm run test:verifier`.
 
-  v2 : une IA pourra remplacer le corps de `verifier` sans toucher aux écrans.
-  Format des résultats : provisoire, il sera fixé par la conversation On m'a dit que.
+  Statut de la réponse : « verifiee » (question fréquente validée), « elements » ou « rien ».
+  Aucune IA au moment de la consultation : l'IA n'intervient qu'à la collecte hebdomadaire.
 */
 import { fiches } from "@/data/fiches";
 import { recherche } from "@/data/fiches/recherche";
+import { questionsFrequentes } from "@/data/verifier/faq";
+import { toutesSources } from "@/data/verifier/sources";
+import { ORDRE_SECTIONS } from "@/data/fiche";
+import { NIVEAUX_REPONSE } from "./libelles";
 import { liens } from "./routes";
-import { APPORTS_RELATION, NIVEAUX_PREUVE, tonVerdict, type TonVerdict } from "./libelles";
-import type { Candidat, NiveauPreuve } from "./types";
+import type { Candidat, CleSection, NiveauPreuve } from "./types";
+import type { QuestionFrequente, Reponse, Resultat, SourceResultat, VerdictSource } from "./types-verifier";
 
-/** Couleur d'un résultat : un ton de verdict, ou un niveau de preuve. */
-export type TonResultat = TonVerdict | NiveauPreuve;
+export const NOMBRE_RESULTATS = 5;
 
-export type ResultatVerification = {
-  /** Nature de l'élément trouvé (« Mesure du programme », « Déclaration vérifiée »…). */
-  genre: string;
-  /** Verdict, statut ou niveau de preuve de l'élément. */
-  etiquette: string;
-  ton: TonResultat;
-  titre: string;
-  texte: string;
-  candidat: { slug: string; nom: string };
-  /** Lien vers la section de la fiche. */
-  lien: string;
-  score: number;
-};
-
-type Element = Omit<ResultatVerification, "score"> & {
-  /** Texte complémentaire indexé mais non affiché. */
-  extra?: string;
-  /** Bonus de l'artefact pour les éléments vérifiés (f). */
-  bonus?: number;
-};
-
-type ElementIndexe = Element & { T: string; B: string; TW: Set<string>; BW: Set<string> };
-
-const lienFiche = (c: Candidat, section: string) => liens.fiche(c.slug, section);
-const niveau = (n: NiveauPreuve) => NIVEAUX_PREUVE[n].libelle;
-const plusLong = (textes: string[]) => textes.reduce((a, t) => (t.length > a.length ? t : a), "");
-
-/** Les éléments d'une fiche, dans le même ordre et avec les mêmes champs que l'index de l'artefact. */
-function elements(c: Candidat): Element[] {
-  const candidat = { slug: c.slug, nom: c.nomAffiche };
-  const nomDe = (cle: string) => c.personnes.find((p) => p.cle === cle)?.nom ?? cle;
-  return [
-    ...c.declarations.map((d) => ({
-      genre: "Déclaration vérifiée",
-      titre: d.citation,
-      etiquette: d.verdict,
-      ton: tonVerdict(d.verdict),
-      texte: `${nomDe(d.personne)}, ${d.date}. Vérifié par ${d.verificateur}.`,
-      lien: lienFiche(c, "declarations"),
-      candidat,
-      bonus: 1,
-    })),
-    ...c.factchecks.map((f) => ({
-      genre: "Intox qui circule",
-      titre: f.affirmation,
-      etiquette: f.verdict,
-      ton: "faux" as const,
-      texte: f.explication,
-      lien: lienFiche(c, "factchecks"),
-      candidat,
-      bonus: 1,
-    })),
-    ...c.programme.map((m) => ({
-      genre: "Mesure du programme",
-      titre: m.titre,
-      etiquette: m.verdictJuridique ?? niveau(m.niveau),
-      ton: m.verdictJuridique ? ("neutre" as const) : m.niveau,
-      texte: m.resume || m.reproche,
-      extra: `${m.proposition} ${m.reproche}`,
-      lien: lienFiche(c, "programme"),
-      candidat,
-    })),
-    ...c.justice.map((a) => ({
-      genre: "Justice",
-      titre: `${nomDe(a.personne)} : ${a.titre}`,
-      etiquette: a.statut,
-      ton: "neutre" as const,
-      texte: plusLong(a.etapes.map((e) => e.texte)),
-      extra: a.etapes.map((e) => e.texte).join(" "),
-      lien: lienFiche(c, "affaires"),
-      candidat,
-      bonus: 1.5,
-    })),
-    ...c.alliances.map((a) => ({
-      genre: "Alliance",
-      titre: a.titre,
-      etiquette: niveau(a.niveau),
-      ton: a.niveau,
-      texte: a.texte,
-      lien: lienFiche(c, "alliances"),
-      candidat,
-    })),
-    ...c.equipe.map((r) => ({
-      genre: "Équipe et relations",
-      titre: `${r.nom} : ${r.role}`,
-      etiquette: APPORTS_RELATION[r.apport],
-      ton: "neutre" as const,
-      texte: r.lien,
-      extra: `${r.vigilance.map((v) => `${v.libelle} ${v.texte}`).join(" ")} ${r.expert?.texte ?? ""}`,
-      lien: lienFiche(c, "equipe"),
-      candidat,
-    })),
-    ...c.influences.flatMap((g) =>
-      g.liens.map((l) => ({
-        genre: "Influence",
-        titre: l.nom,
-        etiquette: niveau(l.niveau),
-        ton: l.niveau,
-        texte: l.texte,
-        lien: lienFiche(c, "nebuleuse"),
-        candidat,
-      })),
-    ),
-    ...c.votes.map((v) => ({
-      genre: c.libelles.typeVote ?? "Vote à l’Assemblée",
-      titre: v.texte,
-      etiquette: v.libelle,
-      ton: "neutre" as const,
-      texte: v.lecture,
-      extra: v.date,
-      lien: lienFiche(c, "votes"),
-      candidat,
-    })),
-    ...c.riposte.map((r) => ({
-      genre: "Argument et réponse",
-      titre: r.argument,
-      etiquette: "Réponse",
-      ton: "neutre" as const,
-      texte: r.reponse,
-      lien: lienFiche(c, "riposte"),
-      candidat,
-    })),
-  ];
-}
-
-/* ── Normalisation et index (identiques à l'artefact Fiches) ── */
+/* ── Normalisation ── */
 
 export const normaliser = (s: string) =>
   " " +
@@ -151,7 +37,7 @@ export const normaliser = (s: string) =>
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
-    .replace(/[«»"'’.,:;!?()/…]/g, " ")
+    .replace(/[«»"'’.,:;!?()/…%€]/g, " ")
     .replace(/\s+/g, " ")
     .trim() +
   " ";
@@ -160,32 +46,58 @@ const MOTS_VIDES = new Set(recherche.motsVides);
 const NOMS_PAR_CANDIDAT = new Map(fiches.map((c) => [c.slug, c.recherche.noms]));
 const NOMS = new Set([...fiches.flatMap((c) => c.recherche.noms), ...recherche.nomsGeneriques]);
 
-let index: Map<string, ElementIndexe[]> | null = null;
-function indexer(): Map<string, ElementIndexe[]> {
-  if (index) return index;
-  index = new Map(
-    fiches.map((c) => [
-      c.slug,
-      elements(c).map((e) => {
-        const T = normaliser(e.titre + (e.genre === "Justice" ? ` ${e.etiquette}` : ""));
-        const B = normaliser(`${e.texte} ${e.extra ?? ""} ${e.genre}`);
-        return { ...e, T, B, TW: new Set(T.split(" ")), BW: new Set(B.split(" ")) };
-      }),
-    ]),
-  );
-  return index;
-}
-
-const contient = (mots: Set<string>, texte: string, terme: string) =>
-  terme.includes(" ") ? texte.includes(" " + terme) : terme.length <= 3 ? mots.has(terme) : texte.includes(terme);
-
-const elargir = (mot: string) => {
-  const racine = mot.length > 5 ? mot.replace(/(es|s)$/, "") : mot;
-  const groupe = recherche.synonymes.find((g) => g.includes(mot) || g.includes(racine));
-  return [...new Set([mot, racine, ...(groupe ?? [])])];
+/** Autres façons de nommer un candidat dans le texte d'un élément (règle 10). */
+const MENTIONS_SUPPLEMENTAIRES: Record<string, string[]> = {
+  "le-pen": ["rassemblement national", "front national"],
+  melenchon: ["france insoumise"],
 };
 
-/** Mots utiles de la phrase (sans les mots vides). Vide si la phrase ne contient rien d'exploitable. */
+/* ── Synonymes (règle 3) ── */
+
+/** Mots retirés de tous les groupes de l'artefact Fiches, puis regroupés ici (3 et 3 bis). */
+const MOTS_REGROUPES = new Set([
+  "euro",
+  // 3 bis : une infraction ne trouve qu'elle-même
+  "rebellion", "perquisition", "diffamation", "injure", "justice", "proces", "tribunal", "juge", "cassation",
+  "condamne", "condamnee", "condamnes", "condamnees", "condamnation", "condamnations", "ineligible", "ineligibilite",
+  // 3 bis : groupe « allier »
+  "allier", "allie", "alliee", "allies", "alliees", "alliance", "alliances", "patriotes",
+]);
+
+/** Surcharge locale, prioritaire sur data/fiches/recherche.ts. */
+const SYNONYMES_LOCAUX: string[][] = [
+  ["condamne", "condamnee", "condamnes", "condamnees", "condamnation", "condamnations"],
+  ["ineligible", "ineligibilite"],
+  ["allier", "allie", "alliee", "allies", "alliees", "alliance", "alliances"],
+];
+
+const SYNONYMES: string[][] = [
+  ...SYNONYMES_LOCAUX,
+  ...recherche.synonymes.map((g) => g.filter((m) => !MOTS_REGROUPES.has(m))).filter((g) => g.length > 1),
+];
+
+/** Formes acceptées d'un mot : lui-même, son pluriel, son singulier (règle 2). */
+function formes(mot: string): string[] {
+  const f = new Set([mot, `${mot}s`, `${mot}x`]);
+  if (mot.length > 3 && /[sx]$/.test(mot)) f.add(mot.slice(0, -1));
+  return [...f];
+}
+
+/** Une idée de la phrase : le mot et ses synonymes. */
+function idee(mot: string): string[] {
+  const groupe = SYNONYMES.find((g) => formes(mot).some((f) => g.includes(f)));
+  return [...new Set([mot, ...(groupe ?? [])])];
+}
+
+/** Le terme (un mot ou une expression) est-il dans le texte, en mots entiers ? */
+function present(texte: string, mots: Set<string>, terme: string): boolean {
+  if (terme.includes(" ")) return texte.includes(` ${terme} `) || texte.includes(` ${terme}s `);
+  return formes(terme).some((f) => mots.has(f));
+}
+
+/* ── Analyse de la phrase ── */
+
+/** Mots utiles de la phrase (sans les mots vides). */
 export function motsDeLaPhrase(phrase: string): string[] {
   return normaliser(phrase)
     .trim()
@@ -199,54 +111,273 @@ export function candidatsCites(phrase: string): Candidat[] {
   return fiches.filter((c) => mots.some((m) => NOMS_PAR_CANDIDAT.get(c.slug)?.includes(m)));
 }
 
-export const NOMBRE_RESULTATS = 5;
+/** Les idées de la phrase : chaque mot utile qui n'est pas un nom, avec ses synonymes. */
+const ideesDeLaPhrase = (phrase: string) => motsDeLaPhrase(phrase).filter((m) => !NOMS.has(m)).map(idee);
 
-export function verifier(phrase: string): ResultatVerification[] {
+/* Règle 5 : la phrase parle-t-elle de justice ? */
+const DECLENCHEURS_JUSTICE = [
+  "justice", "affaire", "condamne", "condamnee", "condamnation", "proces", "enquete", "juge", "tribunal",
+  "plainte", "ineligible", "ineligibilite", "detournement", "fraude", "corruption", "assistant",
+];
+const EXPRESSIONS_JUSTICE = ["mis en examen", "mise en examen", "emplois fictifs"];
+
+export function parleDeJustice(phrase: string): boolean {
+  const n = normaliser(phrase);
+  const mots = new Set(n.split(" "));
+  return DECLENCHEURS_JUSTICE.some((d) => present(n, mots, d)) || EXPRESSIONS_JUSTICE.some((e) => n.includes(` ${e} `));
+}
+
+/* ── Éléments des fiches ── */
+
+type Element = Omit<Resultat, "score"> & {
+  section: CleSection;
+  /** Texte indexé mais non affiché. */
+  extra?: string;
+  /** Texte indexé seulement si la phrase parle de justice (points de vigilance de l'Équipe). */
+  extraJustice?: string;
+};
+
+type ElementIndexe = Element & { T: string; B: string; BJ: string; TW: Set<string>; BW: Set<string>; BJW: Set<string> };
+
+const plusLong = (textes: string[]) => textes.reduce((a, t) => (t.length > a.length ? t : a), "");
+
+function sourcesDe(cles: string[]): SourceResultat[] {
+  return cles.flatMap((cle) => {
+    const s = toutesSources[cle];
+    return s ? [{ nom: s.titre, nature: s.nature, url: s.url }] : [];
+  });
+}
+
+/** Les éléments d'une fiche, dans l'ordre des onglets (règle 4). Les paires « Riposte » sont exclues (règle 9). */
+function elements(c: Candidat): Element[] {
+  const candidat = { slug: c.slug, nom: c.nomAffiche };
+  const nomDe = (cle: string) => c.personnes.find((p) => p.cle === cle)?.nom ?? cle;
+  const lien = (section: CleSection) => liens.fiche(c.slug, section);
+  const parSection: Partial<Record<CleSection, Element[]>> = {
+    programme: c.programme.map((m) => ({
+      section: "programme",
+      genre: "Mesure du programme",
+      titre: m.titre,
+      texte: m.resume || m.reproche,
+      extra: `${m.proposition} ${m.reproche}`,
+      niveau: m.niveau,
+      sources: sourcesDe(m.sources),
+      lien: lien("programme"),
+      candidat,
+    })),
+    affaires: c.justice.map((a) => ({
+      section: "affaires",
+      genre: "Justice",
+      titre: `${nomDe(a.personne)} : ${a.titre}`,
+      texte: `${a.statut}. ${plusLong(a.etapes.map((e) => e.texte))}`,
+      extra: a.etapes.map((e) => e.texte).join(" "),
+      niveau: a.niveau,
+      sources: sourcesDe(a.sources),
+      lien: lien("affaires"),
+      candidat,
+    })),
+    alliances: c.alliances.map((a) => ({
+      section: "alliances",
+      genre: "Alliance",
+      titre: a.titre,
+      texte: a.texte,
+      niveau: a.niveau,
+      sources: sourcesDe(a.sources),
+      lien: lien("alliances"),
+      candidat,
+    })),
+    equipe: c.equipe.map((r) => ({
+      section: "equipe",
+      genre: "Équipe et relations",
+      titre: `${r.nom} : ${r.role}`,
+      texte: r.lien,
+      extra: r.expert?.texte ?? "",
+      extraJustice: r.vigilance.map((v) => `${v.libelle} ${v.texte}`).join(" "),
+      sources: sourcesDe(r.sources),
+      lien: lien("equipe"),
+      candidat,
+    })),
+    nebuleuse: c.influences.flatMap((g) =>
+      g.liens.map((l) => ({
+        section: "nebuleuse" as const,
+        genre: "Influence",
+        titre: l.nom,
+        texte: l.texte,
+        niveau: l.niveau,
+        sources: sourcesDe(l.sources),
+        lien: lien("nebuleuse"),
+        candidat,
+      })),
+    ),
+    votes: c.votes.map((v) => ({
+      section: "votes",
+      genre: c.libelles.typeVote ?? "Vote à l’Assemblée",
+      titre: v.texte,
+      texte: v.lecture,
+      extra: `${v.date} ${v.libelle}`,
+      niveau: "etabli" as NiveauPreuve, // vote enregistré
+      sources: sourcesDe(v.sources),
+      lien: lien("votes"),
+      candidat,
+    })),
+    declarations: c.declarations.map((d) => {
+      const verdictSource: VerdictSource = { libelle: d.verdict, par: d.verificateur, date: d.date, url: d.url };
+      return {
+        section: "declarations" as const,
+        genre: "Déclaration vérifiée",
+        titre: d.citation,
+        texte: `${nomDe(d.personne)}, ${d.date}.`,
+        niveau: "discute" as NiveauPreuve, // fact-check d'une cellule identifiée
+        verdictSource,
+        sources: [{ nom: d.verificateur, nature: "Cellule de vérification", url: d.url }],
+        lien: lien("declarations"),
+        candidat,
+      };
+    }),
+    factchecks: c.factchecks.map((f) => {
+      const [s] = sourcesDe(f.sources);
+      return {
+        section: "factchecks" as const,
+        genre: "Intox qui circule",
+        titre: f.affirmation,
+        texte: f.explication,
+        niveau: "discute" as NiveauPreuve, // fact-check d'une cellule identifiée
+        verdictSource: s ? { libelle: f.verdict, par: s.nom, date: f.date, url: s.url } : undefined,
+        sources: sourcesDe(f.sources),
+        lien: lien("factchecks"),
+        candidat,
+      };
+    }),
+  };
+  return ORDRE_SECTIONS.flatMap((s) => parSection[s] ?? []);
+}
+
+let index: Map<string, ElementIndexe[]> | null = null;
+function indexer(): Map<string, ElementIndexe[]> {
+  if (index) return index;
+  const mots = (t: string) => new Set(t.split(" "));
+  index = new Map(
+    fiches.map((c) => [
+      c.slug,
+      elements(c).map((e) => {
+        const T = normaliser(e.titre);
+        const B = normaliser(`${e.texte} ${e.extra ?? ""}`);
+        const BJ = normaliser(e.extraJustice ?? "");
+        return { ...e, T, B, BJ, TW: mots(T), BW: mots(B), BJW: mots(BJ) };
+      }),
+    ]),
+  );
+  return index;
+}
+
+/** L'élément mentionne-t-il ce candidat ? (règle 10) */
+function mentionne(el: ElementIndexe, slug: string): boolean {
+  const noms = [...(NOMS_PAR_CANDIDAT.get(slug) ?? []), ...(MENTIONS_SUPPLEMENTAIRES[slug] ?? [])];
+  return noms.some((n) => present(el.T, el.TW, n) || present(el.B, el.BW, n));
+}
+
+function chercher(phrase: string, retenus: string[], cites: string[]): Resultat[] {
+  const idees = ideesDeLaPhrase(phrase);
+  if (!idees.length && cites.length < 2) return [];
+  const justice = parleDeJustice(phrase);
+
+  const notes: (Resultat & { rang: number })[] = [];
+  let rang = 0;
+  for (const slug of retenus) {
+    const autres = cites.filter((c) => c !== slug);
+    for (const el of indexer().get(slug) ?? []) {
+      rang++;
+      if (!justice && el.section === "affaires") continue;
+      let score = 0;
+      let complet = true;
+      for (const g of idees) {
+        if (g.some((t) => present(el.T, el.TW, t))) score += 3;
+        else if (g.some((t) => present(el.B, el.BW, t) || (justice && present(el.BJ, el.BJW, t)))) score += 1;
+        else {
+          complet = false;
+          break;
+        }
+      }
+      if (!complet) continue;
+      if (autres.length && !autres.every((a) => mentionne(el, a))) continue;
+      if (!idees.length) score = autres.length;
+      const { section: _s, extra: _x, extraJustice: _xj, T: _t, B: _b, BJ: _bj, TW: _tw, BW: _bw, BJW: _bjw, ...resultat } = el;
+      notes.push({ ...resultat, score, rang });
+    }
+  }
+  return notes
+    .sort((a, b) => b.score - a.score || a.rang - b.rang)
+    .slice(0, NOMBRE_RESULTATS)
+    .map(({ rang: _r, ...r }) => r);
+}
+
+/* ── Questions fréquentes ── */
+
+/** Questions fréquentes auxquelles la phrase correspond, dans l'ordre du fichier. */
+export function questionsCorrespondantes(phrase: string): QuestionFrequente[] {
+  const idees = ideesDeLaPhrase(phrase);
+  if (!idees.length) return [];
   const cites = candidatsCites(phrase).map((c) => c.slug);
-  return chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug));
+  return questionsFrequentes.filter((q) => {
+    if (cites.length && !cites.includes(q.candidat)) return false;
+    return q.formulations.some((f) => {
+      const n = normaliser(f);
+      const mots = new Set(n.split(" "));
+      return idees.every((g) => g.some((t) => present(n, mots, t)));
+    });
+  });
+}
+
+export type OptionsVerifier = {
+  /** Pour les tests seulement : traite toutes les questions fréquentes comme validées. */
+  toutesValidees?: boolean;
+};
+
+export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse {
+  const citesC = candidatsCites(phrase);
+  const cites = citesC.map((c) => c.slug);
+  const base = { phrase, candidats: cites };
+
+  // Saisie : une phrase qui ne contient qu'un nom de candidat mène à sa fiche.
+  if (!ideesDeLaPhrase(phrase).length && cites.length === 1) return { ...base, statut: "rien", resultats: [], fiche: cites[0] };
+
+  const resultats = chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug), cites);
+  const validees = questionsCorrespondantes(phrase).filter((q) => q.validee || options.toutesValidees);
+  const [q, ...autres] = validees;
+  if (q) {
+    return {
+      ...base,
+      statut: "verifiee",
+      question: q.id,
+      reformulation: q.reformulation,
+      verdict: q.verdict,
+      niveau: q.niveau,
+      note: q.note,
+      origine: q.origine,
+      date: q.date,
+      autresQuestions: autres.map((a) => a.id),
+      resultats,
+    };
+  }
+  return { ...base, statut: resultats.length ? "elements" : "rien", resultats };
 }
 
 /**
- * Recherche dans une seule fiche, comme dans l'artefact Fiches : si la phrase parle d'autres
- * candidats et pas de celui-ci, on propose leurs fiches au lieu de chercher.
+ * Recherche dans une seule fiche (mêmes règles). Si la phrase parle d'autres candidats et pas de
+ * celui-ci, on propose leurs fiches au lieu de chercher.
  */
-export function verifierDansFiche(phrase: string, slug: string): { resultats: ResultatVerification[]; autres: Candidat[] } {
+export function verifierDansFiche(phrase: string, slug: string): { resultats: Resultat[]; autres: Candidat[] } {
   const cites = candidatsCites(phrase);
   if (cites.length && !cites.some((c) => c.slug === slug)) return { resultats: [], autres: cites };
-  return { resultats: chercher(phrase, [slug]), autres: [] };
+  return { resultats: chercher(phrase, [slug], cites.map((c) => c.slug)), autres: [] };
 }
 
-function chercher(phrase: string, candidatsRetenus: string[]): ResultatVerification[] {
-  const mots = motsDeLaPhrase(phrase);
-  if (!mots.length) return [];
-  const coeur = mots.filter((m) => !NOMS.has(m));
-  const noms = mots.filter((m) => NOMS.has(m));
-  const groupes = coeur.map(elargir);
+export const questionParId = (id: string) => questionsFrequentes.find((q) => q.id === id);
 
-  const notes: ResultatVerification[] = [];
-  for (const slug of candidatsRetenus) {
-    for (const el of indexer().get(slug) ?? []) {
-      let score = 0;
-      let trouves = 0;
-      for (const g of groupes) {
-        if (g.some((t) => contient(el.TW, el.T, t))) {
-          score += 3;
-          trouves++;
-        } else if (g.some((t) => contient(el.BW, el.B, t))) {
-          score += 1;
-          trouves++;
-        }
-      }
-      for (const n of noms) if (contient(el.TW, el.T, n) || contient(el.BW, el.B, n)) score += 0.3;
-      if (groupes.length) {
-        if (!trouves) continue;
-        score += (trouves / groupes.length) * 2 + (el.bonus ? 0.4 * el.bonus : 0);
-      }
-      if (score > 0) {
-        const { T: _t, B: _b, TW: _tw, BW: _bw, extra: _x, bonus: _o, ...resultat } = el;
-        notes.push({ ...resultat, score });
-      }
-    }
-  }
-  return notes.sort((a, b) => b.score - a.score).slice(0, NOMBRE_RESULTATS);
+/** Étiquette d'un résultat : elle décrit l'élément (son niveau de preuve), jamais la phrase. */
+export function etiquetteResultat(r: Resultat): { libelle: string; ton: NiveauPreuve | "neutre" } {
+  return r.niveau ? { libelle: NIVEAUX_REPONSE[r.niveau], ton: r.niveau } : { libelle: "", ton: "neutre" };
 }
+
+/** Verdict d'origine d'un fact-checker, cité tel quel et attribué (« Plutôt vrai selon AFP Factuel »). */
+export const verdictAttribue = (v: VerdictSource) => `${v.libelle} selon ${v.par}`;

@@ -29,10 +29,10 @@
 }
 
 /* La 3e ligne (« Votre avis, sans intermédiaire. ») est supprimée ; sa hauteur reste en espace vide
-   pour aérer sans remonter la galaxie (commentaire d'Antoine). */
+   pour aérer sans remonter la galaxie, plus 24 px entre le titre et la galaxie (commentaires d'Antoine). */
 .baseline {
   margin: 12px auto 0;
-  padding-bottom: 27px;
+  padding-bottom: 51px;
   max-width: 720px;
   font-size: 18px;
   line-height: 1.5;
