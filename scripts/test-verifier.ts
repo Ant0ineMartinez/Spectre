@@ -9,7 +9,7 @@
     les cas `verifiee` (LP-T1, JLM-T2, RG-T1, RG-T4, EP-T1, EP-T4, DL-T1).
 */
 import { questionsFrequentes } from "@/data/verifier/faq";
-import { verifier } from "@/lib/verifier";
+import { publiable, RELECTEURS_REQUIS, verifier } from "@/lib/verifier";
 import type { Reponse, Statut } from "@/lib/types-verifier";
 
 type Cas = {
@@ -105,8 +105,11 @@ function passe(validees: boolean): number {
   return echecs;
 }
 
-const validees = questionsFrequentes.filter((q) => q.validee).length;
-console.log(`Questions fréquentes validées : ${validees} sur ${questionsFrequentes.length}.`);
-const echecs = passe(false) + passe(true);
+const validees = questionsFrequentes.filter(publiable).length;
+console.log(`Questions fréquentes publiables (validées par ${RELECTEURS_REQUIS} relecteurs) : ${validees} sur ${questionsFrequentes.length}.`);
+// Entrée 11 : une question marquée validée sans ses deux relecteurs est une erreur de données.
+const incompletes = questionsFrequentes.filter((q) => q.validee && !publiable(q)).map((q) => q.id);
+if (incompletes.length) console.log(`ÉCHEC  validées sans ${RELECTEURS_REQUIS} relecteurs : ${incompletes.join(", ")}`);
+const echecs = passe(false) + passe(true) + (incompletes.length ? 1 : 0);
 console.log(echecs ? `\n${echecs} échec(s).` : "\nTous les cas passent.");
 process.exit(echecs ? 1 : 0);

@@ -313,6 +313,15 @@ function chercher(phrase: string, retenus: string[], cites: string[]): Resultat[
 
 /* ── Questions fréquentes ── */
 
+/** Nombre de relecteurs exigé avant publication (On m'a dit que, entrée 11). */
+export const RELECTEURS_REQUIS = 2;
+
+/**
+ * Une question ne s'affiche en « verifiee » que validée par les deux relecteurs (entrée 11) :
+ * `validee: true` avec une seule relecture ne suffit pas.
+ */
+export const publiable = (q: QuestionFrequente) => q.validee && new Set(q.validePar).size >= RELECTEURS_REQUIS;
+
 /** Questions fréquentes auxquelles la phrase correspond, dans l'ordre du fichier. */
 export function questionsCorrespondantes(phrase: string): QuestionFrequente[] {
   const idees = ideesDeLaPhrase(phrase);
@@ -348,7 +357,7 @@ export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse
   if (!ideesDeLaPhrase(phrase).length && cites.length === 1) return { ...base, statut: "rien", resultats: [], fiche: cites[0] };
 
   const resultats = chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug), cites);
-  const validees = questionsCorrespondantes(phrase).filter((q) => q.validee || options.toutesValidees);
+  const validees = questionsCorrespondantes(phrase).filter((q) => publiable(q) || options.toutesValidees);
 
   // Phrase sans nom de candidat qui correspond à plusieurs questions : aucun verdict, toutes les
   // questions proposées à égalité, par ordre alphabétique du nom (décision d'Antoine, 9 décembre).
