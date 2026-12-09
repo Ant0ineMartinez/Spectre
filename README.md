@@ -58,13 +58,12 @@ Un artefact ne transmet que l'ancre de son adresse (`#candidats`, `#le-pen`) et 
 
 ### Photos des candidats
 
-Elles ne sont **pas versionnées** : le dépôt est public et les droits des photos de presse ne sont pas vérifiés. `npm run import:fiches` les place dans `public/candidats/`. Sans photo, le site affiche les initiales.
+Elles ne sont **pas versionnées** : le dépôt est public et les droits des photos de presse ne sont pas vérifiés. `npm run import:fiches` place celles des fiches dans `public/candidats/`. Celles des candidats en retrait de l'accueil (Attal, Retailleau) viennent de l'artefact vue macro et vont dans `public/accueil/`. Sans photo, le site affiche les initiales.
 
 ## Règles de neutralité
 
 - La disposition des orbites de l'accueil est tirée au sort à chaque visite.
 - Les côtés du Face-à-face suivent l'ordre alphabétique des noms de famille.
-- Le critère de sélection est affiché ; aucun score, aucun vainqueur.
+- Aucun score, aucun vainqueur. Sur l'accueil, la légende et le critère de sélection ont été retirés (décision d'Antoine, `claude/decisions-vue-macro.md`, entrée 10).
 - Chaque fait porte sa source et son niveau de preuve.
 - Une page qui montre des données fictives affiche le bandeau « Données fictives ».
-- `data/site.ts` → `sondages.afficherCritere` masque le critère « en tête des sondages » (loi du 19 juillet 1977).

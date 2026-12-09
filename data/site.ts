@@ -24,14 +24,6 @@ export const site = {
 
   /** Bandeau affiché sur toute page qui montre des données fictives. */
   bandeauFictif: "Données fictives : cette page sert à valider la présentation, pas à informer.",
-
-  sondages: {
-    /*
-      Loi du 19 juillet 1977 : aucun sondage publié la veille et le jour du scrutin.
-      Passer à false pour masquer partout le critère « en tête des sondages ».
-    */
-    afficherCritere: true,
-  },
 } as const;
 
 /** Textes des pages encore vides ou en construction. */

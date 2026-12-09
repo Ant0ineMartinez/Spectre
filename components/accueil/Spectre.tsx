@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { spectre } from "@/data/accueil";
-import { site } from "@/data/site";
-import { formaterValeur } from "@/lib/format";
+import { fiches } from "@/data/fiches";
+import { formaterValeur, initiales } from "@/lib/format";
 import { melanger } from "@/lib/hasard";
-import type { MesurePhare } from "@/lib/types";
+import { liens as routes } from "@/lib/routes";
+import type { CandidatEnRetrait, MesurePhare } from "@/lib/types";
 import { Medaillon } from "@/components/commun/Medaillon";
 import styles from "./Spectre.module.css";
 
@@ -19,6 +20,37 @@ const EMPLACEMENTS = [
 const DEMI_ORBITE = { x: 178, y: 55.5 };
 const AXE = { debut: 140, fin: 1220, y: 270, ecartLigne: 70, inconnusY: 410, inconnusX: 425, inconnusPas: 170 };
 const DUREE_ORBITE = 120; // secondes pour un tour
+
+/* Candidats en retrait (entrées 8 et 11) : 6 emplacements fixes, 3 de chaque côté. */
+const EMPLACEMENTS_RETRAIT = {
+  gauche: [
+    { x: 70, y: 260 },
+    { x: 190, y: 420 },
+    { x: 320, y: 200 },
+  ],
+  droite: [
+    { x: 1290, y: 200 },
+    { x: 1170, y: 430 },
+    { x: 1040, y: 40 },
+  ],
+};
+
+type Retrait = CandidatEnRetrait & { x: number; y: number; photoAffichee: string | null };
+
+/**
+ * Répartit les candidats en retrait : le côté qui en reçoit le plus et les emplacements sont tirés au
+ * sort à chaque visite, pour que gauche et droite ne suggèrent aucune orientation politique.
+ */
+function placerEnRetrait(liste: CandidatEnRetrait[]): Retrait[] {
+  const [principal, secondaire] = melanger([EMPLACEMENTS_RETRAIT.gauche, EMPLACEMENTS_RETRAIT.droite]);
+  const nbPrincipal = Math.ceil(liste.length / 2);
+  const places = [...melanger(principal).slice(0, nbPrincipal), ...melanger(secondaire).slice(0, liste.length - nbPrincipal)];
+  return melanger(liste).map((c, i) => ({
+    ...c,
+    ...places[i],
+    photoAffichee: c.photo ?? fiches.find((f) => f.slug === c.fiche)?.photos[0]?.fichier ?? null,
+  }));
+}
 
 type Repere = { c: string; m: string };
 type Props = { photos: Record<string, string | null> };
@@ -76,6 +108,7 @@ function useEchelle() {
 export function Spectre({ photos }: Props) {
   // Tirage au sort fait dans le navigateur : la page statique ne fige pas une disposition.
   const [ordre, setOrdre] = useState<string[] | null>(null);
+  const [retraits, setRetraits] = useState<Retrait[]>([]);
   const [survol, setSurvol] = useState<Repere | null>(null);
   const [axe, setAxe] = useState<string | null>(null);
   const [pause, setPause] = useState(false);
@@ -83,7 +116,10 @@ export function Spectre({ photos }: Props) {
   const boutonRetour = useRef<HTMLButtonElement>(null);
   const t = spectre.textes;
 
-  useEffect(() => setOrdre(melanger(ids)), []);
+  useEffect(() => {
+    setOrdre(melanger(ids));
+    setRetraits(placerEnRetrait(spectre.enRetrait));
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.animations = pause ? "pause" : "";
@@ -135,11 +171,6 @@ export function Spectre({ photos }: Props) {
         .join(" ; ")
     : "";
 
-  const legende = [
-    site.sondages.afficherCritere ? spectre.critere.texte : null,
-    t.disposition,
-    spectre.fictif ? t.fictif : null,
-  ].filter(Boolean);
 
   return (
     <div className={styles.spectre}>
@@ -193,6 +224,46 @@ export function Spectre({ photos }: Props) {
               style={{ left: l.left, top: l.top, width: l.largeur, transform: `rotate(${l.angle}deg)` }}
             />
           ))}
+
+          {retraits.map((r, i) => {
+            const libelle = `${r.nom} · ${t.positionsAVenir}`;
+            const contenu = (
+              <>
+                <span className={styles.retraitAnneau} aria-hidden="true" />
+                <span className={styles.retraitEtoile} style={{ animationDelay: `${-i * 1.7}s` }} aria-hidden="true">
+                  <Medaillon photo={r.photoAffichee} repli={initiales(r.nom)} taille={30} />
+                </span>
+                <span className={styles.retraitBulle} aria-hidden="true">
+                  {libelle}
+                </span>
+              </>
+            );
+            const style = { left: r.x - 60, top: r.y - 19 };
+            return r.fiche ? (
+              <a
+                key={r.nom}
+                href={routes.fiche(r.fiche)}
+                className={styles.retrait}
+                style={style}
+                data-cache={mesureAxe ? "" : undefined}
+                tabIndex={mesureAxe ? -1 : undefined}
+                aria-label={`${r.nom}, ${t.enRetrait} : ${t.positionsAVenir}. Ouvrir sa fiche.`}
+              >
+                {contenu}
+              </a>
+            ) : (
+              <div
+                key={r.nom}
+                className={styles.retrait}
+                style={style}
+                data-cache={mesureAxe ? "" : undefined}
+                role="img"
+                aria-label={`${r.nom}, ${t.enRetrait} : ${t.positionsAVenir}`}
+              >
+                {contenu}
+              </div>
+            );
+          })}
 
           {(ordre ?? ids).map((c, i) => {
             const pos = surAxe ? surAxe[c] : emplacement[c];
@@ -299,13 +370,20 @@ export function Spectre({ photos }: Props) {
         ))}
       </ul>
 
+      {retraits.length > 0 && (
+        <ul className={styles.listeRetrait} aria-label={`Candidats ${t.enRetrait}`}>
+          {retraits.map((r) => (
+            <li key={r.nom}>
+              <Medaillon photo={r.photoAffichee} repli={initiales(r.nom)} taille={30} />
+              {r.fiche ? <a href={routes.fiche(r.fiche)}>{r.nom}</a> : <span>{r.nom}</span>}
+              <small>{t.positionsAVenir}</small>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* La légende sous la scène est supprimée (entrée 10) ; le bouton de pause reste, pour l'accessibilité. */}
       <div className={styles.pied}>
-        <p className={styles.legende}>
-          {legende.join(" · ")}
-          {site.sondages.afficherCritere && !spectre.critere.source ? (
-            <span className={styles.aPreciser}> · Sondage de référence à préciser</span>
-          ) : null}
-        </p>
         <button type="button" className={styles.pause} aria-pressed={pause} onClick={() => setPause((p) => !p)}>
           {pause ? t.reprise : t.pause}
         </button>

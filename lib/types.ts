@@ -257,17 +257,27 @@ export type CandidatSpectre = {
   photoDe?: string;
 };
 
+/** Candidat en retrait sur la scène : petite étoile, sans mesures (claude/decisions-vue-macro.md, entrées 8 à 11). */
+export type CandidatEnRetrait = {
+  nom: string;
+  /** Photo propre à l'accueil (dans public/accueil/). */
+  photo?: string;
+  /** Slug de la fiche : sa photo sert de médaillon, et un clic ouvre la fiche. */
+  fiche?: string;
+};
+
 export type SpectreAccueil = {
   /** Vrai tant que les mesures ne viennent pas des données réelles. */
   fictif: boolean;
   candidats: CandidatSpectre[];
+  enRetrait: CandidatEnRetrait[];
   mesures: MesurePhare[];
   /** Mesures phares de chaque candidat, dans l'ordre de l'orbite. */
   orbites: Record<string, string[]>;
-  critere: { texte: string; source: string | null };
   textes: {
-    disposition: string;
     fictif: string;
+    positionsAVenir: string;
+    enRetrait: string;
     bandeau: string;
     sansPosition: string;
     retour: string;

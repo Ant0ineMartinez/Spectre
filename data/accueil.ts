@@ -5,8 +5,8 @@
   (Home.dc.html). Elles ne sont pas celles des candidats. Les vraies positions viendront de la
   conversation Thèmes (table « positions » : candidat × thème × point de rupture).
 
-  Photos : `claude/decisions-vue-macro.md` prévoit de vraies photos sur ces données fictives,
-  en usage interne. Retirer `photoDe` d'un candidat affiche sa lettre à la place.
+  Photos : vraies photos sur ces données fictives, y compris dans la version partagée (choix d'Antoine,
+  `claude/decisions-vue-macro.md`). Retirer `photoDe` d'un candidat affiche sa lettre à la place.
   Attribution des photos : ordre alphabétique des noms (A Glucksmann, B Le Pen, C Lisnard, D Mélenchon),
   sans lien avec les mesures.
 */
@@ -23,6 +23,13 @@ export const spectre: SpectreAccueil = {
     { id: "B", libelle: "Candidat B", photoDe: "le-pen" },
     { id: "C", libelle: "Candidat C", photoDe: "lisnard" },
     { id: "D", libelle: "Candidat D", photoDe: "melenchon" },
+  ],
+
+  // Candidats en retrait (entrée 11) : petites étoiles sur les côtés, positions à venir.
+  enRetrait: [
+    { nom: "Gabriel Attal", photo: "accueil/gabriel-attal.jpg" },
+    { nom: "Édouard Philippe", fiche: "philippe" },
+    { nom: "Bruno Retailleau", photo: "accueil/bruno-retailleau.jpg" },
   ],
 
   orbites: {
@@ -160,15 +167,10 @@ export const spectre: SpectreAccueil = {
     },
   ],
 
-  critere: {
-    texte: "Les 4 candidats en tête des sondages",
-    // Question dev 6 : institut, date et chiffres du sondage de référence, à fournir.
-    source: null,
-  },
-
   textes: {
-    disposition: "Disposition tirée au sort à chaque visite",
     fictif: "Données fictives",
+    positionsAVenir: "positions à venir",
+    enRetrait: "en retrait",
     bandeau: "Données fictives dans le spectre : les mesures affichées ne sont pas celles des candidats.",
     sansPosition: "Pas de position connue",
     retour: "Revenir aux orbites",
