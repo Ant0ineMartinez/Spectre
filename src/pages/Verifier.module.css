@@ -105,6 +105,8 @@
 }
 
 .exemples {
+  /* Espace au-dessus des exemples (commentaire d'Antoine, 9 décembre). */
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

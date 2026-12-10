@@ -78,8 +78,9 @@ a.carte:hover .image {
    Solution d'attente : à retirer avec des portraits d'au moins 800 px de haut. */
 .bande img,
 .duelPhoto {
-  filter: blur(1.2px);
-  transform: scale(1.04);
+  /* Flou renforcé à la demande d'Antoine (commentaire du 9 décembre) : 4 px au lieu de 1,2 px. */
+  filter: blur(4px);
+  transform: scale(1.1);
 }
 
 /* 02 · Face-à-face coupé en diagonale */
