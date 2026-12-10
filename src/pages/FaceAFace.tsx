@@ -27,16 +27,14 @@ import { reprendrePaire } from "@/lib/paire-en-attente";
 import type { CasePoint, PointTheme } from "@/lib/types-face-a-face";
 import styles from "./FaceAFace.module.css";
 
-/** Paire par défaut du prototype, sauf si la carte de l'accueil en a transmis une. */
-const PAIRE_PAR_DEFAUT = ["le-pen", "philippe"];
-
 const MAJ = dateCourte(dateDonneesFaceAFace);
 
 export function FaceAFace() {
   const p = pages.faceAFace;
   const [selection, setSelection] = useState<string[]>(() => {
     const transmise = reprendrePaire().filter((id) => candidatsFaceAFace.some((c) => c.fiche && c.id === id));
-    return transmise.length === 2 ? transmise : PAIRE_PAR_DEFAUT;
+    // Décision A6 : aucune paire par défaut. Seule la carte de l'accueil peut en transmettre une.
+    return transmise.length === 2 ? transmise : [];
   });
   const [themeId, setThemeId] = useState(themesDisponibles.find((t) => t.disponible)?.id ?? "");
   const theme = themesDisponibles.find((t) => t.id === themeId);
