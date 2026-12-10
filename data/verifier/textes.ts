@@ -16,6 +16,8 @@ export const textesVerifier = {
   },
   fiche: (nom: string) => `Votre saisie désigne ${nom}.`,
   ouvrirFiche: "Ouvrir sa fiche →",
+  // Entrée 12 : Attal et Retailleau n'ont pas de fiche, seules les questions fréquentes les concernent.
+  sansFiche: (nom: string) => `${nom} n’a pas encore de fiche : seules les questions vérifiées le concernent pour l’instant.`,
   verifiee: {
     miseAJour: (date: string) => `Mise à jour le ${date}`,
     sources: "Sources",

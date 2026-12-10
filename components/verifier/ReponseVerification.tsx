@@ -1,12 +1,11 @@
 import { textesVerifier as t } from "@/data/verifier/textes";
 import { toutesSources } from "@/data/verifier/sources";
-import { fiches } from "@/data/fiches";
 import { NIVEAUX_REPONSE, ORIGINES_REPONSE, VERDICTS_SITE } from "@/lib/libelles";
 import { liens } from "@/lib/routes";
 import { lienSignalement } from "@/lib/signalement";
 import { site } from "@/data/site";
 import { dateLongue } from "@/lib/fiche";
-import { etiquetteResultat, questionParId, verdictAttribue } from "@/lib/verifier";
+import { aUneFiche, etiquetteResultat, nomDuCandidat, questionParId, verdictAttribue } from "@/lib/verifier";
 import type { Reponse, Resultat } from "@/lib/types-verifier";
 import styles from "./ReponseVerification.module.css";
 
@@ -18,7 +17,7 @@ type Props = {
   choisir?: (phrase: string) => void;
 };
 
-const nomCandidat = (slug: string) => fiches.find((f) => f.slug === slug)?.candidat ?? slug;
+const nomCandidat = nomDuCandidat;
 
 function ElementTrouve({ r }: { r: Resultat }) {
   const e = etiquetteResultat(r);
@@ -60,14 +59,24 @@ function ElementTrouve({ r }: { r: Resultat }) {
 export function ReponseVerification({ reponse, complete = false, choisir }: Props) {
   if (reponse.fiche) {
     return (
-      <p className={styles.statut}>
-        {t.fiche(nomCandidat(reponse.fiche))}{" "}
-        <a href={liens.fiche(reponse.fiche)} className={styles.lien}>
-          {t.ouvrirFiche}
-        </a>
-      </p>
+      <div className={styles.reponse}>
+        <p className={styles.statut}>
+          {t.fiche(nomCandidat(reponse.fiche))}{" "}
+          <a href={liens.fiche(reponse.fiche)} className={styles.lien}>
+            {t.ouvrirFiche}
+          </a>
+        </p>
+      </div>
     );
   }
+
+  // Nom seul d'un candidat sans fiche (Attal, Retailleau) : rien à ouvrir.
+  if (reponse.sansFiche)
+    return (
+      <div className={styles.reponse}>
+        <p className={styles.statut}>{t.sansFiche(nomCandidat(reponse.sansFiche))}</p>
+      </div>
+    );
 
   const q = reponse.question ? questionParId(reponse.question) : undefined;
   const autres = (reponse.autresQuestions ?? []).map(questionParId).filter((x) => !!x);
@@ -142,7 +151,7 @@ export function ReponseVerification({ reponse, complete = false, choisir }: Prop
       ) : (
         <p className={styles.statut}>
           {reponse.candidats.length ? t.statuts.rienCandidat(reponse.candidats.map(nomCandidat).join(" et ")) : t.statuts.rien}{" "}
-          {reponse.candidats.length === 1 ? (
+          {reponse.candidats.length === 1 && aUneFiche(reponse.candidats[0]) ? (
             <a href={liens.fiche(reponse.candidats[0])} className={styles.lien}>
               {t.statuts.voirSaFiche}
             </a>

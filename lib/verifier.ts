@@ -9,7 +9,8 @@
    4. aucun bonus selon la catégorie : pertinence seule, puis ordre des onglets de la fiche ;
    5. Justice (et points de vigilance de l'Équipe) seulement si la phrase parle de justice ;
    6. jamais de remplissage : 5 résultats au plus, zéro si rien ne correspond ;
-   7. phrase qui cite un candidat : sa fiche seule ;
+   7. phrase qui cite un candidat : sa fiche seule ; Attal et Retailleau, sans fiche, ne sont trouvés
+      que par les questions fréquentes (entrée 12) ;
    9. paires « Riposte » exclues tant qu'elles n'ont pas de sources ;
   10. phrase qui cite plusieurs candidats : un élément doit aussi mentionner les autres candidats cités.
   La règle 8 (batterie de tests) est dans scripts/test-verifier.ts : `npm run test:verifier`.
@@ -19,6 +20,7 @@
 */
 import { fiches } from "@/data/fiches";
 import { recherche } from "@/data/fiches/recherche";
+import { candidatsSansFiche } from "@/data/verifier/candidats";
 import { questionsFrequentes } from "@/data/verifier/faq";
 import { toutesSources } from "@/data/verifier/sources";
 import { ORDRE_SECTIONS } from "@/data/fiche";
@@ -43,8 +45,18 @@ export const normaliser = (s: string) =>
   " ";
 
 const MOTS_VIDES = new Set(recherche.motsVides);
-const NOMS_PAR_CANDIDAT = new Map(fiches.map((c) => [c.slug, c.recherche.noms]));
-const NOMS = new Set([...fiches.flatMap((c) => c.recherche.noms), ...recherche.nomsGeneriques]);
+const NOMS_PAR_CANDIDAT = new Map([
+  ...fiches.map((c) => [c.slug, c.recherche.noms] as const),
+  ...candidatsSansFiche.map((c) => [c.slug, c.noms] as const),
+]);
+const NOMS = new Set([...[...NOMS_PAR_CANDIDAT.values()].flat(), ...recherche.nomsGeneriques]);
+
+/** Le candidat a-t-il une fiche ? (Attal et Retailleau n'en ont pas.) */
+export const aUneFiche = (slug: string) => fiches.some((f) => f.slug === slug);
+
+/** Nom complet d'un candidat, avec ou sans fiche. */
+export const nomDuCandidat = (slug: string) =>
+  fiches.find((f) => f.slug === slug)?.candidat ?? candidatsSansFiche.find((c) => c.slug === slug)?.nom ?? slug;
 
 /** Autres façons de nommer un candidat dans le texte d'un élément (règle 10). */
 const MENTIONS_SUPPLEMENTAIRES: Record<string, string[]> = {
@@ -57,6 +69,9 @@ const MENTIONS_SUPPLEMENTAIRES: Record<string, string[]> = {
 /** Mots retirés de tous les groupes de l'artefact Fiches, puis regroupés ici (3 et 3 bis). */
 const MOTS_REGROUPES = new Set([
   "euro",
+  // Dev, entrée 12 : l'adjectif « européen » ne désigne pas l'UE (« Convention européenne des droits de
+  // l'homme ») ; sinon « Lisnard veut sortir de l'UE » trouvait la question sur la CEDH.
+  "europeen", "europeenne", "europeens", "europeennes",
   // 3 bis : une infraction ne trouve qu'elle-même
   "rebellion", "perquisition", "diffamation", "injure", "justice", "proces", "tribunal", "juge", "cassation",
   "condamne", "condamnee", "condamnes", "condamnees", "condamnation", "condamnations", "ineligible", "ineligibilite",
@@ -105,10 +120,16 @@ export function motsDeLaPhrase(phrase: string): string[] {
     .filter((m) => m && !MOTS_VIDES.has(m));
 }
 
-/** Candidats cités dans la phrase (par leurs noms de recherche). */
-export function candidatsCites(phrase: string): Candidat[] {
+/** Slugs des candidats cités dans la phrase (par leurs noms de recherche), avec ou sans fiche. */
+export function slugsCites(phrase: string): string[] {
   const mots = motsDeLaPhrase(phrase);
-  return fiches.filter((c) => mots.some((m) => NOMS_PAR_CANDIDAT.get(c.slug)?.includes(m)));
+  return [...NOMS_PAR_CANDIDAT].filter(([, noms]) => mots.some((m) => noms.includes(m))).map(([slug]) => slug);
+}
+
+/** Candidats cités qui ont une fiche. */
+export function candidatsCites(phrase: string): Candidat[] {
+  const cites = slugsCites(phrase);
+  return fiches.filter((c) => cites.includes(c.slug));
 }
 
 /** Les idées de la phrase : chaque mot utile qui n'est pas un nom, avec ses synonymes. */
@@ -313,20 +334,18 @@ function chercher(phrase: string, retenus: string[], cites: string[]): Resultat[
 
 /* ── Questions fréquentes ── */
 
-/** Nombre de relecteurs exigé avant publication (On m'a dit que, entrée 11). */
-export const RELECTEURS_REQUIS = 2;
-
 /**
- * Une question ne s'affiche en « verifiee » que validée par les deux relecteurs (entrée 11) :
- * `validee: true` avec une seule relecture ne suffit pas.
+ * Une question ne s'affiche en « verifiee » que validée après l'agent vérificateur indépendant
+ * (entrée 12, qui remplace la relecture à deux) : `validee: true` et une vérification publiable.
  */
-export const publiable = (q: QuestionFrequente) => q.validee && new Set(q.validePar).size >= RELECTEURS_REQUIS;
+export const publiable = (q: QuestionFrequente) =>
+  q.validee && !!q.verification && q.verification.statut !== "non_publiable";
 
 /** Questions fréquentes auxquelles la phrase correspond, dans l'ordre du fichier. */
 export function questionsCorrespondantes(phrase: string): QuestionFrequente[] {
   const idees = ideesDeLaPhrase(phrase);
   if (!idees.length) return [];
-  const cites = candidatsCites(phrase).map((c) => c.slug);
+  const cites = slugsCites(phrase);
   return questionsFrequentes.filter((q) => {
     if (cites.length && !cites.includes(q.candidat)) return false;
     return q.formulations.some((f) => {
@@ -344,19 +363,21 @@ export type OptionsVerifier = {
 
 /** Nom de famille d'un candidat (« Marine Le Pen » → « Le Pen »), pour l'ordre alphabétique. */
 function nomDeFamille(slug: string): string {
-  const nom = fiches.find((f) => f.slug === slug)?.candidat ?? slug;
+  const nom = nomDuCandidat(slug);
   return nom.split(" ").slice(1).join(" ") || nom;
 }
 
 export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse {
-  const citesC = candidatsCites(phrase);
-  const cites = citesC.map((c) => c.slug);
+  const cites = slugsCites(phrase);
   const base = { phrase, candidats: cites };
 
-  // Saisie : une phrase qui ne contient qu'un nom de candidat mène à sa fiche.
-  if (!ideesDeLaPhrase(phrase).length && cites.length === 1) return { ...base, statut: "rien", resultats: [], fiche: cites[0] };
+  // Saisie : une phrase qui ne contient qu'un nom de candidat mène à sa fiche (s'il en a une).
+  if (!ideesDeLaPhrase(phrase).length && cites.length === 1)
+    return aUneFiche(cites[0]) ? { ...base, statut: "rien", resultats: [], fiche: cites[0] } : { ...base, statut: "rien", resultats: [], sansFiche: cites[0] };
 
-  const resultats = chercher(phrase, cites.length ? cites : fiches.map((c) => c.slug), cites);
+  // Règle 7 : seules les fiches des candidats cités qui en ont une sont cherchées.
+  const retenus = cites.length ? cites.filter(aUneFiche) : fiches.map((c) => c.slug);
+  const resultats = chercher(phrase, retenus, cites);
   const validees = questionsCorrespondantes(phrase).filter((q) => publiable(q) || options.toutesValidees);
 
   // Phrase sans nom de candidat qui correspond à plusieurs questions : aucun verdict, toutes les
@@ -390,9 +411,9 @@ export function verifier(phrase: string, options: OptionsVerifier = {}): Reponse
  * celui-ci, on propose leurs fiches au lieu de chercher.
  */
 export function verifierDansFiche(phrase: string, slug: string): { resultats: Resultat[]; autres: Candidat[] } {
-  const cites = candidatsCites(phrase);
-  if (cites.length && !cites.some((c) => c.slug === slug)) return { resultats: [], autres: cites };
-  return { resultats: chercher(phrase, [slug], cites.map((c) => c.slug)), autres: [] };
+  const cites = slugsCites(phrase);
+  if (cites.length && !cites.includes(slug)) return { resultats: [], autres: fiches.filter((c) => cites.includes(c.slug)) };
+  return { resultats: chercher(phrase, [slug], cites), autres: [] };
 }
 
 export const questionParId = (id: string) => questionsFrequentes.find((q) => q.id === id);

@@ -45,14 +45,19 @@ export type Reponse = {
   resultats: Resultat[];
   /** Slug de la fiche quand la phrase ne contient qu'un nom de candidat (saisie : elle mène à sa fiche). */
   fiche?: string;
+  /** Slug d'un candidat sans fiche quand la phrase ne contient que son nom (Attal, Retailleau). */
+  sansFiche?: string;
 };
 
 export type QuestionFrequente = {
   /** « LP-1 », « JLM-2 »… */
   id: string;
-  /** Slug du candidat. */
+  /** Slug du candidat (dont « attal » et « retailleau », sans fiche). */
   candidat: string;
-  theme: "retraites" | "exemple" | "justice" | "intox" | "alliances";
+  /** Thème de la grille à 15 thèmes (entrée 12) ; « exemple » : ancien brouillon de l'Annexe A, à reclasser. */
+  theme:
+    | "retraites" | "impots" | "pouvoir-achat" | "immigration" | "securite" | "europe" | "defense" | "energie"
+    | "sante" | "education" | "institutions" | "justice" | "alliances" | "intox" | "exemple";
   formulations: string[];
   reformulation: string;
   verdict: VerdictSite;
@@ -64,9 +69,9 @@ export type QuestionFrequente = {
   sources: string[];
   verdictsSources?: VerdictSource[];
   origine: OrigineReponse;
-  /** Affichée en « verifiee » seulement si true, après les deux relecteurs. */
+  /** Affichée en « verifiee » seulement si true, après l'agent vérificateur indépendant (entrée 12). */
   validee: boolean;
-  validePar: string[];
+  verification?: { date: string; statut: "publiable" | "publiable_apres_correction" | "non_publiable" };
   /** Date de la dernière mise à jour. */
   date: string;
 };

@@ -92,10 +92,10 @@ export const PASSAGE_VERDICTS: Record<string, VerdictSite> = {
   Invérifiable: "non_concluant",
 };
 
-/** Origine d'une réponse vérifiée (entrée 7 : « ia » devient « ia_relue »). */
-export type OrigineReponse = "equipe" | "ia_relue";
+/** Origine d'une réponse vérifiée (entrée 12 : « ia_relue » devient « ia_verifiee »). */
+export type OrigineReponse = "equipe" | "ia_verifiee";
 
 export const ORIGINES_REPONSE: Record<OrigineReponse, string> = {
   equipe: "Validée par l’équipe",
-  ia_relue: "Rédigée avec une IA · validée par l’équipe",
+  ia_verifiee: "Rédigée et vérifiée par IA · corrigée sur signalement",
 };

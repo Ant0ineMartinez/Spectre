@@ -1,26 +1,143 @@
 /*
-  Questions fréquentes de « On m'a dit que » : 4 par candidat, même grille pour tous
-  (claude/decisions-on-m-a-dit-que.md, entrée 8 et Annexe A).
+  Questions fréquentes de « On m'a dit que » (claude/decisions-on-m-a-dit-que.md, entrées 8 et 12).
+  Grille de 15 thèmes, la même pour les 7 candidats ; un thème n'est publié que lorsque ses réponses
+  sont vérifiées pour tous.
 
-  Brouillons rédigés le 9 décembre 2026 à partir des fiches (artefact Fiches, version 1796808815-3cc6)
-  et d'une source Poligraph. AUCUN N'EST VALIDÉ : tant que `validee` vaut false, la question ne
-  s'affiche pas en « verifiee » ; la recherche dans les fiches prend le relais.
-  Une réponse passe à `validee: true` seulement après les deux relecteurs (`validePar`).
+  - Thème Europe (Annexe C) : rédigées le 9 décembre 2026, vérifiées le 10 décembre par l'agent
+    vérificateur indépendant, `validee: true`. EP-EU (Philippe) n'est pas publiée : absente du fichier.
+  - Anciens brouillons (Annexe A) : NON VÉRIFIÉS, `validee: false`. Ils ne s'affichent pas en
+    « verifiee » ; la recherche dans les fiches prend le relais. LP-2 est remplacé par LP-EU.
+  Une réponse passe à `validee: true` seulement après l'agent vérificateur (`verification`).
 */
 import type { QuestionFrequente } from "@/lib/types-verifier";
 
 /** Une phrase de réponse et ses renvois [n] (n = rang dans `sources`, à partir de 1). */
 const r = (texte: string, ...sources: number[]) => ({ texte, sources });
 
-/** Champs communs aux brouillons. */
-const brouillon: Pick<QuestionFrequente, "origine" | "validee" | "validePar" | "date"> = {
-  origine: "ia_relue",
+/** Champs communs aux brouillons non vérifiés (Annexe A). */
+const brouillon: Pick<QuestionFrequente, "origine" | "validee" | "date"> = {
+  origine: "ia_verifiee",
   validee: false,
-  validePar: [],
   date: "2026-12-09",
 };
 
+/** Champs communs aux réponses vérifiées du thème Europe (Annexe C). */
+const europe: Pick<QuestionFrequente, "theme" | "origine" | "validee" | "verification" | "date"> = {
+  theme: "europe",
+  origine: "ia_verifiee",
+  validee: true,
+  verification: { date: "2026-12-10", statut: "publiable" },
+  date: "2026-12-10",
+};
+
 export const questionsFrequentes: QuestionFrequente[] = [
+  /* ── Thème 6 · Europe (Annexe C) ── */
+  {
+    ...europe,
+    id: "ATT-EU",
+    candidat: "attal",
+    formulations: ["Attal veut créer les États-Unis d’Europe", "Attal veut une Europe fédérale"],
+    reformulation: "Attal veut créer les États-Unis d’Europe.",
+    verdict: "vrai",
+    niveau: "discute",
+    note: "Un noyau dur de pays volontaires, pas toute l’UE ; les États gardent leurs compétences régaliennes.",
+    reponse: [
+      r("Il propose un « saut fédéral » autour d’un noyau dur de pays volontaires, à commencer par les États fondateurs, avec un Parlement des pays participants et un président élu au suffrage universel à l’échelle du continent.", 1, 2),
+      r("Il présente le projet comme une fusion économique et écologique, sans création d’un pays unique ; les compétences régaliennes resteraient aux États.", 2, 3),
+      r("Il envisage un nouveau traité entre les pays participants, soumis à des référendums simultanés.", 2, 3),
+      r("Selon Toute l’Europe, ces mesures nécessiteraient une révision des traités européens, donc l’unanimité des États membres.", 1),
+    ],
+    sources: ["tleAtt", "psAtt", "lcpAtt"],
+  },
+  {
+    ...europe,
+    id: "RG-EU",
+    candidat: "glucksmann",
+    formulations: ["Glucksmann veut un emprunt européen de 500 milliards pour la défense", "Glucksmann veut un grand emprunt européen pour l’armée"],
+    reformulation: "Glucksmann veut un emprunt européen de 500 milliards pour la défense.",
+    verdict: "vrai",
+    niveau: "discute",
+    note: "Montant avancé en février 2025 ; son programme présidentiel, pas encore publié, ne l’a pas encore repris.",
+    reponse: [
+      r("En février 2025, il a proposé dans une tribune un emprunt commun de 500 Md€ pour la défense européenne, les fonds devant aller en priorité à l’industrie européenne.", 1, 2),
+      r("En mai 2026, il défendait toujours l’idée d’un grand emprunt européen, sans en préciser le montant.", 3),
+      r("Lors de son meeting du 6 décembre 2026, il a défendu une architecture de sécurité fondée sur l’extension du parapluie nucléaire français.", 1),
+      r("Son programme détaillé n’est pas encore publié ; selon Toute l’Europe, le montant de 500 Md€ reste à confirmer.", 1, 4),
+    ],
+    sources: ["tleRG", "lkRG", "lcpRGmai", "psRG"],
+  },
+  {
+    ...europe,
+    id: "LP-EU",
+    candidat: "le-pen",
+    formulations: ["Le Pen veut sortir de l’UE", "Le Pen veut le Frexit", "Le Pen organisera un référendum sur le Frexit"],
+    reformulation: "Le Pen veut sortir de l’UE.",
+    verdict: "faux",
+    niveau: "discute",
+    note: "Elle a renoncé à la sortie de l’UE et de l’euro, qu’elle proposait en 2012 et 2017 ; elle dit vouloir réformer l’UE de l’intérieur.",
+    reponse: [
+      r("Des publications sur les réseaux sociaux lui prêtent un projet de référendum sur le Frexit ; la cellule de vérification d’Euronews conclut qu’elle ne propose pas de référendum de sortie de l’UE.", 1),
+      r("Elle avait fait de la sortie de l’UE et de l’abandon de l’euro des propositions phares en 2012 et 2017, avant d’y renoncer.", 1, 2),
+      r("En décembre 2026, elle a appelé à une « grande réforme politique » de l’UE, en cherchant des alliés en Italie et en Espagne.", 3),
+      r("Le RN propose de faire primer le droit national sur le droit européen ; pour le Centre Jacques Delors, think tank pro-européen, cela reviendrait à une rupture brutale avec l’UE.", 4),
+    ],
+    sources: ["euCube", "psLP22", "dhLP", "delors"],
+  },
+  {
+    ...europe,
+    id: "DL-EU",
+    candidat: "lisnard",
+    formulations: ["Lisnard veut sortir de la CEDH", "Lisnard veut quitter la Convention européenne des droits de l’homme"],
+    reformulation: "Lisnard veut sortir de la CEDH.",
+    verdict: "trompeur",
+    niveau: "discute",
+    note: "Il veut pouvoir écarter la jurisprudence de la CEDH ; aucune de ses propositions connues ne prévoit de quitter la Convention.",
+    reponse: [
+      r("Dans un discours à Bayeux, le 17 juin 2026, il a défendu le rétablissement de la primauté de la loi française face aux interprétations européennes ; il veut « lever le verrou » de la CEDH en matière d’immigration.", 1),
+      r("Il propose de réviser l’article 55 de la Constitution pour que le Parlement puisse s’écarter de la jurisprudence de la Cour européenne des droits de l’homme.", 2),
+      r("Il souhaite aussi que des décisions de cette Cour puissent être écartées par référendum.", 3),
+      r("Dans ces sources, y compris son propre discours de juillet 2026, il ne propose pas de dénoncer la Convention européenne des droits de l’homme.", 1, 2, 3),
+    ],
+    sources: ["neDL", "eeDL", "tlDL"],
+  },
+  {
+    ...europe,
+    id: "JLM-EU",
+    candidat: "melenchon",
+    formulations: ["Mélenchon veut sortir de l’UE", "Mélenchon veut le Frexit", "LFI veut sortir de l’Union européenne"],
+    reformulation: "Mélenchon veut sortir de l’UE.",
+    verdict: "faux",
+    niveau: "etabli",
+    note: "Il ne veut quitter ni l’UE ni l’euro, mais désobéir aux règles européennes qui bloqueraient son programme.",
+    reponse: [
+      r("Son programme 2027 affirme que la France ne sortira ni de l’Union ni de la zone euro, mais qu’elle appliquera son programme même si les traités ne le permettent pas.", 1, 3),
+      r("Comme en 2022, il prévoit de désobéir à certaines règles européennes, et propose une révision du traité sur le fonctionnement de l’UE et des statuts de la BCE.", 2),
+      r("Selon Toute l’Europe, cette stratégie de confrontation peut exposer la France à des procédures d’infraction.", 3),
+      r("En 2017, LFI défendait une « sortie des traités » et brandissait la menace d’une sortie de l’UE, selon une analyse de Terra Nova, think tank de centre gauche.", 4),
+    ],
+    sources: ["aecEU", "lcpP", "tleJLMeu", "tnLFI"],
+  },
+  {
+    ...europe,
+    id: "BR-EU",
+    candidat: "retailleau",
+    formulations: ["Retailleau veut faire primer le droit français sur le droit européen", "Retailleau veut sortir de l’Europe"],
+    reformulation: "Retailleau veut faire primer le droit français sur le droit européen.",
+    verdict: "vrai",
+    niveau: "etabli",
+    note: "Dans certains cas (règle contraire à la Constitution, hors des compétences de l’UE, ou jurisprudence contraire aux « intérêts fondamentaux ») ; il exclut une sortie de l’UE.",
+    reponse: [
+      r("Il exclut une sortie de l’UE.", 1),
+      r("Son projet prévoit d’écarter le droit européen lorsqu’il excède les compétences de l’Union.", 2),
+      r("Il veut aussi que les autorités françaises n’appliquent pas les règles européennes contraires à la Constitution, sous le contrôle du Conseil constitutionnel ; le droit européen resterait supérieur aux lois, mais pas à la Constitution.", 1, 3),
+      r("Il a proposé qu’une loi organique puisse revenir sur une jurisprudence européenne contraire aux « intérêts fondamentaux » du pays.", 4),
+      r("Selon Toute l’Europe, la Cour de justice de l’UE affirme la primauté du droit de l’Union sur toutes les normes nationales, Constitution comprise : une révision constitutionnelle ne suffirait pas à lever ce conflit.", 1),
+      r("Des juristes interrogés par Public Sénat évoquent un risque de condamnation de la France, voire la question d’une sortie de l’UE.", 4, 5),
+    ],
+    sources: ["tleBR", "arBR", "psBRrev", "psBRcop", "psBRref"],
+  },
+
+  /* ── Anciens brouillons (Annexe A), non vérifiés ── */
   /* ── Marine Le Pen ── */
   {
     ...brouillon,
@@ -38,26 +155,6 @@ export const questionsFrequentes: QuestionFrequente[] = [
       r("Le financement de la version 2027 n’a pas été évalué de façon indépendante. En 2022, l’Institut Montaigne chiffrait la mesure à 26,5 Md€ par an, contre 9,6 Md€ annoncés.", 3),
     ],
     sources: ["psr", "sudr", "imr"],
-  },
-  {
-    ...brouillon,
-    id: "LP-2",
-    candidat: "le-pen",
-    theme: "exemple",
-    formulations: ["Le Pen veut sortir de l’UE", "Le Pen veut le Frexit", "Le Pen organisera un référendum sur le Frexit"],
-    reformulation: "Marine Le Pen propose de faire sortir la France de l’Union européenne.",
-    verdict: "faux",
-    niveau: "discute",
-    note: "Son programme 2027 ne prévoit ni sortie de l’UE ni référendum sur le Frexit ; le FN l’a défendu par le passé.",
-    reponse: [
-      r("Une affirmation virale lui prête un référendum sur le Frexit ; la vérification d’Euronews conclut qu’elle ne propose pas de référendum de sortie de l’UE.", 1),
-      r("Par le passé, le Front national a bien défendu une sortie de l’UE et un retour au franc.", 2),
-    ],
-    sources: ["eufx", "tf1Frexit"],
-    verdictsSources: [
-      { libelle: "Faux", par: "Euronews", date: "17 septembre 2026", url: "https://fr.euronews.com/2026/09/17/marine-le-pen-veut-elle-ou-non-organiser-un-referendum-sur-le-frexit-si-elle-est-elue" },
-      { libelle: "Vrai", par: "TF1 Info", date: "30 mai 2024", url: "https://www.tf1info.fr/elections/europeennes-2024-le-rassemblement-national-a-t-il-deja-defendu-un-frexit-et-une-sortie-de-l-euro-2301750.html" },
-    ],
   },
   {
     ...brouillon,
