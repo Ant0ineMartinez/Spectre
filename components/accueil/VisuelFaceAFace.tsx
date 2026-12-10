@@ -6,20 +6,20 @@ import styles from "./Triptyque.module.css";
 export type CandidatVisuel = { cle: string; nom: string; nomDeFamille: string; initiales: string; photo: string | null };
 
 /**
- * Carte 02 (entrée 13) : deux candidats du premier plan tirés au sort à chaque visite, placés par
- * ordre alphabétique (règle du Face-à-face). Image coupée en diagonale, voile rouge à gauche et bleu
+ * Carte 02 (entrée 13) : deux candidats du premier plan qui ont une fiche, tirés au sort à chaque
+ * visite, placés par ordre alphabétique (règle du Face-à-face). La page Face-à-face s'ouvre sur cette paire. Image coupée en diagonale, voile rouge à gauche et bleu
  * à droite. Avant le tirage, deux surfaces neutres.
  */
-export function VisuelFaceAFace({ candidats }: { candidats: CandidatVisuel[] }) {
+export function VisuelFaceAFace({ candidats, onTirage }: { candidats: CandidatVisuel[]; onTirage?: (cles: string[]) => void }) {
   const [paire, setPaire] = useState<CandidatVisuel[] | null>(null);
 
   useEffect(() => {
-    setPaire(
-      melanger(candidats)
-        .slice(0, 2)
-        .sort((a, b) => a.nomDeFamille.localeCompare(b.nomDeFamille, "fr")),
-    );
-  }, [candidats]);
+    const tirage = melanger(candidats)
+      .slice(0, 2)
+      .sort((a, b) => a.nomDeFamille.localeCompare(b.nomDeFamille, "fr"));
+    setPaire(tirage);
+    onTirage?.(tirage.map((c) => c.cle));
+  }, [candidats]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>

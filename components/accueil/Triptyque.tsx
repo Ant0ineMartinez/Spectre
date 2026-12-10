@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { Photo } from "@/components/commun/Photo";
+import { memoriserPaire } from "@/lib/paire-en-attente";
 import { spectre, triptyque as t } from "@/data/accueil";
 import { fiches } from "@/data/fiches";
 import { initiales } from "@/lib/format";
@@ -19,6 +21,9 @@ const premierPlan: CandidatVisuel[] = spectre.premierPlan.map((slug) => {
   const f = fiches.find((x) => x.slug === slug);
   return visuel(slug, f?.candidat ?? slug, f?.photos[0]?.fichier ?? null);
 });
+
+/** Paire de la carte Face-à-face : seulement des candidats qui ont une fiche (comparables). */
+const comparables = premierPlan.filter((c) => fiches.some((f) => f.slug === c.cle));
 
 /** Les 7 candidats (premier plan et en retrait), par ordre alphabétique du nom. */
 const tous: CandidatVisuel[] = [
@@ -63,6 +68,7 @@ function Contenu({ numero, titre, texte, appel }: { numero: string; titre: strin
 }
 
 export function Triptyque() {
+  const paire = useRef<string[]>([]);
   return (
     <section className={styles.triptyque} aria-label="Portes d’entrée">
       <a href={t.candidats.href} className={styles.carte}>
@@ -81,9 +87,9 @@ export function Triptyque() {
         <Contenu {...t.candidats} />
       </a>
 
-      <a href={t.faceAFace.href} className={styles.carte}>
+      <a href={t.faceAFace.href} className={styles.carte} onClick={() => memoriserPaire(paire.current)}>
         <div className={styles.image} aria-hidden="true">
-          <VisuelFaceAFace candidats={premierPlan} />
+          <VisuelFaceAFace candidats={comparables} onTirage={(cles) => (paire.current = cles)} />
         </div>
         <span className={styles.vs} aria-hidden="true">
           vs

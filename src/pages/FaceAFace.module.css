@@ -1,0 +1,490 @@
+/* Face-à-face : rouge réservé au côté gauche, bleu au côté droit (jetons --face-gauche / --face-droite). */
+
+[data-cote="g"] {
+  --cote: var(--face-gauche);
+}
+[data-cote="d"] {
+  --cote: var(--face-droite);
+}
+
+/* ── Sélecteur par photos ── */
+
+.selecteur {
+  margin-top: 32px;
+}
+
+.choixTitre {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.aide {
+  margin: 6px 0 0;
+  color: var(--texte-2);
+  font-size: 0.9375rem;
+}
+
+.photos {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.vignette {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 96px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.vignette:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.rond,
+.rondTete {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--trait);
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.15s;
+}
+
+.vignette:hover .rond {
+  box-shadow: 0 0 0 2px var(--trait-fort);
+}
+
+/* Anneau noir tant que la paire n'est pas complète, puis couleur du côté. */
+.vignette[data-choisi] .rond {
+  box-shadow: 0 0 0 3px var(--texte);
+}
+.vignette[data-cote] .rond {
+  box-shadow: 0 0 0 3px var(--cote);
+}
+
+.vignette:disabled {
+  cursor: not-allowed;
+}
+.vignette:disabled .rond {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.vignette:disabled .nomVignette {
+  color: var(--texte-3);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initiales {
+  font-weight: 600;
+  color: var(--texte-2);
+}
+
+.nomVignette {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.aVenir {
+  font-size: 0.75rem;
+  color: var(--texte-3);
+}
+
+.attente {
+  margin: 40px 0 0;
+  padding: 24px;
+  border: 1px dashed var(--trait-fort);
+  border-radius: 8px;
+  color: var(--texte-2);
+  text-align: center;
+}
+
+/* ── Comparaison ── */
+
+.comparaison {
+  margin-top: 40px;
+}
+
+.tete,
+.ligne,
+.bandeau {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 220px) 1fr;
+  gap: 0 24px;
+}
+
+.tete {
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.identite {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.identite[data-cote="d"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.rondTete {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  box-shadow: 0 0 0 3px var(--cote);
+}
+
+.nomTete {
+  display: block;
+  font-family: var(--police-titres);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.parti {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--texte-2);
+}
+
+.milieu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.surtitre {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.choixTheme select {
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.bandeau {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  align-items: center;
+  padding: 10px 0;
+  background: var(--fond);
+  border-top: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+  font-size: 0.8125rem;
+  color: var(--texte-2);
+}
+
+.bandeauCote {
+  border-left: 3px solid var(--cote);
+  padding-left: 8px;
+}
+.bandeauCote[data-cote="d"] {
+  grid-column: 3;
+  grid-row: 1;
+  border-left: 0;
+  border-right: 3px solid var(--cote);
+  padding: 0 8px 0 0;
+  text-align: right;
+}
+.bandeauCote strong {
+  color: var(--texte);
+}
+
+.bandeauMilieu {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.bandeauMilieu strong {
+  color: var(--texte);
+}
+
+.point {
+  margin-top: 36px;
+}
+
+.numero {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+  text-align: center;
+}
+
+.titrePoint {
+  margin: 4px 0 16px;
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+.ligne {
+  padding: 16px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.libelle {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--texte-2);
+  text-align: center;
+}
+
+.case {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.case[data-cote="g"] {
+  grid-column: 1;
+  grid-row: 1;
+}
+.case[data-cote="d"] {
+  grid-column: 3;
+  grid-row: 1;
+}
+.case p {
+  margin: 0;
+}
+.case p + p {
+  margin-top: 4px;
+}
+
+.apres {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+}
+
+.prop {
+  font-weight: 500;
+}
+
+.source {
+  font-size: 0.8125rem;
+  color: var(--texte-3);
+}
+
+.discret,
+.vide {
+  color: var(--texte-2);
+}
+.vide {
+  font-style: italic;
+}
+
+.etiquette {
+  color: var(--texte-2);
+}
+
+.ecart {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #fbe6c2;
+  color: #6e4200;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.aucunEcart {
+  font-weight: 600;
+}
+
+.actes {
+  color: var(--texte-2);
+}
+
+/* ── Haltère ── */
+
+.echelle {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.axe {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--texte-3);
+  border-bottom: 1px solid var(--trait-fort);
+  padding-bottom: 4px;
+}
+
+.piste {
+  position: relative;
+  height: 22px;
+  margin: 8px 0;
+  background: linear-gradient(var(--trait), var(--trait)) center / 100% 1px no-repeat;
+}
+
+.trait {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--cote);
+}
+
+.fourchette {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 4px;
+  background: var(--cote);
+}
+
+.pointEval,
+.annonce {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+}
+
+.pointEval {
+  background: var(--cote);
+}
+
+.annonce {
+  background: var(--fond);
+  border: 2px solid var(--cote);
+  box-sizing: border-box;
+}
+
+.noteEchelle {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--texte-3);
+  text-align: center;
+}
+
+/* ── Lectures de presse ── */
+
+.presse {
+  border-top: 1px solid var(--trait);
+}
+.presse summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+.presse .libelle {
+  font-weight: 400;
+}
+
+.lectures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lectures li + li {
+  margin-top: 10px;
+}
+
+.pied {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--trait);
+  font-size: 0.875rem;
+  color: var(--texte-2);
+}
+.pied p {
+  margin: 0;
+}
+.piedDonnees {
+  margin-top: 6px !important;
+  font-size: 0.8125rem;
+  color: var(--texte-3);
+}
+
+/* ── Mobile : 2 colonnes, la colonne du milieu passe au-dessus ── */
+
+@media (max-width: 760px) {
+  .tete,
+  .ligne,
+  .bandeau {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  .milieu,
+  .libelle,
+  .bandeauMilieu {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .identite,
+  .case[data-cote="g"],
+  .bandeauCote {
+    grid-row: 2;
+  }
+  .identite[data-cote="g"],
+  .case[data-cote="g"],
+  .bandeauCote[data-cote="g"] {
+    grid-column: 1;
+  }
+  .identite[data-cote="d"],
+  .case[data-cote="d"],
+  .bandeauCote[data-cote="d"] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .identite {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .identite[data-cote="d"] {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .nomTete {
+    font-size: 1.125rem;
+  }
+  .bandeauMilieu {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+  .case {
+    font-size: 0.875rem;
+  }
+}
