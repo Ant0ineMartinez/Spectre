@@ -1,6 +1,6 @@
 /*
   Fiche Le Pen / Bardella.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -101,6 +101,8 @@ export const lePen: Candidat = {
   ],
   "programme": [
     {
+      "id": "rn-priorite-nationale",
+      "theme": "immigration",
       "titre": "Priorité nationale",
       "niveau": "etabli",
       "resume": "Réserver logement social, emploi et aides aux Français. Bloquée par la Constitution en l’état.",
@@ -127,6 +129,8 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-referendum-immigration",
+      "theme": "immigration",
       "titre": "Référendum constitutionnel sur l’immigration",
       "niveau": "discute",
       "resume": "Inscrire le programme immigration dans la Constitution par référendum direct, sans contrôle du juge ni vote du Sénat.",
@@ -151,6 +155,8 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-droit-du-sol",
+      "theme": "immigration",
       "titre": "Fin du droit du sol",
       "niveau": "discute",
       "resume": "Ne devenir français que par ses parents ou par naturalisation. Suppose de réviser d’abord la Constitution.",
@@ -176,6 +182,8 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-hebergement-urgence",
+      "theme": "immigration",
       "titre": "Hébergement d’urgence réservé aux Français",
       "niveau": "discute",
       "resume": "Réserver le 115 aux Français. Contraire au principe d’accueil inconditionnel des personnes en détresse.",
@@ -194,6 +202,8 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-apl-etrangers",
+      "theme": "immigration",
       "titre": "APL : 5 ans d’attente pour les étrangers",
       "niveau": "discute",
       "resume": "5 ans d’attente pour les étrangers, voire APL réservées aux Français. Une mesure proche a déjà été censurée en 2024.",
@@ -212,9 +222,35 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-retraites",
+      "theme": "retraites",
       "titre": "Retraite à 60 ans avec 40 annuités",
       "niveau": "discute",
-      "chiffre": "9,6 → 26,5 Md€ / an",
+      "coutAnnonce": {
+        "valeur": 18.6,
+        "unite": "Md€",
+        "portee": "coût brut en 2032",
+        "auteur": "Rassemblement national",
+        "date": "2026-11-17",
+        "programme": "2027",
+        "sources": [
+          "psr"
+        ]
+      },
+      "evaluations": [
+        {
+          "valeur": 26.5,
+          "unite": "Md€ par an",
+          "portee": "retour à 60 ans, programme 2022 (9,6 Md€ annoncés alors)",
+          "evaluateur": "im",
+          "date": "2022",
+          "programme": "2022",
+          "sources": [
+            "imr"
+          ]
+        }
+      ],
+      "verifie": "2026-12-10",
       "resume": "Départ entre 60 et 62 ans. En 2022, un coût évalué près de 3 fois supérieur à l’annonce ; le financement 2027 n’est pas vérifié.",
       "proposition": "Ramener l’âge légal de 62 à 60 ans, avec 40 années de cotisation pour une retraite à taux plein. Ceux qui ont commencé à travailler jeunes partiraient à 60-61 ans, ceux qui ont fait des études vers 64-65 ans. Le minimum vieillesse serait porté à 1 000 € par mois (programme 2022). En 2024, le RN proposait d’abroger la réforme de 2023 et de garder le départ à 60 ans pour ceux qui ont commencé avant 20 ans. Version 2027, présentée le 17 novembre 2026 : départ entre 60 et 62 ans selon l’âge d’entrée dans la vie active, 40 à 42 annuités, abrogation de la réforme de 2023 au 1er janvier 2028, et création d’un pilier de capitalisation obligatoire.",
       "reproche": "La candidate chiffrait la mesure à 9,6 Md€ par an, l’Institut Montaigne à 26,5 Md€. Sur l’ensemble des mesures pour les retraités : 17,1 Md€ annoncés, 37,7 Md€ évalués.",
@@ -249,12 +285,49 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-tva-energie",
+      "theme": "energie",
       "titre": "TVA à 5,5 % sur l’énergie",
       "niveau": "discute",
-      "chiffre": "10 à 11 Md€ / an",
-      "resume": "Environ 8 € gagnés par plein, 10 à 11 Md€ de coût par an. Interdite sur les carburants par le droit européen.",
+      "evaluations": [
+        {
+          "valeur": 10.3,
+          "unite": "Md€ par an",
+          "portee": "programme 2022",
+          "evaluateur": "im",
+          "date": "2022",
+          "programme": "2022",
+          "sources": [
+            "imtva"
+          ]
+        },
+        {
+          "valeur": 11.3,
+          "unite": "Md€ par an",
+          "portee": "programme des législatives 2024",
+          "evaluateur": "im",
+          "date": "2024-06",
+          "programme": "2024",
+          "sources": [
+            "imtva24"
+          ]
+        },
+        {
+          "valeur": 16.8,
+          "unite": "Md€ par an",
+          "portee": "programme des législatives 2024 : électricité, gaz et carburants",
+          "evaluateur": "minefi",
+          "date": "2024-06",
+          "programme": "2024",
+          "sources": [
+            "psBercy"
+          ]
+        }
+      ],
+      "verifie": "2026-12-10",
+      "resume": "Environ 8 € gagnés par plein. Un coût évalué entre 10,3 et 16,8 Md€ par an selon les chiffrages de 2022 et 2024. Interdite sur les carburants par le droit européen.",
       "proposition": "Baisser durablement la TVA de 20 % à 5,5 % sur les carburants, l’électricité, le gaz et le fioul. Proposée en 2022, reprise en 2024. Le Pen chiffrait le gain à environ 8 € sur un plein de 40 litres de gazole.",
-      "reproche": "Coût estimé par l’Institut Montaigne à 10,3 Md€ par an en 2022, 11,3 Md€ en 2024. Montaigne la juge aussi négative pour le climat : elle ferait consommer plus d’énergie fossile.",
+      "reproche": "Coût estimé par l’Institut Montaigne à 10,3 Md€ par an en 2022 et 11,3 Md€ en 2024, par le ministère de l’Économie à 16,8 Md€ en juin 2024, en pleine campagne des législatives. Le RN n’a pas publié son propre chiffrage. Montaigne la juge aussi négative pour le climat : elle ferait consommer plus d’énergie fossile.",
       "verdictJuridique": "Bloquée en partie par le droit européen",
       "pointDeVue": {
         "auteur": "Fondation Jean-Jaurès",
@@ -264,7 +337,7 @@ export const lePen: Candidat = {
         "retombees": "Un gain de pouvoir d’achat immédiat, environ 8 € par plein selon le RN, qui soutient un peu la consommation. Mais la mesure subventionne des énergies fossiles largement importées, et pousse à en consommer davantage (Institut Montaigne). Le cabinet Astères juge la baisse de TVA « probablement néfaste » à l’économie française.",
         "viable": {
           "verdict": "Non pour les carburants, oui pour le reste mais à crédit.",
-          "texte": "Le droit européen bloque le taux réduit sur les carburants. Pour l’électricité et le gaz, la mesure est possible, mais elle coûte 10 à 11 Md€ de recettes par an, sans recette identifiée en face."
+          "texte": "Le droit européen bloque le taux réduit sur les carburants. Pour l’électricité et le gaz, la mesure est possible, mais elle coûte 10 à 17 Md€ de recettes par an, sans recette identifiée en face."
         },
         "souhaitable": "Pour : une aide simple et rapide, qui touche tous les ménages, y compris en zone rurale où la voiture est indispensable. Contre : une aide peu ciblée, qui profite davantage aux gros consommateurs, coûteuse et contraire aux objectifs climatiques. Ses critiques jugent qu’un chèque ciblé sur les ménages modestes ferait plus pour moins cher."
       },
@@ -278,10 +351,14 @@ export const lePen: Candidat = {
         "imtva",
         "lexp",
         "fjj",
-        "ast"
+        "ast",
+        "imtva24",
+        "psBercy"
       ]
     },
     {
+      "id": "rn-cout-programme-2022",
+      "theme": "budget",
       "titre": "Coût global du programme 2022",
       "niveau": "discute",
       "chiffre": "68,3 → 119,6 Md€",
@@ -313,6 +390,8 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "id": "rn-programme-legislatives-2024",
+      "theme": "budget",
       "titre": "Programme des législatives 2024",
       "niveau": "discute",
       "chiffre": "+71 Md€ / an",
@@ -338,6 +417,31 @@ export const lePen: Candidat = {
         "lcpj",
         "ast",
         "cde"
+      ]
+    },
+    {
+      "id": "rn-deserts-medicaux",
+      "theme": "sante",
+      "titre": "Déserts médicaux : inciter sans contraindre",
+      "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Pas de programme santé 2027 publié. Le RN refuse de réguler l’installation des médecins et mise sur des incitations financières.",
+      "proposition": "Aucun programme santé 2027 publié au 10 décembre 2026. Le 31 janvier 2026, Marine Le Pen a abordé les déserts médicaux, le numerus clausus et la débureaucratisation de l’hôpital lors d’une table ronde. À l’Assemblée, elle demande de favoriser les solutions locales contre la désertification médicale « plutôt que de les contraindre ». Programme 2022 : une consultation mieux payée selon le lieu d’installation, un stage d’internat de six mois dans les territoires déficitaires, sans revenir sur la liberté d’installation, et 20 Md€ pour le système de santé.",
+      "reproche": "La version 2027 n’est ni publiée ni chiffrée. Les 20 Md€ annoncés en 2022 n’ont pas d’évaluation indépendante dans les sources consultées. En 2017, la Cour des comptes jugeait les aides à l’installation coûteuses et largement inefficaces (citée dans une question écrite à l’Assemblée).",
+      "consensus": [
+        "Selon le zonage du gouvernement, 75,7 % des Français vivent dans un territoire où l’accès aux soins médicaux est insuffisant (Sénat)."
+      ],
+      "discute": [
+        "Pour le RN, la contrainte ferait fuir les jeunes médecins. Pour les partisans de la régulation, les incitations ont échoué."
+      ],
+      "sources": [
+        "qdmLP26",
+        "qeLP",
+        "qdm22LP",
+        "qdmLP20",
+        "qe11986",
+        "senDM"
       ]
     }
   ],
@@ -610,6 +714,7 @@ export const lePen: Candidat = {
   ],
   "votes": [
     {
+      "theme": "retraites",
       "date": "Févr.-mars 2023",
       "texte": "Réforme des retraites (report à 64 ans)",
       "sens": "contre",
@@ -621,6 +726,19 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "theme": "energie",
+      "date": "21 mars 2023",
+      "texte": "Loi d’accélération du nucléaire (1re lecture)",
+      "sens": "pour",
+      "libelle": "Pour",
+      "detail": "Adoptée par 402 voix contre 130",
+      "lecture": "Le RN jugeait le texte « sans réelle vision » face à son propre « plan Marie Curie ».",
+      "sources": [
+        "btNuc"
+      ]
+    },
+    {
+      "theme": "immigration",
       "date": "19 déc. 2023",
       "texte": "Loi immigration (texte de la commission mixte paritaire)",
       "sens": "pour",
@@ -633,6 +751,7 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "theme": "societe",
       "date": "30 janv. 2024",
       "texte": "IVG dans la Constitution",
       "sens": "divise",
@@ -645,6 +764,7 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "theme": "international",
       "date": "12 mars 2024",
       "texte": "Accord de sécurité France-Ukraine",
       "sens": "divise",
@@ -656,6 +776,20 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "theme": "sante",
+      "date": "2 avr. 2025",
+      "texte": "Régulation de l’installation des médecins (article 1er de la loi Garot)",
+      "sens": "contre",
+      "libelle": "Contre",
+      "detail": "Seul groupe unanimement contre ; article adopté par 155 voix contre 85",
+      "lecture": "Cohérent avec son refus de contraindre l’installation. Sur l’ensemble du texte, le 7 mai 2025, le groupe s’est abstenu.",
+      "sources": [
+        "btGarot",
+        "btGarot2"
+      ]
+    },
+    {
+      "theme": "societe",
       "date": "27 mai 2025",
       "texte": "Droit à l’aide à mourir (1re lecture)",
       "sens": "contre",
@@ -668,6 +802,7 @@ export const lePen: Candidat = {
       ]
     },
     {
+      "theme": "retraites",
       "date": "12 nov. 2025",
       "texte": "Suspension de la réforme des retraites (budget de la Sécu 2026)",
       "sens": "pour",

@@ -57,6 +57,9 @@ export const texteFiche = {
     reproche: "Le reproche",
     verdictJuridique: "Verdict juridique",
     impact: "Impact économique",
+    lesChiffres: "Les chiffres",
+    aucunChiffre: "Aucun chiffre publié, ni par le candidat ni par un évaluateur indépendant.",
+    verifieLe: (date: string) => `Vérifié le ${date}.`,
     retombees: "Retombées",
     viable: "Viable ?",
     souhaitable: "Souhaitable ?",
@@ -87,7 +90,7 @@ export const texteFiche = {
     accusationsMasquees:
       "Les liens au niveau « Accusation » (un seul média, contestés) sont masqués par défaut.",
   },
-  votes: { colonneTexte: "Texte", colonneLecture: "Ce que ça montre" },
+  votes: { colonneTexte: "Texte", colonneLecture: "Ce que ça montre", ecart: "Écart avec sa proposition :" },
   declarations: {
     tous: "Tous",
     filtrer: "Filtrer par personne",

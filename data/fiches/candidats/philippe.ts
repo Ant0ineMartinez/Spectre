@@ -1,6 +1,6 @@
 /*
   Fiche Philippe.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -80,9 +80,23 @@ export const philippe: Candidat = {
   ],
   "programme": [
     {
+      "id": "ep-retraites",
+      "theme": "retraites",
       "titre": "Retraite à 65 ans et 45 annuités",
       "niveau": "discute",
-      "chiffre": "≈ 30 Md€ / an selon lui",
+      "economieAnnoncee": {
+        "valeur": 30,
+        "unite": "Md€ par an",
+        "portee": "en année pleine, selon lui",
+        "auteur": "Édouard Philippe",
+        "date": "2026-09-30",
+        "programme": "2027",
+        "sources": [
+          "psRet"
+        ]
+      },
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Âge légal porté à 65 ans en moins de dix ans et 45 années de cotisation, avec une part de capitalisation obligatoire. Aucun chiffrage indépendant publié.",
       "proposition": "Rétablir la réforme de 2023 puis aller plus loin : 65 ans « en moins de dix ans », 45 ans de cotisation. Un Français sur trois pourrait partir entre 60 et 64 ans (carrières longues, métiers pénibles) ; âges actuels maintenus en cas de handicap ou d’incapacité. Fonds de capitalisation collectif obligatoire, plan d’épargne retraite généralisé, 500 € versés par l’État à la signature du premier contrat de travail. Économie annoncée : environ 30 Md€ par an à terme.",
       "reproche": "C’est le chiffre de sa campagne, sans évaluation indépendante. En 2021, il évoquait déjà « 65, 66 ou 67 ans » ; son allié Gérald Darmanin s’est dit opposé à « la retraite à 67 ans ».",
@@ -99,6 +113,8 @@ export const philippe: Candidat = {
       ]
     },
     {
+      "id": "ep-economies-regle-or",
+      "theme": "budget",
       "titre": "150 Md€ d’économies et règle d’or",
       "niveau": "discute",
       "chiffre": "≈ 150 Md€",
@@ -118,6 +134,8 @@ export const philippe: Candidat = {
       ]
     },
     {
+      "id": "ep-fonctionnaires",
+      "theme": "budget",
       "titre": "250 000 fonctionnaires en moins",
       "niveau": "discute",
       "chiffre": "− 250 000 postes",
@@ -136,6 +154,8 @@ export const philippe: Candidat = {
       ]
     },
     {
+      "id": "ep-trente-cinq-heures",
+      "theme": "travail",
       "titre": "Sortir des 35 heures",
       "niveau": "discute",
       "resume": "Laisser les entreprises organiser le temps de travail, au nom d’une crise financière qui a selon lui « commencé ».",
@@ -153,6 +173,8 @@ export const philippe: Candidat = {
       ]
     },
     {
+      "id": "ep-ordonnances-votations",
+      "theme": "institutions",
       "titre": "Gouverner par ordonnances et votations",
       "niveau": "discute",
       "resume": "Une vingtaine de projets de loi en 180 jours, des ordonnances sur le logement, le temps de travail, les quotas migratoires et la famille, et des « votations » annuelles.",
@@ -167,6 +189,53 @@ export const philippe: Candidat = {
       "sources": [
         "bxEP",
         "const"
+      ]
+    },
+    {
+      "id": "ep-deserts-medicaux",
+      "theme": "sante",
+      "titre": "Déserts médicaux : une semaine par an obligatoire en zone sous-dotée",
+      "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Chaque médecin exercerait au moins une semaine par an dans un territoire qui manque de soignants. Les médecins libéraux auraient six mois pour proposer une règle d’installation. Non chiffré.",
+      "proposition": "Présenté le 26 novembre 2026 : une « obligation de solidarité » pour chaque médecin, généraliste ou spécialiste, hospitalier ou libéral, d’au moins une semaine par an de consultations ou de gardes dans une zone qui manque de soignants ; six mois laissés aux organisations de médecins libéraux pour proposer une règle d’installation ; recrutement direct des médecins par les hôpitaux publics ; 14 000 médecins formés par an. Réformes par ordonnances.",
+      "reproche": "Aucun chiffrage publié. Le candidat refuse les économies sur la santé : ceux qui en promettent « mentent » ou « se trompent lourdement », selon lui. La presse médicale y lit une menace de régulation de l’installation si les médecins ne proposent rien.",
+      "consensus": [
+        "Selon le zonage du gouvernement, 75,7 % des Français vivent dans un territoire où l’accès aux soins médicaux est insuffisant (Sénat)."
+      ],
+      "discute": [
+        "Pour ses soutiens, une contrainte limitée et partagée par tous les médecins. Pour ses critiques, une obligation difficile à organiser sans désorganiser les cabinets."
+      ],
+      "sources": [
+        "afpEPs",
+        "wudEP",
+        "egoEP",
+        "senDM"
+      ]
+    },
+    {
+      "id": "ep-nucleaire",
+      "theme": "energie",
+      "titre": "Relancer le nucléaire : 8 EPR de plus que les 6 prévus",
+      "niveau": "etabli",
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Huit réacteurs EPR supplémentaires, des renouvelables « là où elles sont efficaces » et l’électrification des usages. Non chiffré.",
+      "proposition": "Lancer 8 réacteurs EPR en plus des 6 déjà prévus, développer les énergies renouvelables là où elles sont efficaces, électrifier massivement les usages pour sortir du pétrole et du gaz importés, en accompagnant les Français pour préserver leur pouvoir d’achat (programme mis à jour le 18 novembre 2026).",
+      "reproche": "Le coût n’est pas chiffré par le candidat. Pour les 6 premiers EPR2, EDF s’est engagée sur un objectif de 72,8 Md€ ; le chantier de Flamanville 3 a connu de fortes dérives de coût et de délai. Le 8 décembre 2026, Emmanuel Macron a annoncé à son tour huit nouveaux EPR2.",
+      "consensus": [
+        "La programmation pluriannuelle de l’énergie de février 2026 retient déjà 6 EPR2, et 8 en option."
+      ],
+      "discute": [
+        "Pour ses soutiens, la clé de la souveraineté énergétique. Pour ses critiques, un pari coûteux au regard des retards passés de la filière."
+      ],
+      "sources": [
+        "epEn",
+        "fiNuc",
+        "neiEPR",
+        "jddNuc",
+        "cdeLec"
       ]
     }
   ],
@@ -283,6 +352,19 @@ export const philippe: Candidat = {
   "votesDetailles": [],
   "votes": [
     {
+      "theme": "energie",
+      "date": "21 mars 2023",
+      "texte": "Loi d’accélération du nucléaire (1re lecture)",
+      "sens": "pour",
+      "libelle": "Pour",
+      "detail": "Avec Renaissance, le MoDem, LR, le RN et les communistes",
+      "lecture": "Cohérent avec sa relance du nucléaire.",
+      "sources": [
+        "btNuc"
+      ]
+    },
+    {
+      "theme": "immigration",
       "date": "19 déc. 2023",
       "texte": "Loi immigration (texte de la commission mixte paritaire)",
       "sens": "pour",
@@ -294,6 +376,7 @@ export const philippe: Candidat = {
       ]
     },
     {
+      "theme": "retraites",
       "date": "12 nov. 2025",
       "texte": "Suspension de la réforme des retraites (budget de la Sécu 2026)",
       "sens": "contre",

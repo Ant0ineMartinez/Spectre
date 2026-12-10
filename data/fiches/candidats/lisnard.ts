@@ -1,6 +1,6 @@
 /*
   Fiche Lisnard.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -81,6 +81,8 @@ export const lisnard: Candidat = {
   ],
   "programme": [
     {
+      "id": "dl-economies",
+      "theme": "budget",
       "titre": "80 puis 200 Md€ d’économies, rendus en salaire net",
       "niveau": "discute",
       "chiffre": "80 → 200 Md€ / an",
@@ -101,8 +103,12 @@ export const lisnard: Candidat = {
       ]
     },
     {
+      "id": "dl-retraites",
+      "theme": "retraites",
       "titre": "Retraite à 65 ans et capitalisation",
       "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Âge légal à 65 ans et un tiers des pensions par capitalisation. En novembre, il refusait encore de fixer un nouvel âge : l’AFP juge son programme « fluctuant ».",
       "proposition": "Programme de décembre 2026 : âge légal porté à 65 ans, bascule vers des régimes par capitalisation obligatoires, financés par salariés et employeurs, visant un tiers des pensions. Transition financée en partie par la désindexation des pensions au-dessus de 2 000 € par mois.",
       "reproche": "Mi-novembre, il refusait de fixer un nouvel âge et jugeait la réforme de 2023 une « réformette ». Le coût de la transition vers la capitalisation n’est pas chiffré ; GenerationLibre la juge sous-financée.",
@@ -119,8 +125,12 @@ export const lisnard: Candidat = {
       ]
     },
     {
+      "id": "dl-secu-concurrence",
+      "theme": "sante",
       "titre": "Sécurité sociale mise en concurrence",
       "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Une assurance maladie obligatoire gérée par des assureurs en concurrence, sur le modèle des Pays-Bas. « Une mise en concurrence, pas une suppression », selon son camp.",
       "proposition": "Un panier de soins obligatoire que tout assureur doit rembourser, et le libre choix de son organisme par l’assuré. Suppression des agences régionales de santé. Aide médicale d’État remplacée par une prise en charge des seules urgences vitales.",
       "reproche": "Le dispositif n’est pas chiffré. Dans les pays qui ont introduit cette concurrence, l’État a dû fixer des règles strictes pour empêcher les assureurs de sélectionner les assurés. À droite, Bruno Retailleau marque sa différence : lui ne propose pas de privatiser la Sécurité sociale.",
@@ -138,6 +148,8 @@ export const lisnard: Candidat = {
       ]
     },
     {
+      "id": "dl-septennat-referendums",
+      "theme": "institutions",
       "titre": "Septennat, référendums, CEDH écartée",
       "niveau": "discute",
       "resume": "Retour du septennat, référendums élargis, Conseil constitutionnel recentré, possibilité de déroger à la jurisprudence de la Cour européenne des droits de l’homme.",
@@ -157,6 +169,8 @@ export const lisnard: Candidat = {
       ]
     },
     {
+      "id": "dl-immigration-prestations",
+      "theme": "immigration",
       "titre": "Immigration et prestations : allocation unique",
       "niveau": "discute",
       "resume": "Quotas, forte baisse des titres de séjour, séjour irrégulier pénalisé, fin des prestations non contributives pour les étrangers et allocation unique plafonnée.",
@@ -174,6 +188,8 @@ export const lisnard: Candidat = {
       ]
     },
     {
+      "id": "dl-ecole-cheque",
+      "theme": "education",
       "titre": "École : chèque-éducation, fin de la carte scolaire",
       "niveau": "discute",
       "resume": "Fin de la carte scolaire, chèque-éducation et nouveaux enseignants recrutés comme contractuels.",
@@ -189,6 +205,40 @@ export const lisnard: Candidat = {
         "dhDL",
         "eeDL",
         "tlDL"
+      ]
+    },
+    {
+      "id": "dl-eolien-en-mer",
+      "theme": "energie",
+      "titre": "Éolien en mer : ne pas financer l’appel d’offres AO10",
+      "niveau": "discute",
+      "economieAnnoncee": {
+        "valeur": 82,
+        "unite": "Md€",
+        "portee": "coût de l’AO10 sur sa durée de vie, selon lui",
+        "auteur": "David Lisnard",
+        "date": "2026-10-26",
+        "programme": "2027",
+        "sources": [
+          "lerDL"
+        ]
+      },
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Il refuse de financer le plus grand appel d’offres éolien en mer jamais lancé en France, qu’il chiffre à 82 Md€ sur sa durée de vie, et mise sur le nucléaire.",
+      "proposition": "S’il est élu, ne pas financer l’appel d’offres AO10 (onze parcs, environ 10 GW, lauréats attendus en février 2027). Il soutient l’autoconsommation et le solaire agricole, se dit favorable au nucléaire sans objectif chiffré et veut relancer l’exploitation d’hydrocarbures en France. « Il ne s’agit pas d’être contre l’éolien ou le solaire », assure-t-il.",
+      "reproche": "Les 82 Md€ sont son chiffre. L’aide publique autorisée par la Commission européenne pour ces parcs est plafonnée à 63 Md€ sur 25 ans, un maximum versé sous conditions. Il ne chiffre pas les moyens de production qui remplaceraient ces parcs.",
+      "consensus": [
+        "Le cahier des charges fixe un prix moyen inférieur à 100 €/MWh, garanti pendant 25 ans."
+      ],
+      "discute": [
+        "Pour ses soutiens, l’arrêt d’une dépense jugée excessive. Pour ses critiques, moins d’électricité produite en France avant l’arrivée des nouveaux réacteurs."
+      ],
+      "sources": [
+        "lerDL",
+        "qeAO10",
+        "sudAO10",
+        "lerAO10"
       ]
     }
   ],

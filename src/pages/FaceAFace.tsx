@@ -7,7 +7,8 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Photo } from "@/components/commun/Photo";
 import { TetePage } from "@/components/commun/TetePage";
-import { textesFaceAFace as T, dateDonneesFaceAFace } from "@/data/face-a-face";
+import { textesFaceAFace as T } from "@/data/face-a-face";
+import { importFiches } from "@/data/fiches";
 import { pages } from "@/data/site";
 import { dateCourte } from "@/lib/format";
 import {
@@ -18,6 +19,7 @@ import {
   formaterMd,
   haltere,
   lecturesRetenues,
+  nomSource,
   pointsPublies,
   texteEvaluation,
   themesDisponibles,
@@ -27,7 +29,7 @@ import { reprendrePaire } from "@/lib/paire-en-attente";
 import type { CasePoint, PointTheme } from "@/lib/types-face-a-face";
 import styles from "./FaceAFace.module.css";
 
-const MAJ = dateCourte(dateDonneesFaceAFace);
+const MAJ = dateCourte(importFiches.dateDonnees);
 
 export function FaceAFace() {
   const p = pages.faceAFace;
@@ -165,7 +167,7 @@ function Bandeau({ paire, points }: { paire: [CandidatFaceAFace, CandidatFaceAFa
 
 function Point({ n, point, paire }: { n: number; point: PointTheme; paire: [CandidatFaceAFace, CandidatFaceAFace] }) {
   const [g, d] = paire.map((c) => point.cases[c.id]);
-  const { max, vide } = echelle([g, d]);
+  const { max, vide, unite, unitesDifferentes } = echelle([g, d]);
   const presse = [lecturesRetenues(g), lecturesRetenues(d)];
   const avecPresse = presse.some((l) => l.length > 0);
   const avecEconomie = [g, d].some((c) => c?.eco != null);
@@ -176,30 +178,39 @@ function Point({ n, point, paire }: { n: number; point: PointTheme; paire: [Cand
       <h3 id={`ff-${point.id}`} className={styles.titrePoint}>
         {point.titre}
       </h3>
+      {point.precision && <p className={styles.precision}>{point.precision}</p>}
 
       <Ligne libelle={T.lignes.proposition} g={g} d={d}>
         {(c) => (
           <>
-            <p className={styles.prop}>{c.prop}</p>
-            <p className={styles.source}>{c.src}</p>
+            <p className={styles.prop}>{c.titre}</p>
+            <p>{c.resume}</p>
+            <p className={styles.source}>
+              {T.nombreSources(c.nombreSources)} ·{" "}
+              <a href={c.lien} className={styles.lienFiche}>
+                {T.voirMesure}
+              </a>
+            </p>
           </>
         )}
       </Ligne>
 
       <Ligne
-        libelle={T.lignes.cout(point.unite)}
+        libelle={T.lignes.cout(unite)}
         g={g}
         d={d}
         apres={
           <div className={styles.echelle}>
-            {vide ? (
+            {unitesDifferentes ? (
+              <p className={styles.noteEchelle}>{T.unitesDifferentes}</p>
+            ) : vide ? (
               <p className={styles.noteEchelle}>{T.aucunCout}</p>
             ) : (
               <>
                 <div className={styles.axe}>
                   <span>0</span>
                   <span>
-                    {formaterMd(max)} {point.unite}
+                    {formaterMd(max)} {unite}
                   </span>
                 </div>
                 {[g, d].map((c, i) => (
@@ -224,13 +235,33 @@ function Point({ n, point, paire }: { n: number; point: PointTheme; paire: [Cand
           c.ecart ? (
             <>
               <span className={styles.ecart}>{T.ecart}</span>
-              <p>{c.ecart}</p>
+              <p>{c.ecart.texte}</p>
+              <p className={styles.source}>{c.ecart.sources.map(nomSource).join(" ; ")}</p>
             </>
           ) : (
             <>
               <p className={styles.aucunEcart}>{T.aucunEcart}</p>
-              <p className={styles.actes}>{c.actes}</p>
-              <p className={styles.source}>{c.actesSrc}</p>
+              {c.actes.vide ? (
+                <>
+                  {c.actes.libelle && <p className={styles.etiquette}>{c.actes.libelle}</p>}
+                  <p className={styles.actes}>{c.actes.vide}</p>
+                </>
+              ) : (
+                <>
+                  {c.actes.libelle && <p className={styles.etiquette}>{c.actes.libelle}</p>}
+                  <ul className={styles.listeActes}>
+                    {c.actes.lignes.map((l) => (
+                      <li key={l}>{l}</li>
+                    ))}
+                  </ul>
+                  <p className={styles.source}>{c.actes.sources.map(nomSource).join(" ; ")}</p>
+                </>
+              )}
+              <p className={styles.source}>
+                <a href={c.actes.lien} className={styles.lienFiche}>
+                  {T.ongletVotes}
+                </a>
+              </p>
             </>
           )
         }
@@ -299,16 +330,28 @@ function Ligne({
 }
 
 function Cout({ c }: { c: CasePoint }) {
-  if (c.ann == null && c.eco == null) return <p className={styles.vide}>{c.nonChiffre ?? T.nonChiffre(c.verifie)}</p>;
+  const anciens = c.autresProgrammes.length ? <p className={styles.source}>{T.autresProgrammes(c.autresProgrammes.join(", "))}</p> : null;
+  if (c.ann == null && c.eco == null)
+    return (
+      <>
+        <p className={styles.vide}>{T.nonChiffre(c.verifie)}</p>
+        {anciens}
+      </>
+    );
   const ev = texteEvaluation(c, { pas: T.pasEvaluation, une: T.uneEvaluation, concordantes: T.concordantes });
   return (
     <>
       {c.ann != null && (
         <>
           <p>
-            <span className={styles.etiquette}>{T.annonce}</span> <strong>{formaterMd(c.ann)} Md€</strong>
+            <span className={styles.etiquette}>{T.annonce}</span>{" "}
+            <strong>
+              {formaterMd(c.ann.valeur)} {c.ann.unite}
+            </strong>
           </p>
-          {c.annNote && <p className={styles.source}>{c.annNote}</p>}
+          <p className={styles.source}>
+            {c.ann.note} · {c.ann.sources.map(nomSource).join(" ; ")}
+          </p>
           <p>
             <span className={styles.etiquette}>{T.evalue}</span> {ev.texte}
           </p>
@@ -318,11 +361,17 @@ function Cout({ c }: { c: CasePoint }) {
       {c.eco != null && (
         <>
           <p>
-            <span className={styles.etiquette}>{T.economie}</span> <strong>{formaterMd(c.eco)} Md€</strong>
+            <span className={styles.etiquette}>{T.economie}</span>{" "}
+            <strong>
+              {formaterMd(c.eco.valeur)} {c.eco.unite}
+            </strong>
           </p>
-          {c.ecoNote && <p className={styles.source}>{c.ecoNote}</p>}
+          <p className={styles.source}>
+            {c.eco.note} · {c.eco.sources.map(nomSource).join(" ; ")}
+          </p>
         </>
       )}
+      {anciens}
     </>
   );
 }

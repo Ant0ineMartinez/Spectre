@@ -1,107 +1,21 @@
 /*
-  Données du Face-à-face (claude/decisions-face-a-face.md ; prototype version 1796885201-65d5).
+  Réglages et textes du Face-à-face (claude/decisions-face-a-face.md ; prototype version 1796885201-65d5).
 
-  PROVISOIRE : les fiches n'ont pas encore de champs chiffrés structurés (`ann`, `eco`, `eva`),
-  demande transmise à la conversation Fiches. En attendant, les valeurs du prototype sont recopiées
-  ici à la main, chacune avec la clé de sa source dans data/fiches/sources.ts (même principe que les
-  positions de l'accueil, vue macro entrée 12). Ce fichier disparaîtra quand les fiches porteront ces
-  champs : une mise à jour d'une fiche ne se répercute pas toute seule ici.
-
-  Un seul point disponible : Retraites → Âge légal de départ, pour les 5 candidats qui ont une fiche.
-  Aucune évaluation indépendante 2027 dans les fiches : les chiffrages Montaigne de 2022 portent sur
-  les programmes de 2022 et ne sont pas repris (`eva` vide).
+  Les données viennent des fiches (Fiches, entrées 8 et 9) : chaque mesure porte son thème (`th`) et
+  ses chiffres (`ann`, `eco`, `eva`, `prog`, `verif`), chaque vote son thème. lib/face-a-face.ts les lit ;
+  plus rien n'est recopié à la main.
 */
-import type { ThemeFaceAFace } from "@/lib/types-face-a-face";
 
-/** Date des données reprises des fiches. */
-export const dateDonneesFaceAFace = "2026-12-09";
-
-const JUR = "Aucun verdict juridique dans la fiche";
-const VERIFIE = "09/12";
-
-export const themesFaceAFace: ThemeFaceAFace[] = [
-  {
-    id: "retraites",
-    libelle: "Retraites",
-    points: [
-      {
-        id: "age-legal",
-        titre: "Âge légal de départ",
-        unite: "Md€ par an",
-        provisoire: true, // en attente de claude/decisions-themes.md
-        cases: {
-          "le-pen": {
-            prop: "Départ entre 60 et 62 ans selon l’âge d’entrée dans la vie active, 40 à 42 annuités, abrogation de la réforme de 2023 au 1er janvier 2028",
-            src: "Présentation du 17 nov. 2026 · Public Sénat, AFP",
-            sources: ["psr", "sudr"],
-            ann: 18.6,
-            annNote: "Coût brut en 2032, selon le RN",
-            annSources: ["psr", "sudr"],
-            eva: [],
-            jur: JUR,
-            actes: "Contre le report à 64 ans (2023) ; pour la suspension de la réforme (nov. 2025)",
-            actesSrc: "LCP, 20 mars 2023 ; LCP, 12 nov. 2025",
-            actesSources: ["lcpc", "lcps"],
-            verifie: VERIFIE,
-          },
-          melenchon: {
-            prop: "Abroger la réforme de 2023, revenir d’abord à 62 ans, puis « à terme » à 60 ans à taux plein après 40 annuités",
-            src: "Programme 2027 · L’Essentiel de l’éco",
-            sources: ["lfiSal"],
-            ann: 9,
-            annNote: "Retour à 62 ans seulement, selon LFI. Le passage à 60 ans n’est ni daté ni chiffré.",
-            annSources: ["lfiSal"],
-            eva: [],
-            jur: JUR,
-            actes: "Groupe LFI contre le report à 64 ans (2023) ; contre la suspension de la réforme (nov. 2025), jugée insuffisante",
-            actesSrc: "LCP, 20 mars 2023 ; LCP et Brut, 12 nov. 2025",
-            actesSources: ["lcpc", "lcps", "brutRet"],
-            verifie: VERIFIE,
-          },
-          glucksmann: {
-            prop: "Abroger la réforme de 2023 et fonder une nouvelle réforme sur la pénibilité, sans fixer d’âge légal",
-            src: "Public Sénat, 30 sept. 2026 · LCP",
-            sources: ["psRet", "lcpRet"],
-            eva: [],
-            jur: JUR,
-            actes: "Député européen : pas de vote sur la réforme française",
-            actesSrc: "Fiche Glucksmann, onglet Votes",
-            actesSources: [],
-            verifie: VERIFIE,
-          },
-          philippe: {
-            prop: "Rétablir la réforme de 2023, puis porter l’âge légal à 65 ans en moins de dix ans, avec 45 annuités et une part de capitalisation obligatoire",
-            src: "Public Sénat, 30 sept. 2026 · AFP, 9 déc. 2026",
-            sources: ["psRet", "bxEP"],
-            eco: 30,
-            ecoNote: "À terme, selon sa campagne. Aucune évaluation indépendante publiée.",
-            ecoSources: ["bxEP"],
-            eva: [],
-            jur: JUR,
-            actes: "Groupe Horizons contre la suspension de la réforme (nov. 2025)",
-            actesSrc: "LCP, 12 nov. 2025 ; Datan, scrutin sur la suspension",
-            actesSources: ["lcpSusp", "datSusp"],
-            verifie: VERIFIE,
-          },
-          lisnard: {
-            prop: "Âge légal porté à 65 ans et capitalisation obligatoire visant un tiers des pensions",
-            src: "Programme de déc. 2026 · The Local, 8 déc. 2026 ; AFP, 7 déc. 2026",
-            sources: ["tlDL", "dhDL"],
-            eva: [],
-            jur: JUR,
-            actes: "Jamais parlementaire : aucun vote",
-            actesSrc: "Fiche Lisnard, onglet Votes",
-            actesSources: [],
-            verifie: VERIFIE,
-          },
-        },
-      },
-    ],
-  },
-  // Thèmes sans données réelles pour les candidats : désactivés dans la liste, « à venir ».
-  { id: "sante", libelle: "Santé", points: [] },
-  { id: "energie", libelle: "Énergie", points: [] },
-];
+export const reglagesFaceAFace = {
+  /** Thèmes proposés, dans l'ordre de la liste (clés de data/fiches/referentiels.ts). */
+  themes: ["retraites", "sante", "energie"],
+  /** Programme comparé : un chiffre d'un autre programme n'est jamais mis en face (Fiches, entrée 8). */
+  programme: "2027",
+  /** Titre provisoire du point de chaque thème, en attendant claude/decisions-themes.md. */
+  titresPoints: { retraites: "Âge légal de départ" } as Record<string, string>,
+  /** Une mesure par candidat et par thème, sans sujet commun imposé (Fiches, « Couverture pour le Face-à-face »). */
+  titreParDefaut: "La mesure retenue dans chaque fiche",
+};
 
 /** Textes de la page. */
 export const textesFaceAFace = {
@@ -114,13 +28,14 @@ export const textesFaceAFace = {
   libelleTheme: "Thème",
   aVenir: "à venir",
   sansScore: "Sans score ni vainqueur",
+  jurAbsent: "Aucun verdict juridique dans la fiche",
   donneesAu: (date: string) => `Données au ${date}`,
   publies: (n: number, total: number) => `points publiés à ce jour : ${n} sur ${total}`,
   pointDeRupture: (n: number, provisoire: boolean) =>
     `Point de rupture ${n}${provisoire ? " · provisoire, en attente de la conversation Thèmes" : ""}`,
   lignes: {
     proposition: "La proposition",
-    cout: (unite: string) => `Coût annoncé → évalué (${unite})`,
+    cout: (unite?: string) => (unite ? `Coût annoncé → évalué (${unite})` : "Coût annoncé → évalué"),
     juridique: "Verdict juridique",
     ditFait: "Ce qu’il dit / ce qu’il a fait",
   },
@@ -135,6 +50,14 @@ export const textesFaceAFace = {
   ecoHorsEchelle: "Une économie annoncée n’est pas placée sur l’échelle des coûts.",
   nonChiffre: (verifie: string) => `Non chiffré à ce jour (vérifié le ${verifie})`,
   pasDePosition: (verifie: string) => `Pas de position connue (vérifié le ${verifie})`,
+  precisionSujets: "D’un candidat à l’autre, la mesure retenue peut porter sur un sujet différent.",
+  autresProgrammes: (progs: string) => `Évaluations d’anciens programmes (${progs}) : voir la fiche, elles ne sont pas comparées ici.`,
+  unitesDifferentes: "Unités différentes : pas d’échelle commune.",
+  voirMesure: "Voir la mesure dans la fiche →",
+  nombreSources: (n: number) => (n === 1 ? "1 source" : `${n} sources`),
+  aucunVote: "Aucun vote dans la fiche",
+  aucunVoteTheme: "Aucun vote sur ce thème dans la fiche",
+  ongletVotes: "Onglet Votes de la fiche →",
   ecart: "Écart factuel",
   aucunEcart: "Aucun écart relevé",
   presse: "Lectures de presse",

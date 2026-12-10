@@ -13,7 +13,8 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type {
-  Affaire, Alliance, ApportRelation, Candidat, CleSource, Declaration, DonneesRecherche, FactCheck,
+  Affaire, Alliance, ApportRelation, Candidat, ChiffreAnnonce, CleSource, Declaration, DonneesRecherche,
+  EvaluationChiffree, Evaluateur, FactCheck, ProgrammeChiffre,
   GraviteVigilance, GroupeInfluences, Mesure, NiveauPreuve, Photo, Relation, Riposte, SensVote,
   Source, TypeInfluence, Vote, VoteDetaille,
 } from "../lib/types";
@@ -65,27 +66,87 @@ const slugifier = (s: string) => sansAccents(s).toLowerCase().replace(/[^a-z0-9]
 
 /* ── Traduction des tableaux ───────────────────────────────── */
 
-function mesure(m: Brut, ou: string): Mesure {
-  verifierCles(m, ["t", "l", "f", "b", "p", "r", "j", "ctx", "pv", "eco", "ok", "ko", "s"], ou);
-  const pv = m.pv as Brut | undefined;
-  const eco = m.eco as Brut | undefined;
-  if (pv) verifierCles(pv, ["a", "x", "n"], `${ou}.pv`);
-  if (eco) verifierCles(eco, ["r", "v", "d"], `${ou}.eco`);
+const PROGRAMMES: Record<string, ProgrammeChiffre> = { "2022": "2022", "2024": "2024", "2027": "2027" };
+let THEMES: Record<string, string> = {};
+let EVALUATEURS: Record<string, unknown> = {};
+
+const nombre = (v: unknown, ou: string): number => {
+  if (typeof v !== "number" || !Number.isFinite(v)) throw new ErreurImport(`Nombre attendu dans ${ou}, reçu ${JSON.stringify(v)}`);
+  return v;
+};
+const nombreOpt = (v: unknown, ou: string) => (v == null ? undefined : nombre(v, ou));
+const dateIso = (v: unknown, ou: string): string => {
+  const d = String(v ?? "");
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(d)) throw new ErreurImport(`Date AAAA[-MM[-JJ]] attendue dans ${ou}, reçu « ${d} »`);
+  return d;
+};
+const theme = (v: unknown, ou: string): string => {
+  if (!THEMES[String(v)]) throw new ErreurImport(`Thème inconnu « ${String(v)} » dans ${ou}. Thèmes : ${Object.keys(THEMES).join(", ")}.`);
+  return String(v);
+};
+
+/** `ann` ou `eco` : coût ou économie annoncés. */
+function chiffreAnnonce(c: Brut, ou: string): ChiffreAnnonce {
+  verifierCles(c, ["v", "vApprox", "u", "portee", "auteur", "date", "dateApprox", "prog", "s"], ou);
   return {
+    valeur: nombre(c.v, `${ou}.v`),
+    approx: c.vApprox ? true : undefined,
+    unite: texte(c.u, ou),
+    portee: texte(c.portee, ou),
+    auteur: texte(c.auteur, ou),
+    date: dateIso(c.date, `${ou}.date`),
+    dateApprox: c.dateApprox ? true : undefined,
+    programme: code(PROGRAMMES, c.prog, `${ou}.prog`),
+    sources: cles(c.s),
+  };
+}
+
+function evaluationChiffree(e: Brut, ou: string): EvaluationChiffree {
+  verifierCles(e, ["v", "vApprox", "min", "max", "u", "portee", "ev", "date", "prog", "s"], ou);
+  if (!EVALUATEURS[String(e.ev)]) throw new ErreurImport(`Évaluateur inconnu « ${String(e.ev)} » dans ${ou}.`);
+  return {
+    valeur: nombre(e.v, `${ou}.v`),
+    approx: e.vApprox ? true : undefined,
+    min: nombreOpt(e.min, `${ou}.min`),
+    max: nombreOpt(e.max, `${ou}.max`),
+    unite: texte(e.u, ou),
+    portee: texte(e.portee, ou),
+    evaluateur: String(e.ev),
+    date: dateIso(e.date, `${ou}.date`),
+    programme: code(PROGRAMMES, e.prog, `${ou}.prog`),
+    sources: cles(e.s),
+  };
+}
+
+function mesure(m: Brut, ou: string): Mesure {
+  verifierCles(m, ["id", "th", "t", "l", "f", "b", "p", "r", "j", "ctx", "pv", "analyse", "ann", "eco", "eva", "verif", "ok", "ko", "s"], ou);
+  const pv = m.pv as Brut | undefined;
+  const analyse = m.analyse as Brut | undefined;
+  if (pv) verifierCles(pv, ["a", "x", "n"], `${ou}.pv`);
+  if (analyse) verifierCles(analyse, ["r", "v", "d"], `${ou}.analyse`);
+  if (m.ann && m.eco) throw new ErreurImport(`${ou} : « ann » et « eco » à la fois (l'économie se met à la place du coût).`);
+  if (typeof m.id !== "string" || !m.id) throw new ErreurImport(`Identifiant « id » manquant dans ${ou}`);
+  return {
+    id: m.id,
+    theme: theme(m.th, `${ou}.th`),
     titre: texte(m.t, ou),
     niveau: code(NIVEAUX, m.l, ou),
     chiffre: texteOpt(m.f, ou),
+    coutAnnonce: m.ann ? chiffreAnnonce(m.ann as Brut, `${ou}.ann`) : undefined,
+    economieAnnoncee: m.eco ? chiffreAnnonce(m.eco as Brut, `${ou}.eco`) : undefined,
+    evaluations: Array.isArray(m.eva) ? (m.eva as Brut[]).map((e, i) => evaluationChiffree(e, `${ou}.eva[${i}]`)) : undefined,
+    verifie: m.verif == null ? undefined : dateIso(m.verif, `${ou}.verif`),
     resume: texte(m.b, ou),
     proposition: texte(m.p, ou),
     reproche: texte(m.r, ou),
     verdictJuridique: texteOpt(m.j, ou),
     contexte: texteOpt(m.ctx, ou),
     pointDeVue: pv ? { auteur: texte(pv.a, ou), texte: texte(pv.x, ou), nuance: texteOpt(pv.n, ou) } : undefined,
-    impactEconomique: eco
+    impactEconomique: analyse
       ? {
-          retombees: texte(eco.r, ou),
-          viable: { verdict: texte((eco.v as unknown[])[0], ou), texte: texte((eco.v as unknown[])[1], ou) },
-          souhaitable: texte(eco.d, ou),
+          retombees: texte(analyse.r, ou),
+          viable: { verdict: texte((analyse.v as unknown[])[0], ou), texte: texte((analyse.v as unknown[])[1], ou) },
+          souhaitable: texte(analyse.d, ou),
         }
       : undefined,
     consensus: textes(m.ok, ou),
@@ -134,9 +195,13 @@ function voteDetaille(v: Brut, ou: string): VoteDetaille {
 }
 
 function vote(v: Brut, ou: string): Vote {
-  verifierCles(v, ["d", "t", "v", "x", "s"], ou);
+  verifierCles(v, ["th", "d", "t", "v", "x", "s", "ecart"], ou);
   const [sens, libelle, detail] = v.v as unknown[];
+  const ecart = v.ecart as Brut | undefined;
+  if (ecart) verifierCles(ecart, ["mesure", "x"], `${ou}.ecart`);
   return {
+    theme: theme(v.th, `${ou}.th`),
+    ecart: ecart ? { mesure: String(ecart.mesure), texte: texte(ecart.x, `${ou}.ecart`) } : undefined,
     date: texte(v.d, ou),
     texte: texte(v.t, ou),
     sens: code(SENS, sens, ou),
@@ -320,6 +385,8 @@ const nomVariable = (slug: string) => slug.replace(/-(\w)/g, (_, l: string) => l
 
 function ecrire() {
   const lecture = lireFiches(DOSSIER_SOURCE);
+  THEMES = lecture.themes;
+  EVALUATEURS = lecture.evaluateurs;
 
   rmSync(join(DOSSIER_DONNEES, "candidats"), { recursive: true, force: true });
   mkdirSync(join(DOSSIER_DONNEES, "candidats"), { recursive: true });
@@ -344,6 +411,27 @@ function ecrire() {
   writeFileSync(
     join(DOSSIER_DONNEES, "sources.ts"),
     `${ENTETE("Toutes les sources citées dans les fiches, par clé.")}import type { CleSource, Source } from "@/lib/types";\n\nexport const sources: Record<CleSource, Source> = ${JSON.stringify(sources, null, 2)};\n`,
+  );
+
+  // Thèmes et évaluateurs (Fiches, entrée 8).
+  const evaluateurs: Record<string, Evaluateur> = {};
+  for (const [k, e] of Object.entries(lecture.evaluateurs)) {
+    verifierCles(e, ["n", "court", "nature", "orientation", "detail", "s"], `evaluateurs.${k}`);
+    evaluateurs[k] = {
+      nom: texte(e.n, k), court: texte(e.court, k), nature: texte(e.nature, k),
+      orientation: texte(e.orientation, k), detail: texte(e.detail, k), sources: cles(e.s),
+    };
+  }
+  const themes = Object.fromEntries(Object.entries(lecture.themes).map(([k, v]) => [k, typographier(v)]));
+  writeFileSync(
+    join(DOSSIER_DONNEES, "referentiels.ts"),
+    `${ENTETE("Thèmes et évaluateurs des fiches (tables `themes` et `evaluateurs`).")}import type { Evaluateur } from "@/lib/types";
+
+/** Clés provisoires, en attendant le doc Thèmes. */
+export const themes: Record<string, string> = ${JSON.stringify(themes, null, 2)};
+
+export const evaluateurs: Record<string, Evaluateur> = ${JSON.stringify(evaluateurs, null, 2)};
+`,
   );
 
   const recherche: DonneesRecherche = {

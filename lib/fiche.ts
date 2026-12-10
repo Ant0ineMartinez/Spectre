@@ -3,6 +3,7 @@
   Règles reprises à l'identique de l'artefact Fiches (des décomptes, jamais de notes).
 */
 import { ORDRE_SECTIONS } from "@/data/fiche";
+import { sourcesDesChiffres } from "./chiffres";
 import { sources } from "@/data/fiches/sources";
 import { tonVerdict } from "./libelles";
 import type { Candidat, CleSection, CleSource } from "./types";
@@ -21,7 +22,9 @@ export function sourcesDeLaFiche(c: Candidat): CleSource[] {
     ...c.influences.flatMap((g) => g.liens),
     ...c.equipe,
   ].flatMap((x) => x.sources);
-  return [...new Set([...cles, ...c.sourcesSupplementaires])].filter((k) => sources[k]);
+  // Les sources des chiffres (`ann`, `eco`, `eva`) font partie des sources de la fiche (Fiches, entrée 8).
+  const chiffres = c.programme.flatMap(sourcesDesChiffres);
+  return [...new Set([...cles, ...chiffres, ...c.sourcesSupplementaires])].filter((k) => sources[k]);
 }
 
 /** Nombre d'éléments de chaque onglet (affiché à côté de son nom). */

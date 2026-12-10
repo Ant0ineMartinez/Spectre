@@ -1,6 +1,6 @@
 /*
   Synonymes et mots vides de la recherche « On m'a dit que », repris de l'artefact Fiches.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { DonneesRecherche } from "@/lib/types";

@@ -21,17 +21,63 @@ export type NiveauPreuve = "etabli" | "discute" | "accusation";
 
 /* ── Fiches candidats ─────────────────────────────────────── */
 
+/** Programme auquel se rapporte un chiffre (Fiches, entrée 8). */
+export type ProgrammeChiffre = "2022" | "2024" | "2027";
+
+/** Coût ou économie annoncés par le candidat (`ann`, `eco` des Fiches). */
+export type ChiffreAnnonce = {
+  valeur: number;
+  approx?: boolean;
+  /** Unité telle que donnée par la fiche (« Md€ », « Md€ par an »). */
+  unite: string;
+  /** Ce que couvre le chiffre (« coût brut en 2032 »). */
+  portee: string;
+  auteur: string;
+  date: string;
+  dateApprox?: boolean;
+  programme: ProgrammeChiffre;
+  sources: CleSource[];
+};
+
+/** Évaluation indépendante d'une mesure (`eva` des Fiches). */
+export type EvaluationChiffree = {
+  valeur: number;
+  approx?: boolean;
+  min?: number;
+  max?: number;
+  unite: string;
+  portee: string;
+  /** Clé de data/fiches/evaluateurs.ts. */
+  evaluateur: string;
+  date: string;
+  programme: ProgrammeChiffre;
+  sources: CleSource[];
+};
+
+/** Évaluateur de la table fixe des Fiches. */
+export type Evaluateur = { nom: string; court: string; nature: string; orientation: string; detail: string; sources: CleSource[] };
+
 export type Mesure = {
+  /** Identifiant stable (« rn-retraites »). */
+  id: string;
+  /** Clé de data/fiches/themes.ts. */
+  theme: string;
   titre: string;
   niveau: NiveauPreuve;
-  /** Chiffre mis en avant (ex. « 9,6 → 26,5 Md€ / an »). */
+  /** Chiffre en texte libre, pour les mesures pas encore structurées (`f`). */
   chiffre?: string;
+  coutAnnonce?: ChiffreAnnonce;
+  economieAnnoncee?: ChiffreAnnonce;
+  evaluations?: EvaluationChiffree[];
+  /** Date de dernière vérification des chiffres ; avec `evaluations: []`, « vérifiée, non chiffrée ». */
+  verifie?: string;
   resume: string;
   proposition: string;
   reproche: string;
   verdictJuridique?: string;
   contexte?: string;
   pointDeVue?: { auteur: string; texte: string; nuance?: string };
+  /** Bloc « Impact économique » (`analyse` des Fiches, ex-`eco`). */
   impactEconomique?: { retombees: string; viable: { verdict: string; texte: string }; souhaitable: string };
   consensus?: string[];
   discute?: string[];
@@ -76,6 +122,10 @@ export type SensVote = "pour" | "contre" | "divise";
 
 /** Ligne du tableau des votes. */
 export type Vote = {
+  /** Clé de data/fiches/themes.ts. */
+  theme: string;
+  /** Contradiction directe avec une mesure (rare : aucune au 10 décembre 2026). */
+  ecart?: { mesure: string; texte: string };
   date: string;
   texte: string;
   sens: SensVote;

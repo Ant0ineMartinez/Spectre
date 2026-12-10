@@ -290,7 +290,27 @@
 }
 
 .prop {
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.precision {
+  margin: -8px 0 16px;
+  font-size: 0.875rem;
+  color: var(--texte-2);
+  text-align: center;
+}
+
+.lienFiche {
+  color: var(--lien);
+}
+
+.listeActes {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--texte-2);
+}
+.listeActes li + li {
+  margin-top: 2px;
 }
 
 .source {

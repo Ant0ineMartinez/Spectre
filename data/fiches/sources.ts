@@ -1,6 +1,6 @@
 /*
   Toutes les sources citées dans les fiches, par clé.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { CleSource, Source } from "@/lib/types";
@@ -427,7 +427,7 @@ export const sources: Record<CleSource, Source> = {
     "nature": "Site d’actualité économique"
   },
   "lfiSal": {
-    "titre": "L’Essentiel de l’éco, salaire, impôts, retraite",
+    "titre": "L’Essentiel de l’éco, 28 nov. 2026",
     "url": "https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/",
     "nature": "Site d’actualité économique"
   },
@@ -1180,5 +1180,175 @@ export const sources: Record<CleSource, Source> = {
     "titre": "TF1 Info, 27 nov. 2026",
     "url": "https://www.tf1info.fr/politique/elections/presidentielle/verif-dirigee-par-david-lisnard-la-ville-de-cannes-est-elle-l-une-de-celles-qui-depensent-le-plus-pour-leur-personnel-municipal-2478602.html",
     "nature": "Cellule de fact-checking"
+  },
+  "qdmLP26": {
+    "titre": "Le Quotidien du médecin, 2 févr. 2026",
+    "url": "https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/deserts-medicaux-numerus-clausus-debureaucratisation-de-lhopital-marine-le-pen-sempare-de-la-sante",
+    "nature": "Presse médicale professionnelle"
+  },
+  "qeLP": {
+    "titre": "Assemblée nationale, question écrite de Marine Le Pen n° 12076",
+    "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE12076.pdf",
+    "nature": "Document officiel, Assemblée nationale"
+  },
+  "qdm22LP": {
+    "titre": "Le Quotidien du médecin, programme santé 2022 de Marine Le Pen",
+    "url": "https://www.lequotidiendumedecin.fr/liberal/exercice/le-pen-la-candidate-qui-ne-promet-pas-la-lune-aux-medecins-et-veut-supprimer-lame",
+    "nature": "Presse médicale professionnelle"
+  },
+  "qdmLP20": {
+    "titre": "Le Quotidien du médecin, plan santé de 20 Md€ (campagne 2022)",
+    "url": "https://infectiologie.lequotidiendumedecin.fr/hopital/politique-hospitaliere/marine-le-pen-veut-supprimer-les-ars-instaurer-un-moratoire-sur-les-fermetures-de-lits-et-eradiquer",
+    "nature": "Presse médicale professionnelle"
+  },
+  "qe11986": {
+    "titre": "Assemblée nationale, question écrite n° 11986",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE11986",
+    "nature": "Document officiel, question d’un député"
+  },
+  "senDM": {
+    "titre": "Sénat, l’essentiel sur la loi contre les déserts médicaux",
+    "url": "https://www.senat.fr/lessentiel/ppl24-605.pdf",
+    "nature": "Document officiel, Sénat"
+  },
+  "aec27": {
+    "titre": "L’Avenir en commun, édition 2027",
+    "url": "https://melenchon2027.fr/?p=26654",
+    "nature": "Programme du candidat"
+  },
+  "lfiPS": {
+    "titre": "LFI, plan thématique santé, nov. 2026",
+    "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf",
+    "nature": "Programme du candidat"
+  },
+  "qdmLFI": {
+    "titre": "Le Quotidien du médecin, le programme santé de LFI",
+    "url": "https://www.lequotidiendumedecin.fr/liberal-soins-de-ville/exercice-liberal-remunerations-hopital-ce-que-le-programme-sante-de-lfi-prevoit-pour-les-medecins",
+    "nature": "Presse médicale professionnelle"
+  },
+  "apJLM": {
+    "titre": "Acteurs publics, budget de LFI, oct. 2026",
+    "url": "https://acteurspublics.fr/articles/jean-luc-melenchon-promet-aux-fonctionnaires-une-augmentation-de-10-du-point-dindice/",
+    "nature": "Presse spécialisée, fonction publique"
+  },
+  "qdmReg": {
+    "titre": "Le Quotidien du médecin, avril 2025",
+    "url": "https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/regulation-linstallation-fragilise-yannick-neuder-consulte-le-secteur",
+    "nature": "Presse médicale professionnelle"
+  },
+  "lcpGarot": {
+    "titre": "LCP, 3 avr. 2025",
+    "url": "https://lcp.fr/actualites/deserts-medicaux-l-assemblee-nationale-vote-en-faveur-d-une-regulation-de-l-installation",
+    "nature": "Chaîne parlementaire publique"
+  },
+  "ppActe1": {
+    "titre": "Place publique, Acte I « Notre vision pour la France », juin 2025",
+    "url": "https://place-publique.eu/wp-content/uploads/2025/06/20250623_Projet_placepublique_acte1_BAT_BaDef.pdf",
+    "nature": "Projet du parti du candidat"
+  },
+  "imT2A": {
+    "titre": "Institut Montaigne, propositions santé, 28 févr. 2022",
+    "url": "https://www.institutmontaigne.org/communiques-de-presse/alerte-presse-presidentielle-sante",
+    "nature": "Think tank libéral"
+  },
+  "psT2A": {
+    "titre": "Public Sénat, la réforme de l’hôpital",
+    "url": "https://www.publicsenat.fr/actualites/politique/le-gouvernement-se-prepare-a-reparer-l-hopital-et-reformer-l-offre-de-soins-82749",
+    "nature": "Chaîne parlementaire publique"
+  },
+  "afpEPs": {
+    "titre": "AFP via Boursorama, 26 nov. 2026",
+    "url": "https://www.boursorama.com/actualite-economique/actualites/presidentielle-pour-la-sante-les-ordonnances-d-edouard-philippe-86c3d4a3d192b5379b9513c8824b541e",
+    "nature": "Dépêche reprise"
+  },
+  "wudEP": {
+    "titre": "What’s up doc, 26 nov. 2026",
+    "url": "https://www.whatsupdoc-lemag.fr/article/presidentielle-2027-une-semaine-par-en-desert-medical-14-000-medecins-formes-par-ce-que",
+    "nature": "Presse médicale"
+  },
+  "egoEP": {
+    "titre": "Egora, nov. 2026",
+    "url": "https://www.egora.fr/actus-pro/politiques/presidentielle-edouard-philippe-menace-de-reguler-linstallation-des-medecins",
+    "nature": "Presse médicale professionnelle"
+  },
+  "epEn": {
+    "titre": "Programme d’Édouard Philippe, énergie (18 nov. 2026)",
+    "url": "https://www.edouardphilippe.fr/programme/energie",
+    "nature": "Site de campagne du candidat"
+  },
+  "fiNuc": {
+    "titre": "franceinfo, les candidats et le nucléaire, déc. 2026",
+    "url": "https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html",
+    "nature": "Service public d’information"
+  },
+  "neiEPR": {
+    "titre": "Nuclear Engineering International, 2026",
+    "url": "https://www.neimagazine.com/news/france-confirms-nuclear-expansion-plan/",
+    "nature": "Presse spécialisée nucléaire, anglophone"
+  },
+  "jddNuc": {
+    "titre": "Le JDD, 9 déc. 2026",
+    "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+    "nature": "Hebdomadaire, droite"
+  },
+  "cdeLec": {
+    "titre": "AFP via Connaissance des énergies, févr. 2026",
+    "url": "https://www.connaissancedesenergies.org/afp/feuille-de-route-energetique-lecornu-va-signer-le-decret-de-publication-en-fin-de-semaine-prochaine-260207",
+    "nature": "Dépêche reprise"
+  },
+  "lerDL": {
+    "titre": "Les Énergies renouvelables, 2 nov. 2026",
+    "url": "https://www.les-energies-renouvelables.eu/article/actualites/energies/david-lisnard-devoile-sa-vision-de-lenergie-et-leolien-en-mer-en-fait-les-frais-2461/",
+    "nature": "Presse spécialisée énergie"
+  },
+  "qeAO10": {
+    "titre": "Assemblée nationale, question écrite n° 17279",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE17279",
+    "nature": "Document officiel, question d’un député UDR"
+  },
+  "sudAO10": {
+    "titre": "Sud Radio, oct. 2026",
+    "url": "https://www.sudradio.fr/sud-radio/eolien-en-mer-pourquoi-le-mega-projet-francais-ao10-suscite-la-controverse",
+    "nature": "Radio privée"
+  },
+  "lerAO10": {
+    "titre": "Les Énergies renouvelables, juin 2026",
+    "url": "https://www.les-energies-renouvelables.eu/article/actualites/energies/eolien-en-mer-la-france-engage-le-plus-grand-pari-energetique-de-son-histoire-867/",
+    "nature": "Presse spécialisée énergie"
+  },
+  "imtva24": {
+    "titre": "Institut Montaigne, TVA énergie (législatives 2024)",
+    "url": "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/baisser-la-tva-de-20-a-55-pour-les-carburants-lelectricite-le-gaz-et-le-fioul-domestique",
+    "nature": "Think tank libéral"
+  },
+  "psBercy": {
+    "titre": "Public Sénat, chiffrage de Bercy, juin 2024",
+    "url": "https://www.publicsenat.fr/actualites/politique/baisse-de-la-tva-sur-lenergie-proposee-par-le-rn-une-mesure-chiffree-a-17-milliards-selon-bercy",
+    "nature": "Chaîne parlementaire publique"
+  },
+  "imHom": {
+    "titre": "Institut Montaigne, hommage à son fondateur, nov. 2025",
+    "url": "https://institutmontaigne.org/publications/hommage-claude-bebear-fondateur-de-linstitut-montaigne",
+    "nature": "Publication de l’Institut Montaigne"
+  },
+  "imFin": {
+    "titre": "data.gouv.fr, présentation de l’Institut Montaigne",
+    "url": "https://www.data.gouv.fr/organizations/institut-montaigne/reuses",
+    "nature": "Plateforme publique"
+  },
+  "btNuc": {
+    "titre": "Banque des territoires, 21 mars 2023",
+    "url": "https://www.banquedesterritoires.fr/relance-du-nucleaire-les-deputes-adoptent-le-projet-de-loi-ampute-de-la-reforme-de-la-surete",
+    "nature": "Média de la Caisse des dépôts"
+  },
+  "btGarot": {
+    "titre": "Banque des territoires, avril 2025",
+    "url": "https://www.banquedesterritoires.fr/deserts-medicaux-la-regulation-de-linstallation-des-medecins-passe-un-cap-lassemblee",
+    "nature": "Média de la Caisse des dépôts"
+  },
+  "btGarot2": {
+    "titre": "Banque des territoires, mai 2025",
+    "url": "https://www.banquedesterritoires.fr/deserts-medicaux-chacun-sa-proposition",
+    "nature": "Média de la Caisse des dépôts"
   }
 };

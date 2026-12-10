@@ -1,6 +1,6 @@
 /*
   Fiche Glucksmann.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -80,6 +80,8 @@ export const glucksmann: Candidat = {
   ],
   "programme": [
     {
+      "id": "rg-csg-heritages",
+      "theme": "pouvoir-achat",
       "titre": "Salaires : moins de CSG, taxe sur les méga-héritages",
       "niveau": "discute",
       "chiffre": "+85 à 150 € net / mois",
@@ -102,6 +104,8 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "id": "rg-regularisation",
+      "theme": "immigration",
       "titre": "Régulariser les travailleurs sans papiers",
       "niveau": "etabli",
       "chiffre": "≈ 300 000 personnes",
@@ -122,6 +126,8 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "id": "rg-proportionnelle",
+      "theme": "institutions",
       "titre": "Proportionnelle, dissolution, fin du 49.3",
       "niveau": "discute",
       "resume": "Changer le mode de scrutin, puis dissoudre l’Assemblée après son élection. Fin du 49.3 et référendum d’initiative citoyenne.",
@@ -141,6 +147,8 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "id": "rg-defense-europeenne",
+      "theme": "international",
       "titre": "Défense européenne : 500 Md€ d’emprunt commun",
       "niveau": "discute",
       "chiffre": "500 Md€",
@@ -158,8 +166,12 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "id": "rg-retraites",
+      "theme": "retraites",
       "titre": "Retraites : abroger, sans fixer d’âge",
       "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Il veut abroger la réforme de 2023 et miser sur la pénibilité, sans dire quel âge légal il retiendrait.",
       "proposition": "Abroger la réforme de 2023 et fonder une nouvelle réforme « sur la pénibilité ». Cesser de se focaliser sur le seul âge légal, mieux prendre en compte les carrières hachées, rapprocher les régimes.",
       "reproche": "Public Sénat relève qu’il évite de répondre sur l’âge de départ, comme Gabriel Attal. Ni le coût ni le financement ne sont précisés.",
@@ -175,8 +187,12 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "id": "rg-nucleaire-renouvelables",
+      "theme": "energie",
       "titre": "Garder le nucléaire, doubler les renouvelables",
       "niveau": "etabli",
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Doubler la capacité renouvelable d’ici 2035 sans sortir du nucléaire, une sortie qu’il juge « irréaliste et suicidaire ».",
       "proposition": "Programme écologique présenté le 9 novembre 2026 : doubler les capacités renouvelables françaises d’ici 2035 et conserver le nucléaire. À l’échelle européenne : un emprunt commun sans montant précisé, une taxe sur les superprofits pétroliers et gaziers, un mécanisme carbone aux frontières renforcé.",
       "reproche": "Le coût n’est pas chiffré. Sa défense du nucléaire le sépare des Écologistes, désormais alliés à LFI.",
@@ -189,6 +205,28 @@ export const glucksmann: Candidat = {
       "sources": [
         "tleRG",
         "psNuc"
+      ]
+    },
+    {
+      "id": "rg-tarification-hopital",
+      "theme": "sante",
+      "titre": "Hôpital : en finir avec la tarification à l’acte",
+      "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Remplacer la tarification à l’acte de l’hôpital par un financement global, territorial et pluriannuel. Non chiffré ; programme complet attendu en janvier 2027.",
+      "proposition": "Contrer la financiarisation du système de santé et en finir avec la tarification à l’acte à l’hôpital, au profit d’un financement global, territorial et pluriannuel (projet de Place publique, juin 2025). Son programme présidentiel complet est attendu en janvier 2027.",
+      "reproche": "Le système de remplacement n’est pas détaillé. En 2022, l’Institut Montaigne jugeait la même mesure, proposée alors par Marine Le Pen et Yannick Jadot, sans incidence financière directe, mais relevait un risque de décalage entre les ressources et les dépenses des hôpitaux.",
+      "consensus": [
+        "La tarification à l’activité est critiquée de longue date, y compris par Emmanuel Macron, qui promettait d’en limiter la part."
+      ],
+      "discute": [
+        "Pour ses soutiens, la fin de la « course aux volumes ». Pour ses critiques, un financement global peut figer les budgets et réduire l’incitation à soigner plus."
+      ],
+      "sources": [
+        "ppActe1",
+        "imT2A",
+        "psT2A"
       ]
     }
   ],
@@ -277,6 +315,7 @@ export const glucksmann: Candidat = {
   "votesDetailles": [],
   "votes": [
     {
+      "theme": "immigration",
       "date": "10 avr. 2024",
       "texte": "Pacte européen sur la migration et l’asile",
       "sens": "contre",
@@ -289,6 +328,7 @@ export const glucksmann: Candidat = {
       ]
     },
     {
+      "theme": "international",
       "date": "21 janv. 2026",
       "texte": "Saisine de la Cour de justice de l’UE sur l’accord UE-Mercosur",
       "sens": "pour",

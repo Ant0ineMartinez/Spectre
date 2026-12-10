@@ -1,6 +1,6 @@
 /*
   Fiche Mélenchon.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796808815-3cc6).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -90,6 +90,8 @@ export const melenchon: Candidat = {
   ],
   "programme": [
     {
+      "id": "lfi-smic",
+      "theme": "pouvoir-achat",
       "titre": "Smic à 1 700 € net",
       "niveau": "discute",
       "chiffre": "≈ +220 € net / mois",
@@ -108,9 +110,37 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-retraites",
+      "theme": "retraites",
       "titre": "Retraite à 62 puis 60 ans",
       "niveau": "discute",
-      "chiffre": "71,5 → 85,8 Md€ / an",
+      "coutAnnonce": {
+        "valeur": 9,
+        "unite": "Md€",
+        "portee": "retour à 62 ans seulement",
+        "auteur": "La France insoumise",
+        "date": "2026-11-28",
+        "programme": "2027",
+        "sources": [
+          "lfiSal"
+        ]
+      },
+      "evaluations": [
+        {
+          "valeur": 85.8,
+          "min": 36,
+          "max": 112.8,
+          "unite": "Md€ par an",
+          "portee": "retour à 60 ans, programme 2022 (71,5 Md€ annoncés alors)",
+          "evaluateur": "im",
+          "date": "2022",
+          "programme": "2022",
+          "sources": [
+            "imrJ"
+          ]
+        }
+      ],
+      "verifie": "2026-12-10",
       "resume": "Retour à 62 ans d’abord, puis 60 ans à taux plein après 40 annuités. En 2022, un coût évalué à 85,8 Md€ par an ; la version 2027 n’est ni datée ni chiffrée.",
       "proposition": "Abroger la réforme de 2023 et revenir d’abord à 62 ans (coût annoncé : 9 Md€), puis rétablir « à terme » la retraite à 60 ans à taux plein après 40 années de cotisation. Aucune pension sous le Smic pour une carrière complète, minimum vieillesse au seuil de pauvreté, suppression de la décote. Financement annoncé : supprimer les avantages fiscaux de l’épargne retraite par capitalisation.",
       "reproche": "En 2022, LFI chiffrait le retour à 60 ans à 71,5 Md€ par an, l’Institut Montaigne à 85,8 Md€. Pour 2027, les documents publiés ne donnent ni date ni coût.",
@@ -136,6 +166,8 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-isf-tranches",
+      "theme": "budget",
       "titre": "ISF, 14 tranches, héritage plafonné",
       "niveau": "discute",
       "chiffre": "54 Md€ attendus",
@@ -156,6 +188,8 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-budget-2027",
+      "theme": "budget",
       "titre": "Budget 2027 et coût global",
       "niveau": "discute",
       "chiffre": "106,4 Md€ de recettes",
@@ -185,6 +219,8 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-otan",
+      "theme": "international",
       "titre": "Sortie de l’OTAN",
       "niveau": "discute",
       "resume": "Quitter tout de suite le commandement intégré de l’OTAN, puis l’Alliance elle-même, étape par étape.",
@@ -204,6 +240,8 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-sixieme-republique",
+      "theme": "institutions",
       "titre": "6e République par référendum",
       "niveau": "discute",
       "resume": "Un référendum direct pour lancer une Assemblée constituante, la proportionnelle et la fin du 49.3.",
@@ -223,8 +261,12 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "id": "lfi-ecologie-nucleaire",
+      "theme": "energie",
       "titre": "Écologie : objectifs repoussés",
       "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
       "resume": "Sortie progressive du nucléaire et 100 % d’énergies renouvelables « au plus tard en 2060 », contre 2050 dans le programme de 2022.",
       "proposition": "« Règle verte » : ne pas prélever plus que ce que la nature peut reconstituer. Baisse de 65 % des gaz à effet de serre d’ici 2033 (2030 en 2022), 100 % d’énergies renouvelables au plus tard en 2060 (2050 en 2022). Service civique écologique obligatoire payé au Smic. Interdiction des vols de nuit de 23 h à 6 h.",
       "reproche": "Les échéances ont reculé de 3 à 10 ans par rapport à 2022. La sortie du nucléaire est contestée par ceux qui y voient la principale source d’électricité bas carbone du pays.",
@@ -237,6 +279,31 @@ export const melenchon: Candidat = {
       "sources": [
         "lcpP",
         "essProg"
+      ]
+    },
+    {
+      "id": "lfi-centres-de-sante",
+      "theme": "sante",
+      "titre": "Centres de santé publics et régulation de l’installation",
+      "niveau": "discute",
+      "evaluations": [],
+      "verifie": "2026-12-10",
+      "resume": "Des médecins salariés dans des centres de santé publics, l’installation des médecins régulée et le « 100 % Sécu ». Non chiffré.",
+      "proposition": "Mailler le territoire de centres de santé publics, où les médecins sont salariés, et de maisons de santé pluriprofessionnelles ; recruter des médecins publics ; réguler l’installation des médecins ; mettre fin aux dépassements d’honoraires ; rembourser les soins à 100 % par la Sécurité sociale (« 100 % Sécu »). Plan thématique santé publié en novembre 2026. Dans son budget présenté le 14 octobre 2026, LFI prévoit aussi 3 Md€ de plus pour les hôpitaux.",
+      "reproche": "Le coût des centres de santé et du « 100 % Sécu » n’est pas chiffré dans les documents consultés, et aucune évaluation indépendante n’a été publiée. Les organisations de médecins libéraux s’opposent à toute régulation de l’installation.",
+      "consensus": [
+        "La régulation de l’installation a été votée par l’Assemblée en avril 2025 (155 voix contre 85), contre l’avis du gouvernement."
+      ],
+      "discute": [
+        "Pour LFI, la santé doit redevenir un service public de proximité. Pour ses critiques, une étatisation coûteuse de la médecine de ville."
+      ],
+      "sources": [
+        "aec27",
+        "lfiPS",
+        "qdmLFI",
+        "apJLM",
+        "qdmReg",
+        "lcpGarot"
       ]
     }
   ],
@@ -452,6 +519,7 @@ export const melenchon: Candidat = {
   "votesDetailles": [],
   "votes": [
     {
+      "theme": "retraites",
       "date": "Févr.-mars 2023",
       "texte": "Réforme des retraites (report à 64 ans)",
       "sens": "contre",
@@ -463,6 +531,19 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "theme": "energie",
+      "date": "21 mars 2023",
+      "texte": "Loi d’accélération du nucléaire (1re lecture)",
+      "sens": "contre",
+      "libelle": "Contre",
+      "detail": "Avec les socialistes et les écologistes",
+      "lecture": "Cohérent avec la sortie du nucléaire de son programme.",
+      "sources": [
+        "btNuc"
+      ]
+    },
+    {
+      "theme": "immigration",
       "date": "19 déc. 2023",
       "texte": "Loi immigration (texte de la commission mixte paritaire)",
       "sens": "contre",
@@ -475,6 +556,7 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "theme": "societe",
       "date": "30 janv. 2024",
       "texte": "IVG dans la Constitution",
       "sens": "pour",
@@ -486,6 +568,7 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "theme": "international",
       "date": "12 mars 2024",
       "texte": "Accord de sécurité France-Ukraine",
       "sens": "contre",
@@ -498,6 +581,7 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "theme": "societe",
       "date": "27 mai 2025",
       "texte": "Droit à l’aide à mourir (1re lecture)",
       "sens": "pour",
@@ -509,6 +593,7 @@ export const melenchon: Candidat = {
       ]
     },
     {
+      "theme": "retraites",
       "date": "12 nov. 2025",
       "texte": "Suspension de la réforme des retraites (budget de la Sécu 2026)",
       "sens": "contre",

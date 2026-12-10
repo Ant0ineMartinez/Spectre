@@ -700,6 +700,23 @@ a.navCandidat:hover {
   line-height: 1.15;
 }
 
+.legendeChiffre {
+  margin: 4px 0 0 !important;
+  font-size: 14px;
+  color: var(--texte-2);
+}
+
+.lesChiffres ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.lesChiffres small {
+  color: var(--texte-3);
+}
+
 .resume {
   font-size: 17px;
   font-weight: 500;
@@ -1710,4 +1727,13 @@ a.navCandidat:hover {
   .tuile:hover {
     transform: none;
   }
+}
+
+.ecartVote {
+  margin: 6px 0 0 !important;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fbe6c2;
+  color: #6e4200;
+  font-size: 14px;
 }

@@ -323,6 +323,12 @@ export function SectionVotes({ c }: Props) {
                 </td>
                 <td data-l={t.colonneLecture}>
                   {v.lecture}
+                  {/* Prévu par les Fiches (entrée 8) : seulement si le vote contredit directement une mesure. */}
+                  {v.ecart ? (
+                    <p className={styles.ecartVote}>
+                      <b>{t.ecart}</b> {v.ecart.texte}
+                    </p>
+                  ) : null}
                   <ListeSources cles={v.sources} />
                 </td>
               </tr>

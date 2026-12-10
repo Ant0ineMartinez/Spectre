@@ -19,12 +19,14 @@ export type LectureFiches = {
   noms: Record<string, string[]>;
   nomsExtra: string[];
   synonymes: string[][];
+  themes: Record<string, string>;
+  evaluateurs: Record<string, Brut>;
   sources: Record<string, { n: string; u: string; o: string }>;
   candidats: Record<string, Brut>;
   motsVides: string[];
 };
 
-const CLES_FICHES = ["maj", "ordre", "avenir", "slug", "noms", "nomsExtra", "synonymes", "sources", "candidats"];
+const CLES_FICHES = ["maj", "ordre", "avenir", "slug", "noms", "nomsExtra", "synonymes", "themes", "evaluateurs", "sources", "candidats"];
 
 export function lireFiches(dossier: string): LectureFiches {
   const code = readFileSync(join(dossier, "data", "candidats.js"), "utf8");
@@ -51,6 +53,8 @@ export function lireFiches(dossier: string): LectureFiches {
     noms: F.noms as Record<string, string[]>,
     nomsExtra: (F.nomsExtra as string[]) ?? [],
     synonymes: F.synonymes as string[][],
+    themes: (F.themes as Record<string, string>) ?? {},
+    evaluateurs: (F.evaluateurs as Record<string, Brut>) ?? {},
     sources: F.sources as LectureFiches["sources"],
     candidats: F.candidats as Record<string, Brut>,
     motsVides,

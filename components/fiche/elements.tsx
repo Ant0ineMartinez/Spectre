@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import { texteFiche } from "@/data/fiche";
 import { sources } from "@/data/fiches/sources";
 import { NIVEAUX_PREUVE } from "@/lib/libelles";
+import { chiffrePrincipal, lignesChiffres } from "@/lib/chiffres";
+import { dateLongue } from "@/lib/fiche";
 import type { Alliance, CleSource, Mesure, NiveauPreuve, VoteDetaille } from "@/lib/types";
 import styles from "./fiche.module.css";
 
@@ -67,16 +69,53 @@ function VerdictJuridique({ texte }: { texte?: string }) {
   );
 }
 
+/** Bloc repliable « Les chiffres » : auteur, orientation, date, programme, sources, vérification. */
+function LesChiffres({ m }: { m: Mesure }) {
+  const lignes = lignesChiffres(m);
+  if (!lignes.length && !m.verifie) return null;
+  return (
+    <Deplier titre={t.lesChiffres}>
+      <div className={styles.lesChiffres}>
+        {lignes.length ? (
+          <ul>
+            {lignes.map((l, i) => (
+              <li key={i}>
+                <b>{l.genre} :</b> {l.texte}
+                <br />
+                <small>
+                  {l.auteur} · {l.date} · programme {l.programme}
+                </small>
+                <ListeSources cles={l.sources} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>{t.aucunChiffre}</p>
+        )}
+        {m.verifie ? <p className={styles.nuance}>{t.verifieLe(dateLongue(m.verifie))}</p> : null}
+      </div>
+    </Deplier>
+  );
+}
+
 /** Mesure du programme : l'essentiel visible, la proposition et le détail repliés. */
 export function CarteMesure({ m }: { m: Mesure }) {
   const [ouvert, setOuvert] = useState(false);
+  const structure = chiffrePrincipal(m);
   return (
     <article className={styles.carte}>
       <div className={styles.carteTete}>
         <h3>{m.titre}</h3>
         <BadgePreuve niveau={m.niveau} />
       </div>
-      {m.chiffre ? <div className={styles.chiffre}>{m.chiffre}</div> : null}
+      {m.chiffre ? (
+        <div className={styles.chiffre}>{m.chiffre}</div>
+      ) : structure ? (
+        <div>
+          <div className={styles.chiffre}>{structure.principal}</div>
+          <p className={styles.legendeChiffre}>{structure.legende}</p>
+        </div>
+      ) : null}
       <p className={styles.resume}>{m.resume || m.reproche}</p>
       <VerdictJuridique texte={m.verdictJuridique} />
       <details className={styles.detail} onToggle={(e) => setOuvert(e.currentTarget.open)}>
@@ -89,6 +128,7 @@ export function CarteMesure({ m }: { m: Mesure }) {
           <p>
             <b className={styles.etiquette}>{t.reproche}</b> {m.reproche}
           </p>
+          <LesChiffres m={m} />
           {m.impactEconomique ? (
             <Deplier titre={t.impact}>
               <div className={styles.impact}>
