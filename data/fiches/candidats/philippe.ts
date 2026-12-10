@@ -1,6 +1,6 @@
 /*
   Fiche Philippe.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -78,6 +78,116 @@ export const philippe: Candidat = {
     "pt",
     "polEP"
   ],
+  "synthese": {
+    "intro": "Ses « propositions phares », telles que les présente son site de campagne (mis à jour le 30 novembre 2026), dans son ordre, sans évaluation : les critiques sont dans les mesures discutées. Ses thèmes hors des 14 thèmes communs (protection de l’enfance, handicap, intelligence artificielle, outre-mer) ne sont pas repris ici.",
+    "verifie": "2026-12-10",
+    "points": [
+      {
+        "theme": "securite",
+        "titre": "Narcotrafic et peines planchers",
+        "texte": "État d’urgence contre le narcotrafic, pouvoir de police renforcé des maires, retour des peines planchers et 30 000 places de prison pour les peines courtes.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "immigration",
+        "titre": "Immigration légale divisée par deux",
+        "texte": "Moratoire sur le regroupement familial et dénonciation de l’accord de 1968 avec l’Algérie.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "international",
+        "titre": "Service national et soutien à l’Ukraine",
+        "texte": "Une loi de « massification » des armées, le rétablissement d’un service national obligatoire et universel, un soutien « inébranlable » à l’Ukraine.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "travail",
+        "titre": "Libérer l’organisation du travail",
+        "texte": "Sortir du cadre des 35 heures, mettre fin à « l’open bar » des arrêts maladie, développer l’apprentissage.",
+        "sources": [
+          "epSite",
+          "dhEP"
+        ],
+        "mesure": "ep-trente-cinq-heures"
+      },
+      {
+        "theme": "budget",
+        "titre": "Règle d’or et aucun nouvel impôt",
+        "texte": "Une règle d’or adoptée par référendum, un déficit ramené sous 2,5 % du PIB, aucun nouvel impôt pendant cinq ans et 50 Md€ d’impôts de production en moins.",
+        "sources": [
+          "epSite",
+          "epProg"
+        ],
+        "mesure": "ep-economies-regle-or"
+      },
+      {
+        "theme": "retraites",
+        "titre": "Départ à 65 ans",
+        "texte": "Avec 45 ans de cotisation, un départ plus précoce pour un tiers des Français et une capitalisation collective pour tous.",
+        "sources": [
+          "epSite"
+        ],
+        "mesure": "ep-retraites"
+      },
+      {
+        "theme": "education",
+        "titre": "+20 % pour les professeurs",
+        "texte": "Hausse de 20 % du salaire des enseignants, un statut d’école publique autonome, des classes de maternelle plus petites.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "societe",
+        "titre": "350 € d’allocation dès le 1er enfant",
+        "texte": "Zéro impôt pour les classes moyennes pendant les trois premières années de l’enfant et un prêt à taux zéro à chaque naissance.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "sante",
+        "titre": "Une semaine par an en zone sous-dotée",
+        "texte": "Chaque médecin déployé une semaine par an là où les soignants manquent, une politique de prévention pour les femmes et les enfants, de nouvelles obligations vaccinales.",
+        "sources": [
+          "epSite"
+        ],
+        "mesure": "ep-deserts-medicaux"
+      },
+      {
+        "theme": "logement",
+        "titre": "Pas de « frais de notaire » avant 35 ans",
+        "texte": "Pour un premier achat, et un moratoire de cinq ans sur les normes de construction et d’habitation.",
+        "sources": [
+          "epSite"
+        ]
+      },
+      {
+        "theme": "energie",
+        "titre": "Relance du nucléaire",
+        "texte": "Huit réacteurs EPR de plus que les six prévus, une électricité moins chère pour les industriels, un soutien au véhicule électrique d’occasion.",
+        "sources": [
+          "epSite",
+          "epEn"
+        ],
+        "mesure": "ep-nucleaire"
+      },
+      {
+        "theme": "ecologie",
+        "titre": "Un plan de sécurité climatique",
+        "texte": "Climatisation et rénovation des bâtiments publics, meilleur stockage et réutilisation de l’eau.",
+        "sources": [
+          "epSite"
+        ]
+      }
+    ]
+  },
   "programme": [
     {
       "id": "ep-retraites",

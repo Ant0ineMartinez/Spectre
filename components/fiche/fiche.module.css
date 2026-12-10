@@ -1737,3 +1737,79 @@ a.navCandidat:hover {
   color: #6e4200;
   font-size: 14px;
 }
+
+/* ── Son programme en bref (Fiches, entrée 10) ── */
+
+.enBref {
+  margin: 28px 0 8px;
+}
+
+.enBref h2 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.enBrefListe {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+}
+
+.enBrefListe > li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.enBrefListe p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.enBrefTheme {
+  padding-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-3);
+}
+
+.enBrefPied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+.enBrefPied a {
+  color: var(--texte-3);
+}
+
+.enBrefPied .enBrefLien {
+  color: var(--lien);
+  font-weight: 600;
+}
+
+.enBrefVerif {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--texte-3);
+}
+
+@media (max-width: 640px) {
+  .enBrefListe > li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Carte visée par « Voir la mesure discutée » : son titre reste sous la barre d'onglets collée. */
+.carte[id] {
+  scroll-margin-top: 72px;
+}

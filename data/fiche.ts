@@ -34,6 +34,11 @@ export const sectionsFiche: Record<CleSection, { onglet: string; titre: string; 
 export const texteFiche = {
   navigation: { titre: "Candidats", aVenir: "à venir", sections: "Sections de la fiche" },
   donneesArretees: "Données arrêtées au",
+  enBref: {
+    titre: "Son programme en bref",
+    voirMesure: "Voir la mesure discutée →",
+    verifieLe: (date: string) => `Vérifié le ${date}.`,
+  },
   tableau: {
     titre: "La fiche en un coup d’œil",
     sousTitre: "Des décomptes, pas des notes. Cliquer sur une tuile ouvre la section.",

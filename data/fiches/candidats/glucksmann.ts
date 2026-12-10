@@ -1,6 +1,6 @@
 /*
   Fiche Glucksmann.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -78,6 +78,88 @@ export const glucksmann: Candidat = {
     "pt",
     "polRG"
   ],
+  "synthese": {
+    "intro": "Programme complet attendu en janvier 2027. Voici les mesures qu’il met en avant, d’après son premier meeting (Paris, 6 décembre 2026), son volet écologique de novembre 2026 et le projet de Place publique (juin 2025), sans évaluation : les critiques sont dans les mesures discutées.",
+    "verifie": "2026-12-10",
+    "points": [
+      {
+        "theme": "pouvoir-achat",
+        "titre": "+85 à 150 € net par mois",
+        "texte": "Pour les salariés qui gagnent moins de 4 000 €, dès le 1er septembre 2027, financés par une taxe sur les « méga-héritages ».",
+        "sources": [
+          "enRG",
+          "f24RG"
+        ],
+        "mesure": "rg-csg-heritages"
+      },
+      {
+        "theme": "institutions",
+        "titre": "Proportionnelle et fin du 49.3",
+        "texte": "La proportionnelle instaurée avant toute dissolution, la fin du 49.3 avec un vote de confiance obligatoire, des référendums d’initiative citoyenne et délibératifs.",
+        "sources": [
+          "enRG",
+          "ofRG"
+        ],
+        "mesure": "rg-proportionnelle"
+      },
+      {
+        "theme": "budget",
+        "titre": "Pas de dette supplémentaire",
+        "texte": "Chaque mesure financée, sur une « trajectoire budgétaire sérieuse » ; chiffrage complet promis pour janvier 2027.",
+        "sources": [
+          "enRG",
+          "ofRG"
+        ]
+      },
+      {
+        "theme": "travail",
+        "titre": "État d’urgence industrielle",
+        "texte": "Relocaliser des usines et durcir la riposte à la concurrence chinoise jugée déloyale.",
+        "sources": [
+          "enRG"
+        ]
+      },
+      {
+        "theme": "retraites",
+        "titre": "Une réforme des retraites « juste »",
+        "texte": "Abroger la réforme de 2023 et en bâtir une autre fondée sur la pénibilité, sans fixer d’âge légal.",
+        "sources": [
+          "ofRG",
+          "psRet"
+        ],
+        "mesure": "rg-retraites"
+      },
+      {
+        "theme": "sante",
+        "titre": "Hôpital : fin de la tarification à l’acte",
+        "texte": "Un financement global, territorial et pluriannuel des hôpitaux contre la « financiarisation » de la santé.",
+        "sources": [
+          "ppActe1"
+        ],
+        "mesure": "rg-tarification-hopital"
+      },
+      {
+        "theme": "energie",
+        "titre": "Renouvelables doublées, nucléaire gardé",
+        "texte": "Doubler les capacités renouvelables d’ici 2035 sans sortir du nucléaire.",
+        "sources": [
+          "tleRG",
+          "psNuc"
+        ],
+        "mesure": "rg-nucleaire-renouvelables"
+      },
+      {
+        "theme": "international",
+        "titre": "Une Europe souveraine",
+        "texte": "Un « pacte de souveraineté » européen face aux États-Unis, à la Chine et à la Russie, le soutien à l’Ukraine maintenu, une défense européenne financée par un emprunt commun de 500 Md€.",
+        "sources": [
+          "enRG",
+          "tleRG"
+        ],
+        "mesure": "rg-defense-europeenne"
+      }
+    ]
+  },
   "programme": [
     {
       "id": "rg-csg-heritages",

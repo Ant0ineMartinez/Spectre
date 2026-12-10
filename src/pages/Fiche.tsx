@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { mouvementReduit } from "@/lib/mouvement";
 import {
   SectionAffaires,
   SectionAlliances,
@@ -13,6 +14,7 @@ import {
 } from "@/components/fiche/sections";
 import { NavCandidats, Onglets } from "@/components/fiche/navigation";
 import { EnTeteFiche, RechercheFiche, TableauDeBord } from "@/components/fiche/tete";
+import { ProgrammeEnBref } from "@/components/fiche/ProgrammeEnBref";
 import styles from "@/components/fiche/fiche.module.css";
 import { ORDRE_SECTIONS, sectionsFiche, texteFiche } from "@/data/fiche";
 import { fiches, importFiches } from "@/data/fiches";
@@ -44,7 +46,6 @@ const CHAPEAUX: Partial<Record<CleSection, keyof Candidat["chapeaux"]>> = {
   factchecks: "factchecks",
 };
 
-const mouvementReduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Fiche({ slug, section }: { slug: string; section?: string }) {
   const c = fiches.find((f) => f.slug === slug);
@@ -94,6 +95,8 @@ export function Fiche({ slug, section }: { slug: string; section?: string }) {
           <p className={styles.sousTitreTableau}>{texteFiche.tableau.sousTitre}</p>
           <TableauDeBord tuiles={tuiles} actif={actif} ouvrir={ouvrirSection} />
         </div>
+
+        <ProgrammeEnBref c={c} />
 
         <RechercheFiche c={c} ouvrir={ouvrirSection} />
 

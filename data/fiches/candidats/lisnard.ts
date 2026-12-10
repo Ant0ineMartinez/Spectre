@@ -1,6 +1,6 @@
 /*
   Fiche Lisnard.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -79,6 +79,120 @@ export const lisnard: Candidat = {
     "polDL",
     "tf1Can"
   ],
+  "synthese": {
+    "intro": "Son programme, publié début décembre 2026 sur le site de Nouvelle Énergie, résumé par thème d’après la presse, sans évaluation : les critiques sont dans les mesures discutées. Son chiffrage précis est promis pour janvier 2027.",
+    "verifie": "2026-12-10",
+    "points": [
+      {
+        "theme": "budget",
+        "titre": "200 Md€ d’économies en cinq ans",
+        "texte": "80 Md€ dès la première année, 400 000 à 450 000 postes de fonctionnaires en moins, 1 200 agences de l’État supprimées, dont les agences régionales de santé ; la plupart des impôts nouveaux exclus.",
+        "sources": [
+          "tlDL",
+          "eeDL"
+        ],
+        "mesure": "dl-economies"
+      },
+      {
+        "theme": "pouvoir-achat",
+        "titre": "Moins d’impôts sur le travail",
+        "texte": "Baisse des impôts et cotisations des actifs, fin des droits de succession entre parents et enfants.",
+        "sources": [
+          "tlDL"
+        ]
+      },
+      {
+        "theme": "retraites",
+        "titre": "Retraite à 65 ans et capitalisation",
+        "texte": "Âge légal à 65 ans et bascule vers des régimes par capitalisation obligatoires, financés par salariés et employeurs.",
+        "sources": [
+          "tlDL",
+          "dhDL"
+        ],
+        "mesure": "dl-retraites"
+      },
+      {
+        "theme": "sante",
+        "titre": "Assurance maladie en concurrence",
+        "texte": "Des assureurs en concurrence sur un panier de soins obligatoire, l’aide médicale d’État limitée aux urgences vitales, une allocation sociale unique plafonnée.",
+        "sources": [
+          "dhDL",
+          "tlDL"
+        ],
+        "mesure": "dl-secu-concurrence"
+      },
+      {
+        "theme": "travail",
+        "titre": "Deux fois moins de normes",
+        "texte": "Charges administratives divisées par deux pour les entreprises et les particuliers, Code du travail allégé.",
+        "sources": [
+          "tlDL"
+        ]
+      },
+      {
+        "theme": "institutions",
+        "titre": "Septennat et référendums",
+        "texte": "Des référendums réguliers à la suisse, dont la possibilité de passer outre la Cour européenne des droits de l’homme, et plus de pouvoirs aux élus locaux.",
+        "sources": [
+          "tlDL",
+          "eeDL"
+        ],
+        "mesure": "dl-septennat-referendums"
+      },
+      {
+        "theme": "immigration",
+        "titre": "Titres de séjour divisés par huit",
+        "texte": "Des quotas, des visas de travail limités aux métiers en pénurie, le séjour irrégulier redevenu un délit, le statut vérifié dans les hôpitaux et les services publics.",
+        "sources": [
+          "tlDL"
+        ],
+        "mesure": "dl-immigration-prestations"
+      },
+      {
+        "theme": "securite",
+        "titre": "Des peines plus lourdes",
+        "texte": "Des juges dotés de pouvoirs de sanction plus sévères, plus de policiers, une unité nationale contre l’immigration illégale et les trafics.",
+        "sources": [
+          "tlDL"
+        ]
+      },
+      {
+        "theme": "education",
+        "titre": "Liberté scolaire",
+        "texte": "Des programmes plus libres centrés sur le français, les maths et les langues, le libre choix de l’école, l’apprentissage développé.",
+        "sources": [
+          "tlDL"
+        ],
+        "mesure": "dl-ecole-cheque"
+      },
+      {
+        "theme": "energie",
+        "titre": "Le nucléaire plutôt que l’éolien en mer",
+        "texte": "Le nucléaire comme base d’une électricité décarbonée et le refus de financer l’appel d’offres éolien en mer AO10.",
+        "sources": [
+          "tlDL",
+          "lerDL"
+        ],
+        "mesure": "dl-eolien-en-mer"
+      },
+      {
+        "theme": "international",
+        "titre": "Ukraine et défense",
+        "texte": "Le soutien à l’Ukraine maintenu, la défense parmi les missions prioritaires de l’État, une coopération européenne contre l’immigration illégale.",
+        "sources": [
+          "tlDL"
+        ]
+      },
+      {
+        "theme": "societe",
+        "titre": "Quotient familial relevé",
+        "texte": "Un avantage fiscal plus généreux pour les parents, pour encourager les familles nombreuses.",
+        "sources": [
+          "tlDL"
+        ]
+      }
+    ]
+  },
   "programme": [
     {
       "id": "dl-economies",

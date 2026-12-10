@@ -1,6 +1,6 @@
 /*
   Thèmes et évaluateurs des fiches (tables `themes` et `evaluateurs`).
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Evaluateur } from "@/lib/types";
@@ -17,7 +17,10 @@ export const themes: Record<string, string> = {
   "international": "International et défense",
   "travail": "Travail",
   "education": "Éducation",
-  "societe": "Société"
+  "societe": "Société",
+  "securite": "Sécurité et justice",
+  "ecologie": "Écologie",
+  "logement": "Logement"
 };
 
 export const evaluateurs: Record<string, Evaluateur> = {

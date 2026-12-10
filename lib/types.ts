@@ -54,6 +54,13 @@ export type EvaluationChiffree = {
   sources: CleSource[];
 };
 
+/** Bloc « Son programme en bref » (`synthese` des Fiches) : jamais indexé par « On m'a dit que ». */
+export type Synthese = {
+  intro: string;
+  verifie: string;
+  points: { theme: string; titre: string; texte: string; sources: CleSource[]; mesure?: string }[];
+};
+
 /** Évaluateur de la table fixe des Fiches. */
 export type Evaluateur = { nom: string; court: string; nature: string; orientation: string; detail: string; sources: CleSource[] };
 
@@ -245,6 +252,8 @@ export type Candidat = {
   personnesJustice: string[];
   noteJustice: { texte: string; sources: CleSource[] };
   sourcesSupplementaires: CleSource[];
+  /** « Son programme en bref » (Fiches, entrée 10) : ce que le candidat met lui-même en avant, sans évaluation. */
+  synthese?: Synthese;
   programme: Mesure[];
   justice: Affaire[];
   alliances: Alliance[];

@@ -14,7 +14,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync
 import { join } from "node:path";
 import type {
   Affaire, Alliance, ApportRelation, Candidat, ChiffreAnnonce, CleSource, Declaration, DonneesRecherche,
-  EvaluationChiffree, Evaluateur, FactCheck, ProgrammeChiffre,
+  EvaluationChiffree, Evaluateur, FactCheck, ProgrammeChiffre, Synthese,
   GraviteVigilance, GroupeInfluences, Mesure, NiveauPreuve, Photo, Relation, Riposte, SensVote,
   Source, TypeInfluence, Vote, VoteDetaille,
 } from "../lib/types";
@@ -303,8 +303,30 @@ const CHAMPS_CANDIDAT = [
   "k", "pn", "libelle", "candidat", "qualite", "parti", "partiCourt", "pm", "photos", "h1", "lede", "note", "noteSrc",
   "team", "prog", "cases", "ally", "votes", "vtbl", "fc", "said", "neb", "rip",
   "plede", "jlede", "alede", "nlede", "vlede", "dlede", "flede", "vth", "vu", "vk", "rth", "ph", "ex", "kw",
-  "wn", "wl", "people", "extra", "tandem", "alu", "fcu", "fcs", "jo",
+  "wn", "wl", "people", "extra", "tandem", "alu", "fcu", "fcs", "jo", "synthese",
 ];
+
+/** « Son programme en bref » (Fiches, entrée 10). */
+function synthese(s: Brut, idsMesures: string[], ou: string): Synthese {
+  verifierCles(s, ["intro", "verif", "points"], ou);
+  return {
+    intro: texte(s.intro, `${ou}.intro`),
+    verifie: dateIso(s.verif, `${ou}.verif`),
+    points: (s.points as Brut[]).map((p, i) => {
+      const o = `${ou}.points[${i}]`;
+      verifierCles(p, ["th", "t", "x", "s", "mesure"], o);
+      if (p.mesure != null && !idsMesures.includes(String(p.mesure)))
+        throw new ErreurImport(`${o} : mesure « ${String(p.mesure)} » absente du programme.`);
+      return {
+        theme: theme(p.th, `${o}.th`),
+        titre: texte(p.t, o),
+        texte: texte(p.x, o),
+        sources: cles(p.s),
+        mesure: p.mesure == null ? undefined : String(p.mesure),
+      };
+    }),
+  };
+}
 
 function candidat(c: Brut, lecture: LectureFiches): Candidat {
   const cle = String(c.k);
@@ -363,6 +385,7 @@ function candidat(c: Brut, lecture: LectureFiches): Candidat {
     personnesJustice: (c.people as string[][]).map(([, k]) => k),
     noteJustice: { texte: texte(c.note, ou), sources: cles(c.noteSrc) },
     sourcesSupplementaires: cles(c.extra),
+    synthese: c.synthese ? synthese(c.synthese as Brut, (c.prog as Brut[]).map((m) => String(m.id)), `${ou}.synthese`) : undefined,
     programme: liste("prog", mesure),
     justice: liste("cases", affaire),
     alliances: liste("ally", alliance),

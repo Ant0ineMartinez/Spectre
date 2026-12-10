@@ -1,9 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { texteFiche } from "@/data/fiche";
 import { sources } from "@/data/fiches/sources";
 import { NIVEAUX_PREUVE } from "@/lib/libelles";
 import { chiffrePrincipal, lignesChiffres } from "@/lib/chiffres";
 import { dateLongue } from "@/lib/fiche";
+import { prendreMesureVisee, surMesureVisee } from "@/lib/mesure-visee";
+import { mouvementReduit } from "@/lib/mouvement";
 import type { Alliance, CleSource, Mesure, NiveauPreuve, VoteDetaille } from "@/lib/types";
 import styles from "./fiche.module.css";
 
@@ -102,8 +104,23 @@ function LesChiffres({ m }: { m: Mesure }) {
 export function CarteMesure({ m }: { m: Mesure }) {
   const [ouvert, setOuvert] = useState(false);
   const structure = chiffrePrincipal(m);
+  const carte = useRef<HTMLElement>(null);
+  const detail = useRef<HTMLDetailsElement>(null);
+
+  // « Voir la mesure discutée » (Son programme en bref) : la carte s'ouvre et se place à l'écran.
+  useEffect(() => {
+    const montrer = () => {
+      if (!prendreMesureVisee(m.id)) return;
+      if (detail.current) detail.current.open = true;
+      // Après le placement de la barre d'onglets par la page.
+      window.setTimeout(() => carte.current?.scrollIntoView({ block: "start", behavior: mouvementReduit() ? "auto" : "smooth" }), 80);
+    };
+    montrer();
+    return surMesureVisee(montrer);
+  }, [m.id]);
+
   return (
-    <article className={styles.carte}>
+    <article id={`m-${m.id}`} ref={carte} className={styles.carte}>
       <div className={styles.carteTete}>
         <h3>{m.titre}</h3>
         <BadgePreuve niveau={m.niveau} />
@@ -118,7 +135,7 @@ export function CarteMesure({ m }: { m: Mesure }) {
       ) : null}
       <p className={styles.resume}>{m.resume || m.reproche}</p>
       <VerdictJuridique texte={m.verdictJuridique} />
-      <details className={styles.detail} onToggle={(e) => setOuvert(e.currentTarget.open)}>
+      <details ref={detail} className={styles.detail} onToggle={(e) => setOuvert(e.currentTarget.open)}>
         <summary>{ouvert ? t.masquerDetail : t.voirDetail}</summary>
         <div className={styles.detailCorps}>
           <div className={styles.proposition}>

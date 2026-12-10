@@ -24,7 +24,9 @@ export function sourcesDeLaFiche(c: Candidat): CleSource[] {
   ].flatMap((x) => x.sources);
   // Les sources des chiffres (`ann`, `eco`, `eva`) font partie des sources de la fiche (Fiches, entrée 8).
   const chiffres = c.programme.flatMap(sourcesDesChiffres);
-  return [...new Set([...cles, ...chiffres, ...c.sourcesSupplementaires])].filter((k) => sources[k]);
+  // Sources de « Son programme en bref » (Fiches, entrée 10).
+  const enBref = c.synthese?.points.flatMap((p) => p.sources) ?? [];
+  return [...new Set([...enBref, ...cles, ...chiffres, ...c.sourcesSupplementaires])].filter((k) => sources[k]);
 }
 
 /** Nombre d'éléments de chaque onglet (affiché à côté de son nom). */

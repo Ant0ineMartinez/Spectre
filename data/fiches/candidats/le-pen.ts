@@ -1,6 +1,6 @@
 /*
   Fiche Le Pen / Bardella.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -99,6 +99,86 @@ export const lePen: Candidat = {
     "hatmlp",
     "hatjb"
   ],
+  "synthese": {
+    "intro": "Pas de programme complet publié : le projet est présenté par étapes depuis septembre 2026 (logement, budget, retraites, outre-mer). Voici les mesures que la candidate met en avant, par thème, sans évaluation : les critiques sont dans les mesures discutées. Son projet pour les outre-mer (27 novembre) n’entre dans aucun des 14 thèmes communs.",
+    "verifie": "2026-12-10",
+    "points": [
+      {
+        "theme": "logement",
+        "titre": "Priorité nationale pour les HLM",
+        "texte": "Les Français prioritaires pour obtenir un logement social, abrogation de la loi SRU sur les quotas de logements sociaux ; le logement, « un des grands chantiers » du quinquennat.",
+        "sources": [
+          "sudHLM",
+          "bati"
+        ],
+        "mesure": "rn-priorite-nationale"
+      },
+      {
+        "theme": "immigration",
+        "titre": "Un référendum sur l’immigration",
+        "texte": "Inscrire dans la Constitution la fin du droit du sol et du regroupement familial, la priorité nationale pour les aides sociales et un droit d’asile durci.",
+        "sources": [
+          "sud"
+        ],
+        "mesure": "rn-referendum-immigration"
+      },
+      {
+        "theme": "budget",
+        "titre": "140 Md€ d’économies d’ici 2032",
+        "texte": "Des économies nettes par rapport à 2026, un déficit sous 3 % en 2030 et 30 Md€ de baisses d’impôts ; la réorganisation de l’État présentée comme « la mère des réformes ».",
+        "sources": [
+          "afpCBrn",
+          "apCBrn"
+        ]
+      },
+      {
+        "theme": "retraites",
+        "titre": "Départ entre 60 et 62 ans",
+        "texte": "Selon l’âge d’entrée dans la vie active, avec 40 à 42 annuités ; abrogation de la réforme de 2023 au 1er janvier 2028 et un pilier de capitalisation obligatoire.",
+        "sources": [
+          "psr"
+        ],
+        "mesure": "rn-retraites"
+      },
+      {
+        "theme": "pouvoir-achat",
+        "titre": "TVA à 5,5 % sur l’énergie",
+        "texte": "Baisser la TVA sur l’électricité, le gaz et les carburants, et supprimer la taxe sur l’acheminement du gaz, propositions reprises par ses députés en novembre 2026.",
+        "sources": [
+          "qg1959"
+        ],
+        "mesure": "rn-tva-energie"
+      },
+      {
+        "theme": "energie",
+        "titre": "Nucléaire et prix français de l’électricité",
+        "texte": "Sortir des règles européennes de fixation du prix de l’électricité, relancer le nucléaire et réduire le soutien public à l’éolien en mer, comme le demandent ses députés au budget 2026.",
+        "sources": [
+          "qg1142",
+          "anCF1292"
+        ]
+      },
+      {
+        "theme": "sante",
+        "titre": "Déserts médicaux sans contrainte",
+        "texte": "Inciter les médecins à s’installer dans les territoires qui en manquent, sans réguler leur installation ; pas de programme santé 2027 publié.",
+        "sources": [
+          "qdmLP26",
+          "qeLP"
+        ],
+        "mesure": "rn-deserts-medicaux"
+      },
+      {
+        "theme": "international",
+        "titre": "Moins d’aide financière à l’Ukraine",
+        "texte": "La France ne pourrait plus aider financièrement l’Ukraine au niveau actuel, faute de moyens, mais l’aide militaire resterait possible ; une conférence de paix.",
+        "sources": [
+          "kiUA",
+          "gzRU"
+        ]
+      }
+    ]
+  },
   "programme": [
     {
       "id": "rn-priorite-nationale",

@@ -1,6 +1,6 @@
 /*
   Toutes les sources citées dans les fiches, par clé.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { CleSource, Source } from "@/lib/types";
@@ -1350,5 +1350,60 @@ export const sources: Record<CleSource, Source> = {
     "titre": "Banque des territoires, mai 2025",
     "url": "https://www.banquedesterritoires.fr/deserts-medicaux-chacun-sa-proposition",
     "nature": "Média de la Caisse des dépôts"
+  },
+  "sudHLM": {
+    "titre": "Sud Radio / AFP, 13 sept. 2026",
+    "url": "https://www.sudradio.fr/societe/le-pen-veut-mettre-la-priorite-nationale-au-centre-dun-grand-chantier-sur-le-logement",
+    "nature": "Dépêche d’agence"
+  },
+  "gzRU": {
+    "titre": "AFP via La Gazette, sept. 2026",
+    "url": "https://www.lagazettefrance.fr/article/le-rn-hausse-le-ton-face-a-la-russie-mais-est-accuse-de-double-discours",
+    "nature": "Dépêche reprise"
+  },
+  "kiUA": {
+    "titre": "The Kyiv Independent, 16 sept. 2026",
+    "url": "https://kyivindependent.com/france-can-provide-defense-aid-to-ukraine-but-should-scale-back-financial-support-le-pen-says/",
+    "nature": "Média ukrainien anglophone"
+  },
+  "afpCBrn": {
+    "titre": "AFP via La Gazette, 6 oct. 2026",
+    "url": "https://www.lagazettefrance.fr/article/140-milliards-d-economies-ce-qu-il-faut-retenir-de-l-intervention-de-marine-le-pen",
+    "nature": "Dépêche reprise"
+  },
+  "apCBrn": {
+    "titre": "Acteurs publics, 6 oct. 2026",
+    "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/",
+    "nature": "Presse spécialisée, fonction publique"
+  },
+  "qg1959": {
+    "titre": "Assemblée nationale, question au gouvernement n° 1959, 12 nov. 2026",
+    "url": "https://questions.assemblee-nationale.fr/q17/17-1959QG.htm",
+    "nature": "Document officiel, question d’un député RN"
+  },
+  "qg1142": {
+    "titre": "Assemblée nationale, question au gouvernement n° 1142, 7 janv. 2026",
+    "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QG1142",
+    "nature": "Document officiel, question d’un député RN"
+  },
+  "anCF1292": {
+    "titre": "Assemblée nationale, amendement CF1292 au budget 2026",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/1906C/CION_FIN/CF1292.pdf",
+    "nature": "Document officiel, amendement de députés RN"
+  },
+  "f24RG": {
+    "titre": "France 24, 6 déc. 2026",
+    "url": "https://www.france24.com/fr/france/20261206-pr%C3%A9sidentielle-2027-rapha%C3%ABl-glucksmann-joue-gros-pour-son-premier-meeting-%C3%A0-paris",
+    "nature": "Chaîne publique d’information internationale"
+  },
+  "ofRG": {
+    "titre": "Ouest-France, 6 déc. 2026",
+    "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-en-meeting-a-paris-raphael-glucksmann-annonce-plusieurs-chantiers-et-lache-ses-coups-pour-relancer-sa-campagne-4edc9ce4-f173-11f1-bc2f-c3f38f7e51a5",
+    "nature": "Quotidien régional"
+  },
+  "epSite": {
+    "titre": "Programme d’Édouard Philippe, propositions phares (30 nov. 2026)",
+    "url": "https://www.edouardphilippe.fr/programme",
+    "nature": "Site de campagne du candidat"
   }
 };

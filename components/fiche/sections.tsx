@@ -17,7 +17,7 @@ export function SectionProgramme({ c }: Props) {
   return (
     <div className={styles.cartes}>
       {c.programme.map((m) => (
-        <CarteMesure key={m.titre} m={m} />
+        <CarteMesure key={m.id} m={m} />
       ))}
     </div>
   );

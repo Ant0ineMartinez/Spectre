@@ -1,6 +1,6 @@
 /*
   Fiche Mélenchon.
-  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796903539-915e).
+  Fichier généré par `npm run import:fiches` depuis l'artefact Fiches (version 1796904830-7f46).
   Ne pas modifier à la main : la prochaine importation l'écraserait.
 */
 import type { Candidat } from "@/lib/types";
@@ -88,6 +88,96 @@ export const melenchon: Candidat = {
     "lfiCoal",
     "polJLM"
   ],
+  "synthese": {
+    "intro": "Les mesures que le candidat met lui-même en avant dans son programme, L’Avenir en commun (6 novembre 2026, 1 069 mesures), dans l’ordre de ses six parties. Elles sont énoncées sans évaluation : les critiques sont dans les mesures discutées.",
+    "verifie": "2026-12-10",
+    "points": [
+      {
+        "theme": "ecologie",
+        "titre": "La planification écologique d’abord",
+        "texte": "L’État fixerait à chaque secteur des objectifs et un calendrier : −65 % de gaz à effet de serre d’ici 2033, sortie progressive du nucléaire et 100 % d’énergies renouvelables au plus tard en 2060.",
+        "sources": [
+          "lcpP",
+          "essProg"
+        ],
+        "mesure": "lfi-ecologie-nucleaire"
+      },
+      {
+        "theme": "societe",
+        "titre": "Une conscription citoyenne écologique",
+        "texte": "Un service obligatoire payé au Smic, consacré à l’adaptation du pays aux crises climatiques, à la place du service civique de 2022.",
+        "sources": [
+          "lcpP"
+        ]
+      },
+      {
+        "theme": "pouvoir-achat",
+        "titre": "Smic à 1 700 € net",
+        "texte": "Hausse immédiate du Smic, point d’indice des fonctionnaires et APL relevés de 10 %, écart de salaires limité de 1 à 20 dans chaque entreprise.",
+        "sources": [
+          "lcpP"
+        ],
+        "mesure": "lfi-smic"
+      },
+      {
+        "theme": "budget",
+        "titre": "ISF et impôt sur le revenu à 14 tranches",
+        "texte": "Retour de l’ISF avec un volet climatique, fin de la flat tax, héritage plafonné à 12 M€ ; 106,4 Md€ de recettes nouvelles attendues dès 2027.",
+        "sources": [
+          "lcpP",
+          "lcpCB"
+        ],
+        "mesure": "lfi-isf-tranches"
+      },
+      {
+        "theme": "retraites",
+        "titre": "Retraite à 60 ans",
+        "texte": "Retour à 62 ans d’abord, puis 60 ans à taux plein après 40 annuités, financé notamment par la fin des avantages fiscaux de la retraite par capitalisation.",
+        "sources": [
+          "lcpP",
+          "lfiSal"
+        ],
+        "mesure": "lfi-retraites"
+      },
+      {
+        "theme": "travail",
+        "titre": "35 heures effectives",
+        "texte": "Retour strict aux 35 heures, 32 heures pour les métiers pénibles ou de nuit, sixième semaine de congés payés.",
+        "sources": [
+          "lfiSal"
+        ]
+      },
+      {
+        "theme": "sante",
+        "titre": "100 % Sécu et centres de santé publics",
+        "texte": "Remboursement intégral des soins par la Sécurité sociale, centres de santé publics avec des médecins salariés, régulation de l’installation des médecins.",
+        "sources": [
+          "aec27",
+          "lfiPS",
+          "qdmLFI"
+        ],
+        "mesure": "lfi-centres-de-sante"
+      },
+      {
+        "theme": "institutions",
+        "titre": "Une 6e République",
+        "texte": "Un référendum pour convoquer une Assemblée constituante ; élection des députés à la proportionnelle et fin du 49.3.",
+        "sources": [
+          "lcpP"
+        ],
+        "mesure": "lfi-sixieme-republique"
+      },
+      {
+        "theme": "international",
+        "titre": "Sortie de l’OTAN",
+        "texte": "Sortie immédiate du commandement intégré, puis de l’Alliance étape par étape ; refus des 5 % du PIB pour la défense demandés par les États-Unis.",
+        "sources": [
+          "lcpP"
+        ],
+        "mesure": "lfi-otan"
+      }
+    ]
+  },
   "programme": [
     {
       "id": "lfi-smic",
